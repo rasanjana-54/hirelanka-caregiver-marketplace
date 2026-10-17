@@ -65,7 +65,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
               </div>
 
               {/* Unboxed metadata */}
-              <div className="flex items-center gap-2 mt-1 text-xs text-[#64746D]">
+              <div className="flex items-center gap-2 mt-1 text-sm text-[#64746D]">
                 <span>{caregiver.age} {t('yearsOld')}</span>
                 <span aria-hidden="true">·</span>
                 <span>{caregiver.experienceYears} {t('yearsExperience')}</span>
@@ -73,7 +73,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
                 <span>{caregiver.gender}</span>
               </div>
 
-              <div className="flex items-center gap-1.5 mt-2 text-xs font-medium text-[#172B25]">
+              <div className="flex items-center gap-1.5 mt-2 text-sm font-medium text-[#172B25]">
                 <MapPin className="w-3.5 h-3.5 text-[#3dcfff] shrink-0"/>
                 <span className="truncate">{primaryHospital ? primaryHospital.name : 'Colombo Hospital'}</span>
                 {primaryHospital && (<span className="text-[#64746D]">({primaryHospital.district})</span>)}
@@ -81,7 +81,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
 
               <div className="mt-2.5 flex items-center gap-3">
                 <StarRating rating={caregiver.rating} showNumber reviewCount={caregiver.reviewCount} size="sm"/>
-                <span className="text-xs text-[#64746D] flex items-center gap-1">
+                <span className="text-sm text-[#64746D] flex items-center gap-1">
                   <Clock className="w-3 h-3 text-[#63e5ff]"/>
                   {getShiftLabel(caregiver.availabilityType)}
                 </span>
@@ -94,7 +94,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
               <div className="text-xl font-bold text-[#3dcfff] tabular-nums">
                 Rs. {caregiver.pricePerDay.toLocaleString()}
               </div>
-              <div className="text-xs text-[#64746D]">
+              <div className="text-sm text-[#64746D]">
                 per day · Rs. {caregiver.pricePerHour}/hr
               </div>
             </div>
@@ -104,7 +104,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
                 <MessageCircle className="w-3.5 h-3.5"/>
                 <span>WhatsApp</span>
               </button>
-              <Link to={`/caregivers/${caregiver.id}`} className="px-3.5 py-2 text-xs font-semibold bg-[#d8f9ff] hover:bg-[#b1f2ff] text-[#172B25] border border-[#b1f2ff] rounded-xl transition-colors whitespace-nowrap">
+              <Link to={`/caregivers/${caregiver.id}`} className="px-3.5 py-2 text-sm font-semibold bg-[#d8f9ff] hover:bg-[#b1f2ff] text-[#172B25] border border-[#b1f2ff] rounded-xl transition-colors whitespace-nowrap">
                 {t('viewProfile')}
               </Link>
             </div>
@@ -129,7 +129,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
               <div className="text-lg font-bold text-[#3dcfff] tabular-nums">
                 Rs. {caregiver.pricePerDay.toLocaleString()}
               </div>
-              <div className="text-xs text-[#64746D] tabular-nums">
+              <div className="text-sm text-[#64746D] tabular-nums">
                 per day · Rs. {caregiver.pricePerHour}/hr
               </div>
             </div>
@@ -142,7 +142,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
             </Link>
 
             {/* Unboxed clean metadata */}
-            <div className="flex items-center gap-2 mt-1 text-xs text-[#64746D]">
+            <div className="flex items-center gap-2 mt-1 text-sm text-[#64746D]">
               <span>{caregiver.age} {t('yearsOld')}</span>
               <span aria-hidden="true">·</span>
               <span>{caregiver.experienceYears} {t('yearsExperience')}</span>
@@ -152,7 +152,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
           </div>
 
           {/* Hospital indicator */}
-          <div className="flex items-start gap-1.5 mt-3 text-xs text-[#172B25] font-medium min-h-[32px]">
+          <div className="flex items-start gap-1.5 mt-3 text-sm text-[#172B25] font-medium min-h-[32px]">
             <MapPin className="w-3.5 h-3.5 text-[#3dcfff] mt-0.5 shrink-0"/>
             <span className="line-clamp-2">
               {primaryHospital ? primaryHospital.name : 'Hospital in Sri Lanka'}
@@ -162,13 +162,13 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
           {/* Rating */}
           <div className="mt-2.5 flex items-center justify-between">
             <StarRating rating={caregiver.rating} showNumber reviewCount={caregiver.reviewCount} size="sm"/>
-            <span className="text-xs text-[#63e5ff] font-medium">
+            <span className="text-sm text-[#3dcfff] font-medium">
               {getShiftLabel(caregiver.availabilityType)}
             </span>
           </div>
 
           {/* Specializations snippet */}
-          {caregiver.specializations.length > 0 && (<div className="mt-3 pt-3 border-t border-[#b1f2ff] text-xs text-[#64746D] line-clamp-1">
+          {caregiver.specializations.length > 0 && (<div className="mt-3 pt-3 border-t border-[#b1f2ff] text-sm text-[#64746D] line-clamp-1">
               <span className="font-medium text-[#172B25]">Focus: </span>
               {caregiver.specializations.slice(0, 2).join(', ')}
             </div>)}
@@ -182,7 +182,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
             <MessageCircle className="w-3.5 h-3.5"/>
             <span>WhatsApp</span>
           </button>
-          <Link to={`/caregivers/${caregiver.id}`} className="w-full py-2.5 px-3 text-xs font-semibold bg-[#d8f9ff] hover:bg-[#b1f2ff] text-[#172B25] border border-[#b1f2ff] rounded-xl flex items-center justify-center transition-colors whitespace-nowrap">
+          <Link to={`/caregivers/${caregiver.id}`} className="w-full py-2.5 px-3 text-sm font-semibold bg-[#d8f9ff] hover:bg-[#b1f2ff] text-[#172B25] border border-[#b1f2ff] rounded-xl flex items-center justify-center transition-colors whitespace-nowrap">
             {t('viewProfile')}
           </Link>
         </div>

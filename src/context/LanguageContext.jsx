@@ -30,19 +30,19 @@ export const translations = {
     },
     // Hero Section
     heroTitle1: {
-        en: 'Compassionate Care that Feels',
-        si: 'රෝහලේදීම නිවසක් වැනි',
-        ta: 'வீட்டைப் போன்ற அன்பான'
+        en: 'Find trusted care for',
+        si: 'ඔබේ ආදරණීයයාට',
+        ta: 'உங்கள் அன்புக்குரியவருக்கு'
     },
     heroTitleHighlight: {
-        en: 'Like Home',
-        si: 'සෙනෙහෙබර සත්කාරය',
-        ta: 'பராமரிப்பு சேவை'
+        en: 'your loved one',
+        si: 'විශ්වාසදායක සත්කාරයක්',
+        ta: 'நம்பகமான பராமரிப்பைக் கண்டறியுங்கள்'
     },
     heroSubtitle: {
-        en: "Professional senior care and hospital bedside attendants designed around your loved one's unique clinical needs, delivered with dignity, respect, and warmth across Sri Lanka.",
-        si: 'ඔබේ ආදරණීය රෝගීන්ට ගෞරවයෙන් සහ කරුණාවෙන් පිරිපුන් රෝහල් ඇඳ ළඟ සත්කාරක සහ හෙද සහායක සේවාවන් ශ්‍රී ලංකාව පුරා ලබා ගන්න.',
-        ta: 'உங்கள் அன்புக்குரிய நோயாளிகளுக்கு கண்ணியமான, மரியாதையான மற்றும் அன்பான மருத்துவமனை கட்டில் அருகாமை பராமரிப்பு சேவைகள் இலங்கை முழுவதும்.'
+        en: 'Search hospital and home caregivers across Sri Lanka. Compare availability and rates, then contact them directly.',
+        si: 'ශ්‍රී ලංකාව පුරා රෝහල් සහ නිවෙස් සත්කාරකයින් සොයන්න. සේවා වේලාවන් සහ ගාස්තු සසඳා සෘජුවම සම්බන්ධ වන්න.',
+        ta: 'இலங்கை முழுவதும் மருத்துவமனை மற்றும் வீட்டு பராமரிப்பாளர்களைத் தேடுங்கள். கிடைக்கும் நேரம் மற்றும் கட்டணங்களை ஒப்பிட்டு நேரடியாகத் தொடர்புகொள்ளுங்கள்.'
     },
     scheduleConsultation: {
         en: 'Find a Caregiver',

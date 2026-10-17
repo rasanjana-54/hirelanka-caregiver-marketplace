@@ -4,11 +4,11 @@ import { HeartHandshake, PhoneCall, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 export const Footer = () => {
     const { t } = useLanguage();
-    return (<footer className="bg-white border-t border-[#b1f2ff] mt-16 text-[#64746D]">
+    return (<footer className="mt-16 border-t border-[#b1f2ff] bg-white text-[#64746D]">
       {/* Emergency Notice Banner */}
-      <div className="bg-[#3dcfff]/5 border-b border-[#b1f2ff] py-3 px-4 text-center">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-xs text-[#172B25] flex-wrap">
-          <PhoneCall className="w-3.5 h-3.5 text-[#3dcfff]"/>
+      <div className="border-b border-[#b1f2ff] bg-[#d8f9ff] py-3 px-4 text-center">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-sm text-[#172B25] flex-wrap">
+          <PhoneCall className="w-4 h-4 text-[#3dcfff]"/>
           <span className="font-semibold">{t('medicalEmergencySL')}</span>
           <span className="hidden sm:inline">·</span>
           <span className="hidden sm:inline">{t('nhslHotline')}</span>
@@ -25,20 +25,20 @@ export const Footer = () => {
               </div>
               <span className="text-lg font-bold text-[#172B25]">HireLanka Care</span>
             </div>
-            <p className="text-xs leading-relaxed text-[#64746D] mb-4">
+            <p className="text-sm leading-relaxed text-[#64746D] mb-4">
               {t('footerDesc')}
             </p>
-            <div className="text-xs text-[#172B25] font-medium">
+            <div className="text-sm text-[#172B25] font-medium">
               Colombo · Kandy · Galle · Gampaha · Jaffna · Kurunegala
             </div>
           </div>
 
           {/* Col 2: Quick Links */}
           <div>
-            <h4 className="text-xs font-bold text-[#172B25] uppercase tracking-wider mb-3">
+            <h4 className="text-sm font-bold text-[#172B25] uppercase tracking-wider mb-3">
               {t('explore')}
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/caregivers" className="hover:text-[#3dcfff] transition-colors">
                   {t('findCaregivers')}
@@ -69,10 +69,10 @@ export const Footer = () => {
 
           {/* Col 3: Sri Lankan Hospitals */}
           <div>
-            <h4 className="text-xs font-bold text-[#172B25] uppercase tracking-wider mb-3">
+            <h4 className="text-sm font-bold text-[#172B25] uppercase tracking-wider mb-3">
               {t('popularHospitals')}
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/caregivers?hospital=hosp-nhsl" className="hover:text-[#3dcfff] transition-colors">
                   National Hospital of Sri Lanka (NHSL)
@@ -103,15 +103,15 @@ export const Footer = () => {
 
           {/* Col 4: Trust & Transparency */}
           <div>
-            <h4 className="text-xs font-bold text-[#172B25] uppercase tracking-wider mb-3">
+            <h4 className="text-sm font-bold text-[#172B25] uppercase tracking-wider mb-3">
               {t('trustTransparency')}
             </h4>
-            <div className="bg-[#d8f9ff] p-3 rounded-xl border border-[#b1f2ff] text-xs leading-relaxed space-y-2">
+            <div className="bg-[#d8f9ff] p-3 rounded-xl border border-[#b1f2ff] text-sm leading-relaxed space-y-2">
               <div className="flex items-center gap-1.5 text-[#3dcfff] font-semibold">
                 <ShieldCheck className="w-4 h-4"/>
                 <span>{t('zeroCommissionTitle')}</span>
               </div>
-              <p className="text-[11px] text-[#64746D]">
+              <p className="text-xs text-[#64746D]">
                 {t('zeroCommissionDesc')}
               </p>
             </div>
@@ -119,11 +119,11 @@ export const Footer = () => {
         </div>
 
         {/* Legal Disclaimer & Copyright */}
-        <div className="pt-8 border-t border-[#b1f2ff] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#64746D]">
-          <p className="max-w-2xl text-[11px] leading-relaxed">
+        <div className="pt-8 border-t border-[#b1f2ff] flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#64746D]">
+          <p className="max-w-2xl text-xs leading-relaxed">
             {t('disclaimer')}
           </p>
-          <div className="text-[11px] shrink-0 text-center md:text-right">
+          <div className="text-xs shrink-0 text-center md:text-right">
             {t('allRightsReserved')}
           </div>
         </div>

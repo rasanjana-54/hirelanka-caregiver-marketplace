@@ -25,31 +25,31 @@ export const Navbar = () => {
             return '/admin';
         return '/dashboard/family';
     };
-    return (<header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#b1f2ff] transition-shadow">
+    return (<header className="sticky top-0 z-40 border-b border-[#b1f2ff] bg-white/95 backdrop-blur-md transition-shadow">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Zone 1: Single Text Element Wordmark */}
           <Link to="/" className="flex items-center gap-2.5 group focus:outline-none" aria-label="HireLanka Care Home">
-            <div className="w-9 h-9 rounded-xl bg-[#3dcfff] text-white flex items-center justify-center shadow-xs group-hover:bg-[#1eb5df] transition-colors">
+            <div className="w-9 h-9 rounded-xl bg-[#3dcfff] text-white flex items-center justify-center shadow-xs transition-colors group-hover:bg-[#1eb5df]">
               <HeartHandshake className="w-5 h-5"/>
             </div>
-            <span className="text-xl font-bold tracking-tight text-[#172B25] group-hover:text-[#3dcfff] transition-colors">
+            <span className="text-xl font-bold tracking-tight text-[#172B25] transition-colors group-hover:text-[#3dcfff]">
               HireLanka Care
             </span>
           </Link>
 
           {/* Zone 2: Clean 4-6 text navigation links */}
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#64746D]">
-            <Link to="/" className={`hover:text-[#3dcfff] transition-colors whitespace-nowrap ${isActive('/') ? 'text-[#3dcfff] font-semibold' : ''}`}>
+            <Link to="/" className={`whitespace-nowrap transition-colors hover:text-[#3dcfff] ${isActive('/') ? 'font-semibold text-[#3dcfff]' : ''}`}>
               {t('home')}
             </Link>
-            <Link to="/caregivers" className={`hover:text-[#3dcfff] transition-colors whitespace-nowrap ${isActive('/caregivers') ? 'text-[#3dcfff] font-semibold' : ''}`}>
+            <Link to="/caregivers" className={`whitespace-nowrap transition-colors hover:text-[#3dcfff] ${isActive('/caregivers') ? 'font-semibold text-[#3dcfff]' : ''}`}>
               {t('findCaregivers')}
             </Link>
-            <Link to="/agencies" className={`hover:text-[#3dcfff] transition-colors whitespace-nowrap ${isActive('/agencies') ? 'text-[#3dcfff] font-semibold' : ''}`}>
+            <Link to="/agencies" className={`whitespace-nowrap transition-colors hover:text-[#3dcfff] ${isActive('/agencies') ? 'font-semibold text-[#3dcfff]' : ''}`}>
               {t('agenciesDirectory')}
             </Link>
-            <Link to="/how-it-works" className={`hover:text-[#3dcfff] transition-colors whitespace-nowrap ${isActive('/how-it-works') ? 'text-[#3dcfff] font-semibold' : ''}`}>
+            <Link to="/how-it-works" className={`whitespace-nowrap transition-colors hover:text-[#3dcfff] ${isActive('/how-it-works') ? 'font-semibold text-[#3dcfff]' : ''}`}>
               {t('howItWorks')}
             </Link>
           </nav>
@@ -64,15 +64,15 @@ export const Navbar = () => {
               </button>
 
               {langMenuOpen && (<div className="absolute right-0 mt-2 w-36 bg-white border border-[#b1f2ff] rounded-xl shadow-lg py-1 z-50">
-                  <button type="button" onClick={() => handleLangChange('en')} className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between ${language === 'en' ? 'font-bold text-[#3dcfff] bg-cyan-50' : 'text-[#172B25] hover:bg-slate-50'}`}>
+                  <button type="button" onClick={() => handleLangChange('en')} className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between ${language === 'en' ? 'font-bold text-[#3dcfff] bg-[#d8f9ff]' : 'text-[#172B25] hover:bg-slate-50'}`}>
                     <span>English</span>
                     {language === 'en' && <span className="text-[#3dcfff]">✓</span>}
                   </button>
-                  <button type="button" onClick={() => handleLangChange('si')} className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between ${language === 'si' ? 'font-bold text-[#3dcfff] bg-cyan-50' : 'text-[#172B25] hover:bg-slate-50'}`}>
+                  <button type="button" onClick={() => handleLangChange('si')} className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between ${language === 'si' ? 'font-bold text-[#3dcfff] bg-[#d8f9ff]' : 'text-[#172B25] hover:bg-slate-50'}`}>
                     <span>සිංහල (Sinhala)</span>
                     {language === 'si' && <span className="text-[#3dcfff]">✓</span>}
                   </button>
-                  <button type="button" onClick={() => handleLangChange('ta')} className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between ${language === 'ta' ? 'font-bold text-[#3dcfff] bg-cyan-50' : 'text-[#172B25] hover:bg-slate-50'}`}>
+                  <button type="button" onClick={() => handleLangChange('ta')} className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between ${language === 'ta' ? 'font-bold text-[#3dcfff] bg-[#d8f9ff]' : 'text-[#172B25] hover:bg-slate-50'}`}>
                     <span>தமிழ் (Tamil)</span>
                     {language === 'ta' && <span className="text-[#3dcfff]">✓</span>}
                   </button>
