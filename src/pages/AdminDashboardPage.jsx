@@ -1,517 +1,440 @@
-import React, { useEffect, useState } from 'react';
-import { useData } from '../context/DataContext';
-import { useLanguage } from '../context/LanguageContext';
-import { StarRating } from '../components/common/StarRating';
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Activity, Building2, CircleDollarSign, ClipboardList, FileText, LayoutDashboard,
+  MapPin, Pencil, Plus, Search, ShieldCheck, Users, X
+} from 'lucide-react';
 import { apiRequest } from '../lib/api';
-import { ShieldCheck, Plus, CheckCircle2, AlertTriangle, MapPin, Search, FileText } from 'lucide-react';
+
+const tabs = [
+  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'listings', label: 'Listing management', icon: Users },
+  { id: 'payments', label: 'Payments', icon: CircleDollarSign },
+  { id: 'hospitals', label: 'Hospitals', icon: Building2 },
+  { id: 'reports', label: 'Reports', icon: ClipboardList },
+  { id: 'audit', label: 'Audit logs', icon: Activity },
+  { id: 'reviews', label: 'Reviews', icon: FileText }
+];
+
+const money = value => `Rs. ${Number(value || 0).toLocaleString('en-LK', { maximumFractionDigits: 2 })}`;
+const statusStyle = status => status === 'verified' || status === true
+  || status === 'approved'
+  ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+  : status === 'rejected'
+    ? 'bg-red-50 text-red-700 ring-red-200'
+    : 'bg-amber-50 text-amber-700 ring-amber-200';
+const EMPTY_LIST = [];
+
+const StatusBadge = ({ children, status }) => (
+  <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${statusStyle(status)}`}>
+    {children}
+  </span>
+);
+
+const Metric = ({ label, value, note, icon: Icon, accent = 'text-cyan-700' }) => (
+  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="flex items-start justify-between gap-3">
+      <div>
+        <p className="text-xs font-medium text-slate-500">{label}</p>
+        <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{value ?? '—'}</p>
+      </div>
+      <span className={`rounded-xl bg-cyan-50 p-2.5 ${accent}`}><Icon className="h-5 w-5" /></span>
+    </div>
+    {note && <p className="mt-3 text-xs text-slate-500">{note}</p>}
+  </div>
+);
+
+const EmptyState = ({ children }) => (
+  <div className="rounded-xl border border-dashed border-slate-300 px-5 py-12 text-center text-sm text-slate-500">{children}</div>
+);
+
 export const AdminDashboardPage = () => {
-    const { t } = useLanguage();
-  const { hospitals, addHospital } = useData();
   const [dashboard, setDashboard] = useState(null);
+  const [hospitals, setHospitals] = useState([]);
+  const [auditLogs, setAuditLogs] = useState([]);
+  const [activeTab, setActiveTab] = useState('overview');
+  const [listingType, setListingType] = useState('caregivers');
+  const [searchTerm, setSearchTerm] = useState('');
   const [dashboardError, setDashboardError] = useState('');
   const [actionError, setActionError] = useState('');
   const [savingAction, setSavingAction] = useState(false);
-      const [dashboardRetry, setDashboardRetry] = useState(0);
-    const [activeTab, setActiveTab] = useState('overview');
-    const [searchTerm, setSearchTerm] = useState('');
-    const [selectedAuditCg, setSelectedAuditCg] = useState(null);
-  const summary = dashboard?.summary;
-  const caregivers = dashboard?.caregivers || [];
-  const reviews = dashboard?.reviews || [];
+  const [showHospitalForm, setShowHospitalForm] = useState(false);
+  const [editingHospital, setEditingHospital] = useState(null);
+  const [showPaymentForm, setShowPaymentForm] = useState(false);
+  const [hospitalForm, setHospitalForm] = useState({});
+  const [paymentForm, setPaymentForm] = useState({ payment_type: 'listing_fee' });
+
+  const loadDashboard = async () => {
+    const data = await apiRequest('/admin/dashboard');
+    setDashboard(data);
+    return data;
+  };
+
+  const loadHospitals = async () => {
+    const data = await apiRequest('/admin/hospitals');
+    setHospitals(data.hospitals);
+  };
+
+  const loadAuditLogs = async () => {
+    const data = await apiRequest('/admin/audit-logs');
+    setAuditLogs(data.logs);
+  };
+
   useEffect(() => {
     let active = true;
-    setDashboardError('');
-    apiRequest('/admin/dashboard')
-      .then(data => {
-      if (active)
+    Promise.all([apiRequest('/admin/dashboard'), apiRequest('/admin/hospitals')])
+      .then(([data, hospitalData]) => {
+        if (!active) return;
         setDashboard(data);
-    })
+        setHospitals(hospitalData.hospitals);
+        setDashboardError('');
+      })
       .catch(error => {
-      if (active)
-        setDashboardError(error instanceof Error ? error.message : 'Could not load administrator data.');
-    });
+        if (active) setDashboardError(error instanceof Error ? error.message : 'Could not load administrator data.');
+      });
     return () => { active = false; };
-  }, [dashboardRetry]);
-  const handleCaregiverVerification = async (caregiver, isVerified) => {
+  }, []);
+
+  useEffect(() => {
+    if (activeTab !== 'audit') return undefined;
+    let active = true;
+    apiRequest('/admin/audit-logs')
+      .then(data => { if (active) setAuditLogs(data.logs); })
+      .catch(error => { if (active) setActionError(error instanceof Error ? error.message : 'Could not load audit history.'); });
+    return () => { active = false; };
+  }, [activeTab]);
+
+  const summary = dashboard?.summary || {};
+  const caregivers = dashboard?.caregivers || EMPTY_LIST;
+  const agencies = dashboard?.agencies || EMPTY_LIST;
+  const payments = dashboard?.payments || EMPTY_LIST;
+  const reviews = dashboard?.reviews || EMPTY_LIST;
+  const visibleCaregivers = useMemo(() => caregivers.filter(person =>
+    `${person.fullName || ''} ${person.email || ''}`.toLowerCase().includes(searchTerm.toLowerCase())), [caregivers, searchTerm]);
+  const visibleAgencies = useMemo(() => agencies.filter(agency =>
+    `${agency.agencyName || ''} ${agency.email || ''}`.toLowerCase().includes(searchTerm.toLowerCase())), [agencies, searchTerm]);
+  const visiblePayments = useMemo(() => payments.filter(payment =>
+    `${payment.payerName || ''} ${payment.payerEmail || ''} ${payment.reference || ''}`.toLowerCase().includes(searchTerm.toLowerCase())), [payments, searchTerm]);
+  const verifiedRevenue = useMemo(() => payments.reduce((sum, payment) =>
+    payment.status === 'verified' ? sum + Number(payment.amount || 0) : sum, 0), [payments]);
+  const recentRevenue = useMemo(() => {
+    const months = [];
+    const now = new Date();
+    for (let offset = 5; offset >= 0; offset -= 1) {
+      const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      const total = payments.reduce((sum, payment) => {
+        if (payment.status !== 'verified') return sum;
+        const created = new Date(payment.verifiedAt || payment.createdAt);
+        return `${created.getFullYear()}-${String(created.getMonth() + 1).padStart(2, '0')}` === key
+          ? sum + Number(payment.amount || 0) : sum;
+      }, 0);
+      months.push({ key, label: date.toLocaleDateString('en', { month: 'short' }), total });
+    }
+    return months;
+  }, [payments]);
+
+  const performAdminAction = async (request, successMessage) => {
     setSavingAction(true);
     setActionError('');
     try {
-      await apiRequest(`/caregivers/${caregiver.id}/verification`, {
-        method: 'PATCH',
-        body: JSON.stringify({ is_verified: isVerified })
-      });
-      setDashboard(previous => ({
-        ...previous,
-        caregivers: previous.caregivers.map(item => item.id === caregiver.id ? { ...item, isVerified } : item),
-        summary: {
-          ...previous.summary,
-          verifiedCaregivers: previous.summary.verifiedCaregivers + (isVerified ? 1 : -1),
-          pendingCaregivers: previous.summary.pendingCaregivers + (isVerified ? -1 : 1)
-        }
-      }));
-      setSelectedAuditCg(null);
-    }
-    catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Could not update caregiver verification.');
-    }
-    finally {
+      await request();
+      await loadDashboard();
+      if (activeTab === 'hospitals') await loadHospitals();
+      if (activeTab === 'audit') await loadAuditLogs();
+      if (successMessage) setActionError('');
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'The action could not be completed.');
+    } finally {
       setSavingAction(false);
     }
   };
-  const handleReviewVerification = async (review, isVerified) => {
-    setSavingAction(true);
-    setActionError('');
-    try {
-      await apiRequest(`/admin/reviews/${review.id}/verification`, {
-        method: 'PATCH',
-        body: JSON.stringify({ is_verified: isVerified })
-      });
-      setDashboard(previous => ({
-        ...previous,
-        reviews: previous.reviews.map(item => item.id === review.id ? { ...item, isVerified } : item),
-        summary: {
-          ...previous.summary,
-          pendingReviews: previous.summary.pendingReviews + (review.isVerified === isVerified ? 0 : isVerified ? -1 : 1)
-        }
-      }));
-    }
-    catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Could not update review visibility.');
-    }
-    finally {
-      setSavingAction(false);
-    }
+
+  const setHospitalField = (field, value) => setHospitalForm(previous => ({ ...previous, [field]: value }));
+  const openHospitalForm = hospital => {
+    setEditingHospital(hospital || null);
+    setHospitalForm(hospital ? {
+      name: hospital.name,
+      location: hospital.location,
+      district: hospital.district,
+      hospital_type: hospital.hospitalType,
+      phone: hospital.phone || '',
+      latitude: hospital.latitude,
+      longitude: hospital.longitude
+    } : { name: '', location: '', district: '', hospital_type: 'government', phone: '', latitude: '', longitude: '' });
+    setShowHospitalForm(true);
   };
-    // New hospital modal state
-    const [hospModalOpen, setHospModalOpen] = useState(false);
-    const [newHospName, setNewHospName] = useState('');
-    const [newHospDistrict, setNewHospDistrict] = useState('Colombo');
-    const [newHospLocation, setNewHospLocation] = useState('');
-    const [newHospType, setNewHospType] = useState('government');
-    const [newHospPhone, setNewHospPhone] = useState('+94 11 ');
-    const handleCreateHospital = (e) => {
-        e.preventDefault();
-        if (!newHospName || !newHospLocation)
-            return;
-        addHospital({
-            name: newHospName,
-            location: newHospLocation,
-            district: newHospDistrict,
-            hospitalType: newHospType,
-            latitude: 6.9271,
-            longitude: 79.8612,
-            phone: newHospPhone
-        });
-        setNewHospName('');
-        setNewHospLocation('');
-        setHospModalOpen(false);
+
+  const saveHospital = async event => {
+    event.preventDefault();
+    const body = {
+      ...hospitalForm,
+      latitude: hospitalForm.latitude === '' ? undefined : Number(hospitalForm.latitude),
+      longitude: hospitalForm.longitude === '' ? undefined : Number(hospitalForm.longitude)
     };
-    const filteredCaregivers = caregivers.filter(c => (c.fullName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (c.email || '').toLowerCase().includes(searchTerm.toLowerCase()));
-    return (<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      {/* Admin Header */}
-      <div className="bg-white border border-[#b1f2ff] rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span className="text-xs font-semibold text-[#3dcfff] uppercase tracking-wider">
-            HireLanka Care Administration
+    setSavingAction(true);
+    setActionError('');
+    try {
+      const response = editingHospital
+        ? await apiRequest(`/admin/hospitals/${editingHospital.id}`, { method: 'PUT', body: JSON.stringify(body) })
+        : await apiRequest('/hospitals', { method: 'POST', body: JSON.stringify(body) });
+      setHospitals(previous => editingHospital
+        ? previous.map(hospital => hospital.id === editingHospital.id ? response.hospital : hospital)
+        : [response.hospital, ...previous]);
+      setShowHospitalForm(false);
+      await loadDashboard();
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'Could not save the hospital.');
+    } finally {
+      setSavingAction(false);
+    }
+  };
+
+  const savePayment = async event => {
+    event.preventDefault();
+    setSavingAction(true);
+    setActionError('');
+    try {
+      await apiRequest('/admin/payments', { method: 'POST', body: JSON.stringify(paymentForm) });
+      setPaymentForm({ payment_type: 'listing_fee' });
+      setShowPaymentForm(false);
+      await loadDashboard();
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'Could not record the payment.');
+    } finally {
+      setSavingAction(false);
+    }
+  };
+
+  const updatePayment = (payment, status) => performAdminAction(() => apiRequest(
+    `/admin/payments/${payment.id}/verification`,
+    { method: 'PATCH', body: JSON.stringify({ status }) }
+  ));
+
+  const tabsWithCounts = tabs.map(tab => {
+    if (tab.id === 'listings') return { ...tab, label: `Listing management (${Number(summary.pendingCaregivers || 0) + Number(summary.pendingAgencies || 0)} pending)` };
+    if (tab.id === 'payments') return { ...tab, label: `Payments (${summary.pendingPayments ?? 0} pending)` };
+    return tab;
+  });
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+        <header className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-700">
+              <ShieldCheck className="h-4 w-4" /> HireLanka Care · Administration
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Admin panel</h1>
+            <p className="mt-1 text-sm text-slate-500">Manage listings, payments, hospitals, and platform activity.</p>
+          </div>
+          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" /> Admin workspace
           </span>
-          <h1 className="text-2xl font-bold text-[#172B25] mt-1">
-            Admin Overview &amp; Moderation
-          </h1>
-          <p className="text-xs text-[#64746D] mt-0.5">
-            Review caregiver profiles, moderate family reviews, and manage hospital records.
-          </p>
-        </div>
+        </header>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-[#27865C] bg-cyan-50 border border-cyan-200 px-3 py-1 rounded-full flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4"/> Admin workspace
-          </span>
-        </div>
-      </div>
+        {dashboardError && <div role="alert" className="flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <span>{dashboardError}</span>
+          <button type="button" onClick={() => { setDashboardError(''); void loadDashboard().then(loadHospitals).catch(error => setDashboardError(error.message)); }} className="font-semibold underline">Retry</button>
+        </div>}
+        {actionError && <div role="alert" className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <span>{actionError}</span><button type="button" aria-label="Dismiss error" onClick={() => setActionError('')}><X className="h-4 w-4" /></button>
+        </div>}
 
-      {/* Tabs */}
-            {dashboardError ? (<div role="alert" className="flex items-center justify-between gap-4 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-xs text-red-800">
-                <span>{dashboardError}</span>
-                <button type="button" onClick={() => setDashboardRetry(value => value + 1)} className="font-bold underline">Retry</button>
-              </div>) : !dashboard && (<p aria-live="polite" className="text-xs text-[#64746D]">Loading admin data...</p>)}
-            {actionError && <p role="alert" className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-xs text-red-800">{actionError}</p>}
-
-            {/* Tabs */}
-      <div className="flex items-center gap-1 p-1 bg-white border border-[#b1f2ff] rounded-xl overflow-x-auto text-xs font-semibold">
-        {[
-            { id: 'overview', label: t('dashboard') },
-            { id: 'caregivers', label: `Caregivers (${summary?.pendingCaregivers ?? '—'} pending)` },
-            { id: 'hospitals', label: `${t('popularHospitals')} (${hospitals.length})` },
-            { id: 'reviews', label: `Reviews (${summary?.pendingReviews ?? '—'} pending)` }
-        ].map(tab => (<button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} className={`px-4 py-2 rounded-lg transition-colors whitespace-nowrap cursor-pointer ${activeTab === tab.id
-                ? 'bg-[#3dcfff] text-white shadow-xs'
-                : 'text-[#64746D] hover:text-[#172B25] hover:bg-slate-50'}`}>
-            {tab.label}
-          </button>))}
-      </div>
-
-      {/* Tab 1: Overview */}
-      {activeTab === 'overview' && (<div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="text-xs text-[#64746D]">Registered Caregivers</div>
-              <div className="text-3xl font-extrabold text-[#172B25] mt-2 font-mono tabular-nums">
-                 {summary?.totalCaregivers ?? '—'}
-              </div>
-              <div className="text-[11px] text-[#27865C] mt-1 font-medium">
-                {caregivers.filter(c => c.isVerified).length} Verified by Admin
-              </div>
-            </div>
-
-            <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="text-xs text-[#64746D]">Care Agencies</div>
-              <div className="text-3xl font-extrabold text-[#172B25] mt-2 font-mono tabular-nums">
-                 {summary?.totalAgencies ?? '—'}
-              </div>
-              <div className="text-[11px] text-[#64746D] mt-1">
-                Registered agencies
-              </div>
-            </div>
-
-            <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="text-xs text-[#64746D]">Hospitals Indexed</div>
-              <div className="text-3xl font-extrabold text-[#172B25] mt-2 font-mono tabular-nums">
-                {hospitals.length}
-              </div>
-              <div className="text-[11px] text-[#64746D] mt-1">
-                Government &amp; Private facilities
-              </div>
-            </div>
-
-            <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="text-xs text-[#64746D]">Total Family Inquiries</div>
-              <div className="text-3xl font-extrabold text-[#3dcfff] mt-2 font-mono tabular-nums">
-                 {summary?.totalInquiries ?? '—'}
-              </div>
-              <div className="text-[11px] text-[#27865C] mt-1 font-medium">
-                All recorded family inquiries
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Security & Moderation Log */}
-          <div className="bg-white border border-[#b1f2ff] rounded-2xl p-6 shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-[#172B25]">
-              Caregiver Review Scope
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#64746D]">
-              <div className="p-3 bg-[#d8f9ff] rounded-xl border border-[#b1f2ff] space-y-1">
-                <div className="font-bold text-[#172B25]">Profile approval</div>
-                  <p>Verification records an admin decision on the caregiver profile.</p>
-              </div>
-              <div className="p-3 bg-[#d8f9ff] rounded-xl border border-[#b1f2ff] space-y-1">
-                <div className="font-bold text-[#172B25]">Document storage</div>
-                <p>Document uploads are not currently stored in this system.</p>
-              </div>
-              <div className="p-3 bg-[#d8f9ff] rounded-xl border border-[#b1f2ff] space-y-1">
-                <div className="font-bold text-[#172B25]">Current data</div>
-                <p>Review only the profile information shown in the caregiver queue.</p>
-              </div>
-            </div>
-          </div>
-        </div>)}
-
-      {/* Tab 2: Caregiver Verification */}
-      {activeTab === 'caregivers' && (<div className="bg-white border border-[#b1f2ff] rounded-2xl p-6 shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-lg font-bold text-[#172B25]">
-                Caregiver Verification &amp; Credential Audit Queue
-              </h2>
-              <p className="text-xs text-[#64746D] mt-0.5">
-                Review caregiver profile details before granting a verified badge.
-              </p>
-            </div>
-
-            <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 text-[#64746D] absolute left-3 top-2.5"/>
-              <input type="text" placeholder="Search caregiver name..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#d8f9ff] border border-[#b1f2ff] rounded-xl outline-none"/>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-[#b1f2ff] text-[#64746D]">
-                  <th className="py-3 px-3 font-semibold">Caregiver</th>
-                  <th className="py-3 px-3 font-semibold">Age / Exp</th>
-                  <th className="py-3 px-3 font-semibold">Phone (WhatsApp)</th>
-                  <th className="py-3 px-3 font-semibold">Daily Rate</th>
-                  <th className="py-3 px-3 font-semibold">Verification Status</th>
-                  <th className="py-3 px-3 font-semibold text-right">Audit Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#b1f2ff]">
-                {filteredCaregivers.map(cg => (<tr key={cg.id} className="hover:bg-[#d8f9ff]">
-                    <td className="py-3 px-3">
-                      <div className="font-bold text-[#172B25]">{cg.fullName}</div>
-                      <div className="text-[11px] text-[#64746D]">{cg.email}</div>
-                    </td>
-                    <td className="py-3 px-3">
-                      <div>{cg.age} yrs</div>
-                      <div className="text-[#64746D]">{cg.experienceYears} yrs exp</div>
-                    </td>
-                    <td className="py-3 px-3 font-mono">{cg.phoneNumber}</td>
-                    <td className="py-3 px-3 font-mono font-bold text-[#3dcfff]">
-                      Rs. {cg.pricePerDay.toLocaleString()}
-                    </td>
-                    <td className="py-3 px-3">
-                      {cg.isVerified ? (<span className="inline-flex items-center gap-1 text-[#27865C] bg-cyan-50 border border-cyan-200 px-2.5 py-0.5 rounded-full font-semibold">
-                          <CheckCircle2 className="w-3.5 h-3.5"/> Verified Badge Active
-                        </span>) : (<span className="inline-flex items-center gap-1 text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full font-semibold">
-                          <AlertTriangle className="w-3.5 h-3.5"/> Pending Admin Review
-                        </span>)}
-                    </td>
-                    <td className="py-3 px-3 text-right">
-                      <button type="button" onClick={() => setSelectedAuditCg(cg)} className="px-3.5 py-1.5 text-xs font-semibold bg-[#3dcfff] hover:bg-[#1eb5df] text-white rounded-lg transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5">
-                        <FileText className="w-3.5 h-3.5"/>
-                        <span>Review Profile</span>
-                      </button>
-                    </td>
-                  </tr>))}
-              </tbody>
-            </table>
-          </div>
-        </div>)}
-
-      {/* Tab 3: Hospital Management */}
-      {activeTab === 'hospitals' && (<div className="bg-white border border-[#b1f2ff] rounded-2xl p-6 shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-lg font-bold text-[#172B25]">
-                Sri Lankan Hospital Database ({summary?.totalHospitals ?? hospitals.length})
-              </h2>
-              <p className="text-xs text-[#64746D] mt-0.5">
-                Manage government teaching hospitals and private healthcare facilities indexed for search.
-              </p>
-            </div>
-
-            <button type="button" onClick={() => setHospModalOpen(true)} className="px-4 py-2 text-xs font-semibold bg-[#3dcfff] hover:bg-[#1eb5df] text-white rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs">
-              <Plus className="w-4 h-4"/>
-              <span>Add Hospital</span>
+        <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
+          {tabsWithCounts.map(({ id, label, icon: Icon }) => (
+            <button key={id} type="button" onClick={() => { setActiveTab(id); setSearchTerm(''); setActionError(''); }}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${activeTab === id ? 'bg-cyan-700 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}>
+              <Icon className="h-4 w-4" />{label}
             </button>
+          ))}
+        </nav>
+
+        {activeTab === 'overview' && <section className="space-y-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <Metric label="Total caregivers" value={summary.totalCaregivers} note={`${summary.verifiedCaregivers ?? 0} verified`} icon={Users} />
+            <Metric label="Agencies" value={summary.totalAgencies} note={`${summary.pendingAgencies ?? 0} awaiting approval`} icon={Building2} />
+            <Metric label="Pending approvals" value={Number(summary.pendingCaregivers || 0) + Number(summary.pendingAgencies || 0)} note={`${summary.pendingPayments ?? 0} payments to verify`} icon={ShieldCheck} accent="text-amber-700" />
+            <Metric label="Verified revenue" value={money(verifiedRevenue)} note="Listing fees and subscriptions" icon={CircleDollarSign} accent="text-emerald-700" />
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {hospitals.map(h => (<div key={h.id} className="p-4 bg-[#d8f9ff] border border-[#b1f2ff] rounded-xl space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="font-bold text-sm text-[#172B25]">{h.name}</div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 uppercase ${h.hospitalType === 'government'
-                    ? 'bg-cyan-100 text-[#3dcfff]'
-                    : h.hospitalType === 'private' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}`}>
-                    {h.hospitalType === 'unknown' ? 'type not listed' : h.hospitalType}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-xs text-[#64746D]">
-                  <MapPin className="w-3.5 h-3.5 text-[#3dcfff]"/>
-                  <span>{h.location} ({h.district})</span>
-                </div>
-
-                {h.phone && (<div className="text-[11px] font-mono text-[#64746D]">
-                    Ward Desk: {h.phone}
-                  </div>)}
-              </div>))}
-          </div>
-        </div>)}
-
-      {/* Tab 4: Reviews */}
-      {activeTab === 'reviews' && (<div className="bg-white border border-[#b1f2ff] rounded-2xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#b1f2ff]">
-            <h2 className="text-lg font-bold text-[#172B25]">
-              Family Reviews ({reviews.length})
-            </h2>
-            <span className="text-xs text-[#64746D]">
-              Approved reviews are visible on caregiver and agency profiles.
-            </span>
-          </div>
-
-          <div className="divide-y divide-[#b1f2ff]">
-            {reviews.map(r => (<div key={r.id} className="py-4 first:pt-0 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <StarRating rating={r.rating} size="sm"/>
-                    <span className="text-xs font-bold text-[#172B25]">{r.title}</span>
-                  </div>
-                  <span className="text-xs text-[#64746D] font-mono">
-                    {new Date(r.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
-                <p className="text-xs text-[#172B25] leading-relaxed">
-                  &quot;{r.comment}&quot;
-                </p>
-                <div className="text-[11px] text-[#64746D] flex items-center gap-2">
-                  <span>Reviewer: <strong>{r.reviewerName}</strong></span>
-                  <span>· Profile: <strong>{r.revieweeName}</strong></span>
-                  {r.hospitalName && <span>· Hospital: {r.hospitalName}</span>}
-                  <span>· Status: <strong className={r.isVerified ? 'text-[#27865C]' : 'text-amber-700'}>{r.isVerified ? 'Approved' : 'Pending'}</strong></span>
-                  <button type="button" disabled={savingAction} onClick={() => void handleReviewVerification(r, !r.isVerified)} className="ml-auto px-3 py-1 text-xs font-semibold border border-[#b1f2ff] rounded-lg hover:bg-[#d8f9ff] disabled:opacity-50">
-                    {savingAction ? 'Saving...' : r.isVerified ? 'Hide review' : 'Approve review'}
-                  </button>
-                </div>
-              </div>))}
-          </div>
-        </div>)}
-
-      {/* Caregiver Profile Review Modal */}
-      {selectedAuditCg && (<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="max-w-xl w-full bg-white rounded-3xl border border-[#b1f2ff] shadow-2xl p-6 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#b1f2ff]">
-              <div>
-                <span className="text-[11px] font-bold text-[#3dcfff] uppercase tracking-wider">
-                  Caregiver Profile Review
-                </span>
-                <h3 className="text-lg font-bold text-[#172B25]">
-                  Review: {selectedAuditCg.fullName}
-                </h3>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+              <div className="mb-5 flex items-start justify-between">
+                <div><h2 className="font-bold text-slate-900">Needs attention</h2><p className="mt-1 text-xs text-slate-500">Items awaiting an administrator decision</p></div>
+                <button type="button" onClick={() => setActiveTab('listings')} className="text-xs font-semibold text-cyan-700 hover:underline">Review listings</button>
               </div>
-              <button type="button" onClick={() => setSelectedAuditCg(null)} className="text-xs text-[#64746D] hover:text-[#172B25] p-1 font-bold">
-                ✕
-              </button>
-            </div>
-
-            <div className="space-y-4 text-xs">
-              {/* Profile details */}
-              <div className="p-4 bg-[#d8f9ff] rounded-2xl border border-[#b1f2ff] space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="font-bold text-[#172B25] flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#3dcfff]"/>
-                    <span>Caregiver Profile</span>
-                  </div>
-                  <span className={`px-2 py-0.5 rounded font-bold text-[10px] ${selectedAuditCg.isVerified ? 'bg-cyan-100 text-[#3dcfff]' : 'bg-amber-100 text-amber-800'}`}>
-                    {selectedAuditCg.isVerified ? 'Verified' : 'Pending admin review'}
-                  </span>
-                </div>
-                <p className="text-[#64746D]">
-                  Age: <strong>{selectedAuditCg.age} years</strong> · Experience: <strong>{selectedAuditCg.experienceYears} years</strong>
-                </p>
-                <div className="p-2 bg-white rounded-xl border border-dashed border-[#b1f2ff] text-[11px] text-[#64746D] font-mono">
-                  Qualifications: {Array.isArray(selectedAuditCg.qualifications) ? selectedAuditCg.qualifications.join(', ') || 'Not provided' : selectedAuditCg.qualifications || 'Not provided'}
-                </div>
-              </div>
-
-              {/* Contact information */}
-              <div className="p-4 bg-[#d8f9ff] rounded-2xl border border-[#b1f2ff] space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="font-bold text-[#172B25] flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#3dcfff]"/>
-                    <span>Contact Details</span>
-                  </div>
-                  <span className={`px-2 py-0.5 rounded font-bold text-[10px] ${selectedAuditCg.phoneNumber ? 'bg-cyan-100 text-[#3dcfff]' : 'bg-amber-100 text-amber-800'}`}>
-                    {selectedAuditCg.phoneNumber ? 'Phone available' : 'Phone not provided'}
-                  </span>
-                </div>
-                <p className="text-[#64746D]">
-                  Phone: {selectedAuditCg.phoneNumber || 'Not provided'} · Email: {selectedAuditCg.email || 'Not provided'}
-                </p>
-                <div className="p-2 bg-white rounded-xl border border-dashed border-[#b1f2ff] text-[11px] text-[#64746D] font-mono">
-                  Primary hospital: {selectedAuditCg.hospitalName || 'Not provided'}
-                </div>
-              </div>
-
-              {/* Rate details */}
-              <div className="p-4 bg-[#d8f9ff] rounded-2xl border border-[#b1f2ff] space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="font-bold text-[#172B25] flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#3dcfff]"/>
-                    <span>Daily Rate</span>
-                  </div>
-                  <span className="px-2 py-0.5 rounded font-bold text-[10px] bg-cyan-100 text-[#3dcfff]">
-                    Rs. {Number(selectedAuditCg.pricePerDay || 0).toLocaleString()}
-                  </span>
-                </div>
-                <p className="text-[#64746D]">
-                  Review the profile information above before changing verification status.
-                </p>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[['Caregivers', summary.pendingCaregivers], ['Agencies', summary.pendingAgencies], ['Payments', summary.pendingPayments], ['Reviews', summary.pendingReviews]].map(([label, count]) => (
+                  <div key={label} className="rounded-xl bg-slate-50 p-4"><p className="text-xs text-slate-500">{label}</p><p className="mt-2 text-2xl font-bold text-slate-900">{count ?? 0}</p></div>
+                ))}
               </div>
             </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="font-bold text-slate-900">Marketplace</h2>
+              <dl className="mt-4 space-y-3 text-sm">
+                <div className="flex justify-between gap-3"><dt className="text-slate-500">Hospitals</dt><dd className="font-semibold text-slate-900">{summary.totalHospitals ?? hospitals.length}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-slate-500">Family inquiries</dt><dd className="font-semibold text-slate-900">{summary.totalInquiries ?? '—'}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-slate-500">Reviews</dt><dd className="font-semibold text-slate-900">{summary.totalReviews ?? reviews.length}</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>}
 
-            <div className="flex items-center justify-between pt-3 border-t border-[#b1f2ff]">
-              <button type="button" onClick={() => setSelectedAuditCg(null)} className="px-4 py-2 text-xs font-semibold text-[#64746D] hover:text-[#172B25]">
-                Close Review
-              </button>
+        {activeTab === 'listings' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div><h2 className="text-lg font-bold text-slate-900">Listing review queue</h2><p className="mt-1 text-sm text-slate-500">Approve or reject caregiver and agency profiles.</p></div>
+            <label className="relative block w-full md:w-72"><Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <input value={searchTerm} onChange={event => setSearchTerm(event.target.value)} placeholder="Search names or email" className="w-full rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-cyan-600" />
+            </label>
+          </div>
+          <div className="flex gap-2 border-b border-slate-200">
+            {[
+              ['caregivers', `Caregivers (${caregivers.length})`],
+              ['agencies', `Agencies (${agencies.length})`]
+            ].map(([type, label]) => <button key={type} type="button" onClick={() => setListingType(type)} className={`border-b-2 px-3 py-2 text-sm font-semibold ${listingType === type ? 'border-cyan-700 text-cyan-800' : 'border-transparent text-slate-500'}`}>{label}</button>)}
+          </div>
+          {listingType === 'caregivers' ? (
+            visibleCaregivers.length ? <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm">
+              <thead><tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><th className="px-3 py-3">Caregiver</th><th className="px-3 py-3">Experience</th><th className="px-3 py-3">Rate / day</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">Decision</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">{visibleCaregivers.map(person => <tr key={person.id}>
+                <td className="px-3 py-4"><p className="font-semibold text-slate-900">{person.fullName}</p><p className="text-xs text-slate-500">{person.email}</p></td>
+                <td className="px-3 py-4 text-slate-600">{person.experienceYears ?? 0} yrs · {person.age ?? '—'} yrs old</td>
+                <td className="px-3 py-4 font-medium text-slate-700">{money(person.pricePerDay)}</td>
+                <td className="px-3 py-4"><StatusBadge status={person.approvalStatus || (person.isVerified ? 'approved' : 'pending')}>{person.approvalStatus || (person.isVerified ? 'approved' : 'pending')}</StatusBadge></td>
+                <td className="px-3 py-4"><div className="flex justify-end gap-2">
+                  <button disabled={savingAction || person.approvalStatus === 'approved'} onClick={() => void performAdminAction(() => apiRequest(`/admin/caregivers/${person.id}/decision`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }) }))} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40">Approve</button>
+                  <button disabled={savingAction || person.approvalStatus === 'rejected'} onClick={() => void performAdminAction(() => apiRequest(`/admin/caregivers/${person.id}/decision`, { method: 'PATCH', body: JSON.stringify({ status: 'rejected' }) }))} className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40">Reject</button>
+                </div></td>
+              </tr>)}</tbody>
+            </table></div> : <EmptyState>No caregiver listings match this search.</EmptyState>
+          ) : (visibleAgencies.length ? <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm">
+            <thead><tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><th className="px-3 py-3">Agency</th><th className="px-3 py-3">Registration</th><th className="px-3 py-3">Hospital</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">Decision</th></tr></thead>
+            <tbody className="divide-y divide-slate-100">{visibleAgencies.map(agency => <tr key={agency.id}>
+              <td className="px-3 py-4"><p className="font-semibold text-slate-900">{agency.agencyName}</p><p className="text-xs text-slate-500">{agency.email}</p></td>
+              <td className="px-3 py-4 text-slate-600">{agency.registrationNumber || 'Not provided'}</td><td className="px-3 py-4 text-slate-600">{agency.hospitalName || '—'}</td>
+              <td className="px-3 py-4"><StatusBadge status={agency.approvalStatus || (agency.isVerified ? 'approved' : 'pending')}>{agency.approvalStatus || (agency.isVerified ? 'approved' : 'pending')}</StatusBadge></td>
+              <td className="px-3 py-4"><div className="flex justify-end gap-2">
+                <button disabled={savingAction || agency.approvalStatus === 'approved'} onClick={() => void performAdminAction(() => apiRequest(`/admin/agencies/${agency.id}/decision`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }) }))} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40">Approve</button>
+                <button disabled={savingAction || agency.approvalStatus === 'rejected'} onClick={() => void performAdminAction(() => apiRequest(`/admin/agencies/${agency.id}/decision`, { method: 'PATCH', body: JSON.stringify({ status: 'rejected' }) }))} className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40">Reject</button>
+              </div></td>
+            </tr>)}</tbody>
+          </table></div> : <EmptyState>No agency listings match this search.</EmptyState>)}
+        </section>}
 
-              <div className="flex items-center gap-2">
-                <button type="button" disabled={savingAction} onClick={() => void handleCaregiverVerification(selectedAuditCg, !selectedAuditCg.isVerified)} className="px-5 py-2 text-xs font-semibold bg-[#3dcfff] hover:bg-[#1eb5df] text-white rounded-xl shadow-xs disabled:opacity-50">
-                  {savingAction ? 'Saving...' : selectedAuditCg.isVerified ? 'Remove Verified Badge' : 'Approve &amp; Grant Verified Badge'}
-                </button>
+        {activeTab === 'payments' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div><h2 className="text-lg font-bold text-slate-900">Listing fees & subscriptions</h2><p className="mt-1 text-sm text-slate-500">Record offline payments, then verify or reject them. No online payment gateway is connected.</p></div>
+            <button type="button" onClick={() => setShowPaymentForm(true)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cyan-800"><Plus className="h-4 w-4" /> Record payment</button>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <Metric label="Verified revenue" value={money(verifiedRevenue)} icon={CircleDollarSign} accent="text-emerald-700" />
+            <Metric label="Awaiting verification" value={summary.pendingPayments ?? 0} icon={ClipboardList} accent="text-amber-700" />
+            <Metric label="Payment records" value={payments.length} icon={FileText} />
+          </div>
+          <label className="relative block w-full md:w-72"><Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" /><input value={searchTerm} onChange={event => setSearchTerm(event.target.value)} placeholder="Search payer or reference" className="w-full rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-cyan-600" /></label>
+          {visiblePayments.length ? <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm">
+            <thead><tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><th className="px-3 py-3">Payer</th><th className="px-3 py-3">Payment type</th><th className="px-3 py-3">Amount</th><th className="px-3 py-3">Reference</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">Action</th></tr></thead>
+            <tbody className="divide-y divide-slate-100">{visiblePayments.map(payment => <tr key={payment.id}>
+              <td className="px-3 py-4"><p className="font-semibold text-slate-900">{payment.payerName}</p><p className="text-xs text-slate-500">{payment.payerEmail || '—'}</p></td>
+              <td className="px-3 py-4 capitalize text-slate-600">{payment.paymentType.replace('_', ' ')}</td><td className="px-3 py-4 font-semibold">{money(payment.amount)}</td>
+              <td className="px-3 py-4 font-mono text-xs text-slate-600">{payment.reference}</td><td className="px-3 py-4"><StatusBadge status={payment.status}>{payment.status}</StatusBadge></td>
+              <td className="px-3 py-4"><div className="flex justify-end gap-2">
+                <button disabled={savingAction || payment.status === 'verified'} onClick={() => void updatePayment(payment, 'verified')} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40">Verify</button>
+                <button disabled={savingAction || payment.status === 'rejected'} onClick={() => void updatePayment(payment, 'rejected')} className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40">Reject</button>
+              </div></td>
+            </tr>)}</tbody>
+          </table></div> : <EmptyState>No payment records yet. Add a received listing fee or subscription payment to begin verification.</EmptyState>}
+        </section>}
+
+        {activeTab === 'hospitals' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><div><h2 className="text-lg font-bold text-slate-900">Hospital directory</h2><p className="mt-1 text-sm text-slate-500">Add, update, or deactivate hospital listings.</p></div>
+            <button type="button" onClick={() => openHospitalForm()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cyan-800"><Plus className="h-4 w-4" /> Add hospital</button>
+          </div>
+          {hospitals.length ? <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">{hospitals.map(hospital => <article key={hospital.id} className={`rounded-xl border p-4 ${hospital.isActive ? 'border-slate-200 bg-white' : 'border-slate-200 bg-slate-50 opacity-70'}`}>
+            <div className="flex items-start justify-between gap-2"><div><h3 className="font-semibold text-slate-900">{hospital.name}</h3><p className="mt-1 flex items-center gap-1 text-xs text-slate-500"><MapPin className="h-3.5 w-3.5" />{hospital.location}, {hospital.district}</p></div><StatusBadge status={hospital.isActive}>{hospital.isActive ? 'Active' : 'Inactive'}</StatusBadge></div>
+            <p className="mt-3 text-xs capitalize text-slate-500">{hospital.hospitalType} · {hospital.phone || 'No phone listed'}</p>
+            <div className="mt-4 flex gap-2 border-t border-slate-100 pt-3">
+              <button type="button" onClick={() => openHospitalForm(hospital)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Pencil className="h-3.5 w-3.5" /> Edit</button>
+              <button type="button" disabled={savingAction} onClick={() => void performAdminAction(async () => {
+                await apiRequest(`/admin/hospitals/${hospital.id}/activation`, { method: 'PATCH', body: JSON.stringify({ is_active: !hospital.isActive }) });
+                await loadHospitals();
+              })} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50">{hospital.isActive ? 'Deactivate' : 'Activate'}</button>
+            </div>
+          </article>)}</div> : <EmptyState>No hospitals found.</EmptyState>}
+        </section>}
+
+        {activeTab === 'reports' && <section className="space-y-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <Metric label="Verified revenue" value={money(verifiedRevenue)} note="All verified listing fees and subscriptions" icon={CircleDollarSign} accent="text-emerald-700" />
+            <Metric label="Caregiver listings" value={summary.totalCaregivers} note={`${summary.verifiedCaregivers ?? 0} approved`} icon={Users} />
+            <Metric label="Agency listings" value={summary.totalAgencies} note={`${agencies.filter(item => item.isVerified).length} approved`} icon={Building2} />
+            <Metric label="Total listings" value={Number(summary.totalCaregivers || 0) + Number(summary.totalAgencies || 0)} note="Caregivers and agencies" icon={ClipboardList} />
+          </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="font-bold text-slate-900">Verified revenue · last 6 months</h2><p className="mt-1 text-xs text-slate-500">Based on recorded payment dates</p>
+              <div className="mt-6 flex h-48 items-end gap-3 border-b border-slate-200 px-1">
+                {recentRevenue.map(month => <div key={month.key} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                  <span className="text-[10px] font-medium text-slate-500">{month.total ? money(month.total) : ''}</span>
+                  <div className="w-full rounded-t-md bg-cyan-600" style={{ height: `${month.total ? Math.max(6, month.total / Math.max(...recentRevenue.map(item => item.total), 1) * 100) : 3}%` }} />
+                  <span className="pb-2 text-[11px] text-slate-500">{month.label}</span>
+                </div>)}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="font-bold text-slate-900">Listing approval statistics</h2><p className="mt-1 text-xs text-slate-500">Current approval status</p>
+              <div className="mt-6 space-y-5">
+                {[['Caregivers', summary.totalCaregivers, summary.verifiedCaregivers], ['Agencies', summary.totalAgencies, agencies.filter(item => item.isVerified).length]].map(([label, total, approved]) => {
+                  const percentage = total ? Math.round(Number(approved || 0) / Number(total) * 100) : 0;
+                  return <div key={label}><div className="mb-2 flex justify-between text-sm"><span className="font-medium text-slate-700">{label}</span><span className="text-slate-500">{approved || 0} / {total || 0} approved ({percentage}%)</span></div><div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-cyan-600" style={{ width: `${percentage}%` }} /></div></div>;
+                })}
               </div>
             </div>
           </div>
-        </div>)}
+        </section>}
 
-      {/* Add Hospital Modal */}
-      {hospModalOpen && (<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="max-w-md w-full bg-white rounded-2xl border border-[#b1f2ff] shadow-2xl p-6 space-y-4">
-            <h3 className="text-lg font-bold text-[#172B25]">Add Sri Lankan Hospital</h3>
+        {activeTab === 'audit' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div><h2 className="text-lg font-bold text-slate-900">Administrator activity</h2><p className="mt-1 text-sm text-slate-500">Latest recorded administrator actions (up to 200 entries).</p></div>
+          {auditLogs.length ? <div className="overflow-x-auto"><table className="w-full min-w-[700px] text-left text-sm">
+            <thead><tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><th className="px-3 py-3">Action</th><th className="px-3 py-3">Target</th><th className="px-3 py-3">Administrator</th><th className="px-3 py-3">Details</th><th className="px-3 py-3">Date</th></tr></thead>
+            <tbody className="divide-y divide-slate-100">{auditLogs.map(log => <tr key={log.id}>
+              <td className="px-3 py-4 font-semibold text-slate-800">{log.action.replaceAll('.', ' ')}</td><td className="px-3 py-4 capitalize text-slate-600">{log.targetType}{log.targetId ? ` · ${log.targetId}` : ''}</td>
+              <td className="px-3 py-4 text-slate-600">{log.adminName || log.adminEmail || 'Former administrator'}</td><td className="max-w-xs truncate px-3 py-4 font-mono text-xs text-slate-500">{JSON.stringify(log.details || {})}</td>
+              <td className="whitespace-nowrap px-3 py-4 text-xs text-slate-500">{new Date(log.createdAt).toLocaleString()}</td>
+            </tr>)}</tbody>
+          </table></div> : <EmptyState>No administrator actions have been recorded yet.</EmptyState>}
+        </section>}
 
-            <form onSubmit={handleCreateHospital} className="space-y-3.5">
-              <div>
-                <label className="block text-xs font-semibold text-[#172B25] mb-1">
-                  Hospital Name
-                </label>
-                <input type="text" required placeholder="e.g. Base Hospital Panadura" value={newHospName} onChange={e => setNewHospName(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#b1f2ff] rounded-xl outline-none"/>
-              </div>
+        {activeTab === 'reviews' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div><h2 className="text-lg font-bold text-slate-900">Review moderation</h2><p className="mt-1 text-sm text-slate-500">Approve or hide reviews visible on caregiver and agency profiles.</p></div>
+          {reviews.length ? <div className="divide-y divide-slate-100">{reviews.map(review => <article key={review.id} className="flex flex-col gap-3 py-4 first:pt-0 sm:flex-row sm:items-start sm:justify-between">
+            <div><div className="flex items-center gap-2"><span className="font-semibold text-slate-900">{review.title || 'Review'}</span><StatusBadge status={review.isVerified}>{review.isVerified ? 'Approved' : 'Pending'}</StatusBadge></div><p className="mt-1 text-sm text-slate-700">{review.comment}</p><p className="mt-2 text-xs text-slate-500">{review.reviewerName} · {review.revieweeName} · {new Date(review.createdAt).toLocaleDateString()}</p></div>
+            <button type="button" disabled={savingAction} onClick={() => void performAdminAction(() => apiRequest(`/admin/reviews/${review.id}/verification`, { method: 'PATCH', body: JSON.stringify({ is_verified: !review.isVerified }) }))} className="shrink-0 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">{review.isVerified ? 'Hide review' : 'Approve review'}</button>
+          </article>)}</div> : <EmptyState>No reviews found.</EmptyState>}
+        </section>}
+      </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-[#172B25] mb-1">
-                    District
-                  </label>
-                  <select value={newHospDistrict} onChange={e => setNewHospDistrict(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#b1f2ff] rounded-xl outline-none">
-                    <option value="Colombo">Colombo</option>
-                    <option value="Gampaha">Gampaha</option>
-                    <option value="Kalutara">Kalutara</option>
-                    <option value="Kandy">Kandy</option>
-                    <option value="Galle">Galle</option>
-                    <option value="Matara">Matara</option>
-                    <option value="Kurunegala">Kurunegala</option>
-                    <option value="Anuradhapura">Anuradhapura</option>
-                    <option value="Jaffna">Jaffna</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#172B25] mb-1">
-                    Hospital Type
-                  </label>
-                  <select value={newHospType} onChange={e => setNewHospType(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#b1f2ff] rounded-xl outline-none">
-                    <option value="government">Government</option>
-                    <option value="private">Private</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#172B25] mb-1">
-                  Town / Location
-                </label>
-                <input type="text" required placeholder="e.g. Panadura Town" value={newHospLocation} onChange={e => setNewHospLocation(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#b1f2ff] rounded-xl outline-none"/>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#172B25] mb-1">
-                  Hospital Phone
-                </label>
-                <input type="tel" placeholder="+94 38 223 2261" value={newHospPhone} onChange={e => setNewHospPhone(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#b1f2ff] rounded-xl outline-none font-mono"/>
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-3">
-                <button type="button" onClick={() => setHospModalOpen(false)} className="px-4 py-2 text-xs text-[#64746D] hover:text-[#172B25]">
-                  Cancel
-                </button>
-                <button type="submit" className="px-5 py-2 text-xs font-semibold bg-[#3dcfff] text-white rounded-xl hover:bg-[#1eb5df]">
-                  Add Hospital
-                </button>
-              </div>
-            </form>
+      {showHospitalForm && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="hospital-dialog-title">
+        <form onSubmit={saveHospital} className="max-h-[90vh] w-full max-w-xl space-y-4 overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="flex items-center justify-between"><div><h2 id="hospital-dialog-title" className="text-lg font-bold text-slate-900">{editingHospital ? 'Edit hospital' : 'Add hospital'}</h2><p className="mt-1 text-xs text-slate-500">Coordinates are optional when adding; server geocoding may be used.</p></div><button type="button" aria-label="Close dialog" onClick={() => setShowHospitalForm(false)}><X className="h-5 w-5 text-slate-500" /></button></div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[['name', 'Hospital name'], ['location', 'Town / location'], ['district', 'District'], ['phone', 'Phone'], ['latitude', 'Latitude'], ['longitude', 'Longitude']].map(([field, label]) => <label key={field} className="text-xs font-semibold text-slate-700">{label}<input required={['name', 'location', 'district'].includes(field)} type="text" inputMode={['latitude', 'longitude'].includes(field) ? 'decimal' : undefined} value={hospitalForm[field] ?? ''} onChange={event => setHospitalField(field, event.target.value)} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-normal outline-none focus:border-cyan-600" /></label>)}
+            <label className="text-xs font-semibold text-slate-700">Hospital type<select value={hospitalForm.hospital_type || 'government'} onChange={event => setHospitalField('hospital_type', event.target.value)} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-normal"><option value="government">Government</option><option value="private">Private</option><option value="unknown">Unknown</option></select></label>
           </div>
-        </div>)}
-    </div>);
+          <div className="flex justify-end gap-2 border-t border-slate-100 pt-4"><button type="button" onClick={() => setShowHospitalForm(false)} className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button><button type="submit" disabled={savingAction} className="rounded-lg bg-cyan-700 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-800 disabled:opacity-50">{savingAction ? 'Saving…' : editingHospital ? 'Save changes' : 'Add hospital'}</button></div>
+        </form>
+      </div>}
+
+      {showPaymentForm && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="payment-dialog-title">
+        <form onSubmit={savePayment} className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="flex items-center justify-between"><div><h2 id="payment-dialog-title" className="text-lg font-bold text-slate-900">Record received payment</h2><p className="mt-1 text-xs text-slate-500">New records start as pending verification.</p></div><button type="button" aria-label="Close dialog" onClick={() => setShowPaymentForm(false)}><X className="h-5 w-5 text-slate-500" /></button></div>
+          <label className="block text-xs font-semibold text-slate-700">Payer name<input required value={paymentForm.payer_name || ''} onChange={event => setPaymentForm(previous => ({ ...previous, payer_name: event.target.value }))} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-normal" /></label>
+          <label className="block text-xs font-semibold text-slate-700">Payer email<input type="email" value={paymentForm.payer_email || ''} onChange={event => setPaymentForm(previous => ({ ...previous, payer_email: event.target.value }))} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-normal" /></label>
+          <label className="block text-xs font-semibold text-slate-700">Payment type<select value={paymentForm.payment_type || 'listing_fee'} onChange={event => setPaymentForm(previous => ({ ...previous, payment_type: event.target.value }))} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-normal"><option value="listing_fee">Listing fee</option><option value="subscription">Subscription</option></select></label>
+          <label className="block text-xs font-semibold text-slate-700">Amount (LKR)<input required min="0.01" step="0.01" type="number" value={paymentForm.amount || ''} onChange={event => setPaymentForm(previous => ({ ...previous, amount: event.target.value }))} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-normal" /></label>
+          <label className="block text-xs font-semibold text-slate-700">Receipt / transfer reference<input required value={paymentForm.reference || ''} onChange={event => setPaymentForm(previous => ({ ...previous, reference: event.target.value }))} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-normal" /></label>
+          <div className="flex justify-end gap-2 border-t border-slate-100 pt-4"><button type="button" onClick={() => setShowPaymentForm(false)} className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button><button type="submit" disabled={savingAction} className="rounded-lg bg-cyan-700 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-800 disabled:opacity-50">{savingAction ? 'Saving…' : 'Create pending record'}</button></div>
+        </form>
+      </div>}
+    </div>
+  );
 };

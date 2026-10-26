@@ -47,8 +47,11 @@ CREATE TABLE IF NOT EXISTS hospitals (
   longitude NUMERIC(9, 6) NOT NULL CHECK (longitude BETWEEN -180 AND 180),
   hospital_type hospital_category NOT NULL,
   phone VARCHAR(32),
+  is_active BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE hospitals ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true;
 
 CREATE TABLE IF NOT EXISTS caregiver_profiles (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -76,9 +79,20 @@ CREATE TABLE IF NOT EXISTS caregiver_profiles (
   profile_image_url TEXT NOT NULL DEFAULT '',
   is_active BOOLEAN NOT NULL DEFAULT true,
   is_verified BOOLEAN NOT NULL DEFAULT false,
+  approval_status VARCHAR(16) NOT NULL DEFAULT 'pending' CHECK (approval_status IN ('pending', 'approved', 'rejected')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE caregiver_profiles ADD COLUMN IF NOT EXISTS approval_status VARCHAR(16);
+UPDATE caregiver_profiles SET approval_status = CASE WHEN is_verified THEN 'approved' ELSE 'pending' END WHERE approval_status IS NULL;
+ALTER TABLE caregiver_profiles ALTER COLUMN approval_status SET DEFAULT 'pending';
+ALTER TABLE caregiver_profiles ALTER COLUMN approval_status SET NOT NULL;
+DO $$ BEGIN
+  ALTER TABLE caregiver_profiles ADD CONSTRAINT caregiver_profiles_approval_status_check
+    CHECK (approval_status IN ('pending', 'approved', 'rejected'));
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
 CREATE TABLE IF NOT EXISTS agency_profiles (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -99,9 +113,20 @@ CREATE TABLE IF NOT EXISTS agency_profiles (
   services TEXT[] NOT NULL DEFAULT '{}',
   is_active BOOLEAN NOT NULL DEFAULT true,
   is_verified BOOLEAN NOT NULL DEFAULT false,
+  approval_status VARCHAR(16) NOT NULL DEFAULT 'pending' CHECK (approval_status IN ('pending', 'approved', 'rejected')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE agency_profiles ADD COLUMN IF NOT EXISTS approval_status VARCHAR(16);
+UPDATE agency_profiles SET approval_status = CASE WHEN is_verified THEN 'approved' ELSE 'pending' END WHERE approval_status IS NULL;
+ALTER TABLE agency_profiles ALTER COLUMN approval_status SET DEFAULT 'pending';
+ALTER TABLE agency_profiles ALTER COLUMN approval_status SET NOT NULL;
+DO $$ BEGIN
+  ALTER TABLE agency_profiles ADD CONSTRAINT agency_profiles_approval_status_check
+    CHECK (approval_status IN ('pending', 'approved', 'rejected'));
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
 CREATE TABLE IF NOT EXISTS agency_staff (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -159,17 +184,44 @@ CREATE TABLE IF NOT EXISTS inquiries (
   CHECK (caregiver_id IS NOT NULL OR agency_id IS NOT NULL)
 );
 
+CREATE TABLE IF NOT EXISTS payment_records (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  payer_name VARCHAR(160) NOT NULL,
+  payer_email VARCHAR(254) NOT NULL DEFAULT '',
+  payment_type VARCHAR(24) NOT NULL CHECK (payment_type IN ('listing_fee', 'subscription')),
+  amount NUMERIC(10, 2) NOT NULL CHECK (amount > 0),
+  reference VARCHAR(160) NOT NULL UNIQUE,
+  status VARCHAR(16) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'verified', 'rejected')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  verified_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  verified_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS admin_audit_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  admin_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  action VARCHAR(80) NOT NULL,
+  target_type VARCHAR(40) NOT NULL,
+  target_id VARCHAR(160),
+  details JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE INDEX IF NOT EXISTS idx_users_user_type ON users(user_type);
 CREATE INDEX IF NOT EXISTS idx_hospitals_district ON hospitals(district);
 CREATE INDEX IF NOT EXISTS idx_caregivers_hospital ON caregiver_profiles(primary_hospital_id);
+CREATE INDEX IF NOT EXISTS idx_caregivers_approval_status ON caregiver_profiles(approval_status);
 CREATE INDEX IF NOT EXISTS idx_caregivers_availability ON caregiver_profiles(availability_type);
 CREATE INDEX IF NOT EXISTS idx_caregivers_price_hour ON caregiver_profiles(price_per_hour);
 CREATE INDEX IF NOT EXISTS idx_caregivers_price_day ON caregiver_profiles(price_per_day);
 CREATE INDEX IF NOT EXISTS idx_caregivers_age ON caregiver_profiles(age);
 CREATE INDEX IF NOT EXISTS idx_agencies_hospital ON agency_profiles(primary_hospital_id);
+CREATE INDEX IF NOT EXISTS idx_agencies_approval_status ON agency_profiles(approval_status);
 CREATE INDEX IF NOT EXISTS idx_availability_caregiver_date ON availability(caregiver_id, date);
 CREATE INDEX IF NOT EXISTS idx_reviews_reviewee ON reviews(reviewee_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_inquiries_caregiver ON inquiries(caregiver_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_payment_records_status ON payment_records(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_created_at ON admin_audit_logs(created_at DESC);
 
 CREATE OR REPLACE FUNCTION set_updated_at() RETURNS TRIGGER AS $$
 BEGIN

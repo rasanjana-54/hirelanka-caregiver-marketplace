@@ -9,7 +9,8 @@ const caregiverSelect = `
          c.contact_phone AS "contactPhone", c.contact_email AS "contactEmail",
          c.contact_whatsapp AS "contactWhatsapp", c.phone_number AS "phoneNumber",
          c.whatsapp_number AS "whatsappNumber", c.email, c.profile_image_url AS "profileImageUrl",
-         c.is_active AS "isActive", c.is_verified AS "isVerified", c.created_at AS "createdAt",
+         c.is_active AS "isActive", c.is_verified AS "isVerified",
+         c.approval_status AS "approvalStatus", c.created_at AS "createdAt",
          h.name AS "hospitalName", h.latitude AS "hospitalLatitude", h.longitude AS "hospitalLongitude",
          COALESCE(AVG(r.rating), 0)::numeric(3,1) AS rating, COUNT(r.id)::int AS "reviewCount"
   FROM caregiver_profiles c
@@ -25,7 +26,8 @@ const agencySelect = `
          a.price_range_max AS "priceRangeMax", a.contact_phone AS "contactPhone",
          a.contact_email AS "contactEmail", a.contact_whatsapp AS "contactWhatsapp",
          a.show_staff_profiles AS "showStaffProfiles", a.logo_url AS "logoUrl", a.services,
-         a.is_active AS "isActive", a.is_verified AS "isVerified", a.created_at AS "createdAt",
+         a.is_active AS "isActive", a.is_verified AS "isVerified",
+         a.approval_status AS "approvalStatus", a.created_at AS "createdAt",
          CASE WHEN a.show_staff_profiles THEN (
            SELECT COALESCE(json_agg(json_build_object(
              'id', s.id, 'agencyId', s.agency_id, 'staffName', s.staff_name,
@@ -68,20 +70,44 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
     return next();
   };
 
+  const recordAdminAction = (adminId, action, targetType, targetId, details = {}) =>
+    query(
+      `INSERT INTO admin_audit_logs (admin_id, action, target_type, target_id, details)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [adminId, action, targetType, targetId ? String(targetId) : null, JSON.stringify(details)]
+    );
+
   router.get('/admin/dashboard', requireAuth, requireAdmin, async (req, res) => {
     try {
-      const [summaryResult, caregiversResult, reviewsResult] = await Promise.all([
+      const [summaryResult, caregiversResult, agenciesResult, paymentsResult, reviewsResult] = await Promise.all([
         query(`SELECT
           (SELECT COUNT(*)::int FROM users WHERE user_type <> 'admin') AS "totalUsers",
           (SELECT COUNT(*)::int FROM caregiver_profiles) AS "totalCaregivers",
           (SELECT COUNT(*) FILTER (WHERE is_verified)::int FROM caregiver_profiles) AS "verifiedCaregivers",
-          (SELECT COUNT(*) FILTER (WHERE NOT is_verified)::int FROM caregiver_profiles) AS "pendingCaregivers",
+          (SELECT COUNT(*) FILTER (WHERE approval_status = 'pending')::int FROM caregiver_profiles) AS "pendingCaregivers",
           (SELECT COUNT(*)::int FROM agency_profiles) AS "totalAgencies",
-          (SELECT COUNT(*)::int FROM hospitals) AS "totalHospitals",
+          (SELECT COUNT(*)::int FROM hospitals WHERE is_active = true) AS "totalHospitals",
           (SELECT COUNT(*)::int FROM inquiries) AS "totalInquiries",
+          (SELECT COUNT(*) FILTER (WHERE approval_status = 'pending')::int FROM agency_profiles) AS "pendingAgencies",
           (SELECT COUNT(*)::int FROM reviews) AS "totalReviews",
-          (SELECT COUNT(*) FILTER (WHERE NOT is_verified)::int FROM reviews) AS "pendingReviews"`),
+          (SELECT COUNT(*) FILTER (WHERE NOT is_verified)::int FROM reviews) AS "pendingReviews",
+          (SELECT COUNT(*)::int FROM payment_records WHERE status = 'pending') AS "pendingPayments",
+          (SELECT COALESCE(SUM(amount), 0)::numeric(12,2) FROM payment_records WHERE status = 'verified') AS revenue`),
         query(`${caregiverSelect} GROUP BY c.id, h.id ORDER BY c.created_at DESC`),
+        query(`SELECT a.id, a.user_id AS "userId", a.agency_name AS "agencyName",
+                      a.registration_number AS "registrationNumber", a.description, a.num_caregivers AS "numCaregivers",
+                      a.contact_phone AS "contactPhone", a.contact_email AS "contactEmail",
+                      a.is_active AS "isActive", a.is_verified AS "isVerified",
+                      a.approval_status AS "approvalStatus", a.created_at AS "createdAt",
+                      u.email, h.name AS "hospitalName"
+               FROM agency_profiles a
+               JOIN users u ON u.id = a.user_id
+               LEFT JOIN hospitals h ON h.id = a.primary_hospital_id
+               ORDER BY a.created_at DESC`),
+        query(`SELECT id, payer_name AS "payerName", payer_email AS "payerEmail",
+                      payment_type AS "paymentType", amount, reference, status, created_at AS "createdAt",
+                      verified_at AS "verifiedAt"
+               FROM payment_records ORDER BY created_at DESC`),
         query(`SELECT r.id, r.reviewer_id AS "reviewerId", u.full_name AS "reviewerName",
                       r.reviewee_id AS "revieweeId", r.reviewee_type AS "revieweeType",
                       COALESCE(c.full_name, a.agency_name, 'Unknown profile') AS "revieweeName",
@@ -97,6 +123,8 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
         success: true,
         summary: summaryResult.rows[0],
         caregivers: caregiversResult.rows,
+        agencies: agenciesResult.rows,
+        payments: paymentsResult.rows,
         reviews: reviewsResult.rows
       });
     } catch (error) {
@@ -114,9 +142,170 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
         [req.params.review_id, req.body.is_verified]
       );
       if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'Review not found');
+      await recordAdminAction(req.user.id, 'review.verification_updated', 'review', rows[0].id, { isVerified: req.body.is_verified });
       res.json({ success: true, review: rows[0] });
     } catch (error) {
       handleError(res, error, 'Could not update review visibility');
+    }
+  });
+
+  router.patch('/admin/agencies/:agency_id/verification', requireAuth, requireAdmin, async (req, res) => {
+    if (typeof req.body.is_verified !== 'boolean') {
+      return createErrorResponse(res, 400, 'VALIDATION_ERROR', 'is_verified must be a boolean');
+    }
+    try {
+      const { rows } = await query(
+        `UPDATE agency_profiles SET is_verified = $2, approval_status = $3
+         WHERE id::text = $1 RETURNING id, is_verified AS "isVerified"`,
+        [req.params.agency_id, req.body.is_verified, req.body.is_verified ? 'approved' : 'pending']
+      );
+      if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'Agency profile not found');
+      await recordAdminAction(req.user.id, req.body.is_verified ? 'agency.approved' : 'agency.pending', 'agency', rows[0].id);
+      res.json({ success: true, agency: rows[0] });
+    } catch (error) {
+      handleError(res, error, 'Could not update agency verification');
+    }
+  });
+
+  router.patch('/admin/agencies/:agency_id/decision', requireAuth, requireAdmin, async (req, res) => {
+    const { status } = req.body;
+    if (!['approved', 'rejected'].includes(status)) {
+      return createErrorResponse(res, 400, 'VALIDATION_ERROR', 'status must be approved or rejected');
+    }
+    try {
+      const { rows } = await query(
+        `UPDATE agency_profiles SET approval_status = $2, is_verified = ($2 = 'approved')
+         WHERE id::text = $1 RETURNING id, is_verified AS "isVerified", approval_status AS "approvalStatus"`,
+        [req.params.agency_id, status]
+      );
+      if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'Agency profile not found');
+      await recordAdminAction(req.user.id, `agency.${status}`, 'agency', rows[0].id);
+      res.json({ success: true, agency: rows[0] });
+    } catch (error) {
+      handleError(res, error, 'Could not update agency decision');
+    }
+  });
+
+  router.post('/admin/payments', requireAuth, requireAdmin, async (req, res) => {
+    const { payer_name: payerName, payer_email: payerEmail, payment_type: paymentType, amount, reference } = req.body;
+    const numericAmount = Number(amount);
+    if (typeof payerName !== 'string' || !payerName.trim() ||
+        !['listing_fee', 'subscription'].includes(paymentType) ||
+        !Number.isFinite(numericAmount) || numericAmount <= 0 ||
+        typeof reference !== 'string' || !reference.trim()) {
+      return createErrorResponse(res, 400, 'VALIDATION_ERROR', 'Payer, payment type, a positive amount, and reference are required');
+    }
+    try {
+      const { rows } = await query(
+        `INSERT INTO payment_records (payer_name, payer_email, payment_type, amount, reference)
+         VALUES ($1, $2, $3, $4, $5)
+         RETURNING id, payer_name AS "payerName", payer_email AS "payerEmail",
+                   payment_type AS "paymentType", amount, reference, status, created_at AS "createdAt"`,
+        [payerName.trim(), typeof payerEmail === 'string' ? payerEmail.trim() : '', paymentType, numericAmount, reference.trim()]
+      );
+      await recordAdminAction(req.user.id, 'payment.record_created', 'payment', rows[0].id, {
+        paymentType, amount: numericAmount, reference: reference.trim()
+      });
+      res.status(201).json({ success: true, payment: rows[0] });
+    } catch (error) {
+      handleError(res, error, 'Could not record payment');
+    }
+  });
+
+  router.patch('/admin/payments/:payment_id/verification', requireAuth, requireAdmin, async (req, res) => {
+    const { status } = req.body;
+    if (!['verified', 'rejected'].includes(status)) {
+      return createErrorResponse(res, 400, 'VALIDATION_ERROR', 'status must be verified or rejected');
+    }
+    try {
+      const { rows } = await query(
+        `UPDATE payment_records
+         SET status = $2, verified_by = CASE WHEN $2 = 'verified' THEN $3 ELSE NULL END,
+             verified_at = CASE WHEN $2 = 'verified' THEN now() ELSE NULL END
+         WHERE id::text = $1
+         RETURNING id, payer_name AS "payerName", payer_email AS "payerEmail",
+                   payment_type AS "paymentType", amount, reference, status, created_at AS "createdAt"`,
+        [req.params.payment_id, status, req.user.id]
+      );
+      if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'Payment record not found');
+      await recordAdminAction(req.user.id, `payment.${status}`, 'payment', rows[0].id, { reference: rows[0].reference });
+      res.json({ success: true, payment: rows[0] });
+    } catch (error) {
+      handleError(res, error, 'Could not update payment status');
+    }
+  });
+
+  router.get('/admin/audit-logs', requireAuth, requireAdmin, async (req, res) => {
+    try {
+      const { rows } = await query(
+        `SELECT l.id, l.action, l.target_type AS "targetType", l.target_id AS "targetId",
+                l.details, l.created_at AS "createdAt", u.full_name AS "adminName", u.email AS "adminEmail"
+         FROM admin_audit_logs l
+         LEFT JOIN users u ON u.id = l.admin_id
+         ORDER BY l.created_at DESC
+         LIMIT 200`
+      );
+      res.json({ success: true, logs: rows });
+    } catch (error) {
+      handleError(res, error, 'Could not load audit logs');
+    }
+  });
+
+  router.get('/admin/hospitals', requireAuth, requireAdmin, async (req, res) => {
+    try {
+      const { rows } = await query(
+        `SELECT id, name, location, district, latitude, longitude,
+                hospital_type AS "hospitalType", phone, is_active AS "isActive"
+         FROM hospitals ORDER BY district, name`
+      );
+      res.json({ success: true, hospitals: rows });
+    } catch (error) {
+      handleError(res, error, 'Could not load hospital records');
+    }
+  });
+
+  router.put('/admin/hospitals/:hospital_id', requireAuth, requireAdmin, async (req, res) => {
+    const allowed = ['name', 'location', 'district', 'hospital_type', 'phone', 'latitude', 'longitude'];
+    const entries = Object.entries(req.body).filter(([key]) => allowed.includes(key));
+    if (!entries.length) return createErrorResponse(res, 400, 'VALIDATION_ERROR', 'At least one hospital field is required');
+    const requiredFields = ['name', 'location', 'district'];
+    if (requiredFields.some(field => field in req.body && (typeof req.body[field] !== 'string' || !req.body[field].trim())) ||
+        ('hospital_type' in req.body && !['government', 'private', 'unknown'].includes(req.body.hospital_type)) ||
+        ['latitude', 'longitude'].some(field => field in req.body && !Number.isFinite(Number(req.body[field])))) {
+      return createErrorResponse(res, 400, 'VALIDATION_ERROR', 'Hospital details are invalid');
+    }
+    try {
+      const values = entries.map(([key, value]) => key === 'phone' && value === '' ? null : value);
+      const assignments = entries.map(([key], index) => `${key} = $${index + 2}`).join(', ');
+      const { rows } = await query(
+        `UPDATE hospitals SET ${assignments} WHERE id::text = $1
+         RETURNING id, name, location, district, latitude, longitude,
+                   hospital_type AS "hospitalType", phone, is_active AS "isActive"`,
+        [req.params.hospital_id, ...values]
+      );
+      if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'Hospital not found');
+      await recordAdminAction(req.user.id, 'hospital.updated', 'hospital', rows[0].id, { fields: entries.map(([key]) => key) });
+      res.json({ success: true, hospital: rows[0] });
+    } catch (error) {
+      handleError(res, error, 'Could not update hospital');
+    }
+  });
+
+  router.patch('/admin/hospitals/:hospital_id/activation', requireAuth, requireAdmin, async (req, res) => {
+    if (typeof req.body.is_active !== 'boolean') {
+      return createErrorResponse(res, 400, 'VALIDATION_ERROR', 'is_active must be a boolean');
+    }
+    try {
+      const { rows } = await query(
+        `UPDATE hospitals SET is_active = $2 WHERE id::text = $1
+         RETURNING id, name, is_active AS "isActive"`,
+        [req.params.hospital_id, req.body.is_active]
+      );
+      if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'Hospital not found');
+      await recordAdminAction(req.user.id, req.body.is_active ? 'hospital.activated' : 'hospital.deactivated', 'hospital', rows[0].id);
+      res.json({ success: true, hospital: rows[0] });
+    } catch (error) {
+      handleError(res, error, 'Could not update hospital status');
     }
   });
 
@@ -125,7 +314,7 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
       const { rows } = await query(
         `SELECT h.id, h.name, ${hospitalAliasesSql} AS aliases, h.location, h.district,
                 h.latitude, h.longitude, h.hospital_type AS "hospitalType", h.phone
-         FROM hospitals h ORDER BY h.district, h.name`
+         FROM hospitals h WHERE h.is_active = true ORDER BY h.district, h.name`
       );
       res.json({ success: true, hospitals: rows });
     } catch (error) {
@@ -140,8 +329,9 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
         `SELECT h.id, h.name, ${hospitalAliasesSql} AS aliases, h.location, h.district,
                 h.latitude, h.longitude, h.hospital_type AS "hospitalType", h.phone
          FROM hospitals h
-         WHERE h.name ILIKE $1 OR h.location ILIKE $1 OR h.district ILIKE $1
+         WHERE h.is_active = true AND (h.name ILIKE $1 OR h.location ILIKE $1 OR h.district ILIKE $1
             OR EXISTS (SELECT 1 FROM unnest(${hospitalAliasesSql}) AS alias(name) WHERE alias.name ILIKE $1)
+         )
          ORDER BY CASE WHEN lower(h.name) = lower($2) THEN 0 ELSE 1 END, h.name
          LIMIT 20`,
         [term, String(req.query.query || '').trim()]
@@ -198,9 +388,11 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
       const { rows: [hospital] } = await query(
         `INSERT INTO hospitals (name, location, district, latitude, longitude, hospital_type, phone)
          VALUES ($1,$2,$3,$4,$5,$6,$7)
-         RETURNING id, name, location, district, latitude, longitude, hospital_type AS "hospitalType", phone`,
+         RETURNING id, name, location, district, latitude, longitude,
+                   hospital_type AS "hospitalType", phone, is_active AS "isActive"`,
         [name.trim(), location.trim(), district.trim(), latitude, longitude, hospitalType, phone || null]
       );
+      await recordAdminAction(req.user.id, 'hospital.created', 'hospital', hospital.id, { name: hospital.name });
       res.status(201).json({ success: true, hospital });
     } catch (error) {
       handleError(res, error, 'Could not add hospital');
@@ -209,7 +401,7 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
 
   router.get('/search', async (req, res) => {
     const values = [];
-    const filters = ['c.is_active = true'];
+    const filters = ['c.is_active = true', "c.approval_status <> 'rejected'"];
     const {
       hospital_id: hospitalId, age_min: ageMin, age_max: ageMax, availability,
       price_min: priceMin, price_max: priceMax, district, gender, available_on: availableOn,
@@ -316,13 +508,34 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
     if (req.user.userType !== 'admin') return createErrorResponse(res, 403, 'UNAUTHORIZED', 'Administrator access is required');
     try {
       const { rows } = await query(
-        'UPDATE caregiver_profiles SET is_verified = $2 WHERE id::text = $1 RETURNING id',
-        [req.params.caregiver_id, !!req.body.is_verified]
+        `UPDATE caregiver_profiles SET is_verified = $2, approval_status = $3
+         WHERE id::text = $1 RETURNING id`,
+        [req.params.caregiver_id, !!req.body.is_verified, req.body.is_verified ? 'approved' : 'pending']
       );
       if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'Caregiver profile not found');
+      await recordAdminAction(req.user.id, req.body.is_verified ? 'caregiver.approved' : 'caregiver.pending', 'caregiver', rows[0].id);
       res.json({ success: true });
     } catch (error) {
       handleError(res, error, 'Could not update verification status');
+    }
+  });
+
+  router.patch('/admin/caregivers/:caregiver_id/decision', requireAuth, requireAdmin, async (req, res) => {
+    const { status } = req.body;
+    if (!['approved', 'rejected'].includes(status)) {
+      return createErrorResponse(res, 400, 'VALIDATION_ERROR', 'status must be approved or rejected');
+    }
+    try {
+      const { rows } = await query(
+        `UPDATE caregiver_profiles SET approval_status = $2, is_verified = ($2 = 'approved')
+         WHERE id::text = $1 RETURNING id, is_verified AS "isVerified", approval_status AS "approvalStatus"`,
+        [req.params.caregiver_id, status]
+      );
+      if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'Caregiver profile not found');
+      await recordAdminAction(req.user.id, `caregiver.${status}`, 'caregiver', rows[0].id);
+      res.json({ success: true, caregiver: rows[0] });
+    } catch (error) {
+      handleError(res, error, 'Could not update caregiver decision');
     }
   });
 
@@ -334,6 +547,7 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
         [req.params.user_id, !!req.body.is_verified]
       );
       if (!rows[0]) return createErrorResponse(res, 404, 'NOT_FOUND', 'User not found');
+      await recordAdminAction(req.user.id, req.body.is_verified ? 'user.verified' : 'user.unverified', 'user', rows[0].id);
       res.json({ success: true });
     } catch (error) {
       handleError(res, error, 'Could not update user verification status');
@@ -522,7 +736,7 @@ export const createMarketplaceRouter = ({ query, pool, requireAuth, createErrorR
 
   router.get('/agencies', async (req, res) => {
     try {
-      const { rows } = await query(`${agencySelect} WHERE a.is_active = true GROUP BY a.id ORDER BY a.created_at DESC`);
+      const { rows } = await query(`${agencySelect} WHERE a.is_active = true AND a.approval_status <> 'rejected' GROUP BY a.id ORDER BY a.created_at DESC`);
       res.json({ success: true, agencies: rows });
     } catch (error) {
       handleError(res, error, 'Could not load agencies');

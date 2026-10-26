@@ -49,8 +49,12 @@ This contains everything you need to run your app locally.
 
 The frontend uses React Router and a custom date calendar. It sends search, profile, availability, review, inquiry, and hospital operations to the Express API. The API hashes passwords with bcrypt, signs JWTs, uses parameterized PostgreSQL queries, restricts CORS to `CLIENT_ORIGIN`, and applies a 100-request-per-minute API limit.
 
+## Admin panel
+
+Sign in with an admin account created using `npm run db:create-admin`, then open `/admin`. The admin panel supports caregiver and agency listing approvals, review moderation, hospital creation/editing/activation, offline listing-fee and subscription records, payment verification, revenue/listing reports, and administrator audit history. Admin actions and payment records are stored in PostgreSQL by the normal `npm run db:migrate` schema migration.
+
+There is no online payment gateway or caregiver-payment processing. Administrators can record offline fee/subscription payments with a receipt or transfer reference; records remain pending until verified or rejected.
+
 ## AWS Deployment
 
 Use EC2 (or another Node.js host) for Express and private RDS PostgreSQL for persistence. Allow inbound port 5432 to RDS only from the EC2 security group; do not expose the database publicly. Set `DATABASE_SSL=true`, `DATABASE_URL`, `JWT_SECRET`, `CLIENT_ORIGIN`, `GOOGLE_MAPS_API_KEY`, and `VITE_API_URL` as deployment secrets/configuration. Put the web/API endpoints behind HTTPS (for example, an Application Load Balancer with an ACM certificate), and restrict the Google key to the Geocoding API and the server's egress IP. Run `npm run db:migrate` as a deployment step before starting the API.
-
-No payment integration is included.
