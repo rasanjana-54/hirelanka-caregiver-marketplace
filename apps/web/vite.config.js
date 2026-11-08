@@ -7,6 +7,7 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
     return {
+        root: rootDir,
         plugins: [react(), tailwindcss()],
         resolve: {
             alias: {

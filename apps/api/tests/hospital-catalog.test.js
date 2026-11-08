@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { OPENSTREETMAP_HOSPITALS } from '../src/data/openStreetMapHospitals.js';
+import { OPENSTREETMAP_HOSPITALS } from '../../web/src/data/openStreetMapHospitals.js';
 
 test('OpenStreetMap hospital catalog contains complete, deduplicated Sri Lankan entries', () => {
   assert.equal(OPENSTREETMAP_HOSPITALS.length, 371);

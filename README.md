@@ -4,7 +4,7 @@
 
 
 
-This contains everything you need to run your app locally.
+This repository contains the HireLanka Care web app, administrator app, and Express API.
 
 
 
@@ -16,8 +16,11 @@ This contains everything you need to run your app locally.
 1. Install dependencies:
    `npm install`
 
-2. Run the app:
+2. Run the marketplace web app:
    `npm run dev`
+
+3. Run the standalone admin scaffold (in another terminal):
+   `npm run dev:admin`
 
 ## PostgreSQL and Express API
 
@@ -52,6 +55,8 @@ The frontend uses React Router and a custom date calendar. It sends search, prof
 ## Admin panel
 
 Sign in with an admin account created using `npm run db:create-admin`, then open `/admin`. The admin panel supports caregiver and agency listing approvals, review moderation, hospital creation/editing/activation, offline listing-fee and subscription records, payment verification, revenue/listing reports, and administrator audit history. Admin actions and payment records are stored in PostgreSQL by the normal `npm run db:migrate` schema migration.
+
+The standalone admin scaffold is available at `http://localhost:3001`. It shares the API and authentication token with the web app. Its dashboard, listing, payment, report, and audit-log pages use existing administrator API endpoints; administrator-user management is a placeholder until a corresponding API is added. The existing `/admin` experience in the marketplace remains available.
 
 There is no online payment gateway or caregiver-payment processing. Administrators can record offline fee/subscription payments with a receipt or transfer reference; records remain pending until verified or rejected.
 

@@ -1,18 +1,20 @@
 {
-  "name": "react-example",
+  "name": "hirelanka-care",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "server": "node server.js",
-      "test": "node --test",
-    "db:migrate": "node db.js migrate",
-    "db:create-admin": "node scripts/create-admin.js",
-    "build": "vite build",
-    "preview": "vite preview",
-    "clean": "rm -rf dist",
-    "lint": "eslint src"
+    "dev": "vite --config apps/web/vite.config.js --port=3000 --host=0.0.0.0",
+    "dev:admin": "vite --config apps/admin/vite.config.js --port=3001 --host=0.0.0.0",
+    "server": "node apps/api/server.js",
+    "test": "node --test apps/api/tests/admin-routes.test.js apps/api/tests/hospital-catalog.test.js",
+    "db:migrate": "node apps/api/db.js migrate",
+    "db:create-admin": "node apps/api/scripts/create-admin.js",
+    "build": "vite build --config apps/web/vite.config.js",
+    "build:admin": "vite build --config apps/admin/vite.config.js",
+    "preview": "vite preview --config apps/web/vite.config.js",
+    "clean": "node -e \"import('node:fs/promises').then(fs => Promise.all(['apps/web/dist', 'apps/admin/dist'].map(path => fs.rm(path, { recursive: true, force: true }))))\"",
+    "lint": "eslint apps/web/src apps/admin/src"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import { OPENSTREETMAP_HOSPITALS } from './src/data/openStreetMapHospitals.js';
+import { OPENSTREETMAP_HOSPITALS } from '../web/src/data/openStreetMapHospitals.js';
 
 const { Pool } = pg;
 
