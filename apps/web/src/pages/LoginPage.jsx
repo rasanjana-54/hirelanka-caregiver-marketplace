@@ -46,13 +46,13 @@ export const LoginPage = () => {
     return (<div className="min-h-[calc(100vh-16rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl border border-[#b1f2ff] shadow-lg overflow-hidden">
         {/* Left Branding Column */}
-        <div className="lg:col-span-5 bg-[#3dcfff] p-8 text-white flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-[#3dcfff] p-8 text-[#062B38] flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 rounded-lg bg-white text-[#3dcfff] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-white text-[#0a7a9e] flex items-center justify-center font-bold">
                 <HeartHandshake className="w-5 h-5"/>
               </div>
-              <span className="text-xl font-bold tracking-tight">HireLanka Care</span>
+              <span className="text-xl font-bold tracking-tight">CareLanka</span>
             </div>
 
             <h2 className="text-2xl font-extrabold leading-snug">
@@ -83,7 +83,7 @@ export const LoginPage = () => {
         <div className="lg:col-span-7 p-8 sm:p-10 space-y-6">
           <div>
             <h3 className="text-2xl font-bold text-[#172B25]">{t('login')}</h3>
-            <p className="text-xs text-[#64746D] mt-1">
+            <p className="text-xs text-[#526059] mt-1">
               {t('loginSubtitle')}
             </p>
           </div>
@@ -105,27 +105,27 @@ export const LoginPage = () => {
                 <label className="text-xs font-semibold text-[#172B25]">
                   {t('password')}
                 </label>
-                <Link to="/forgot-password" className="text-xs text-[#3dcfff] hover:underline">
+                <Link to="/forgot-password" className="text-xs text-[#0a7a9e] hover:underline">
                   {t('forgotPassword')}
                 </Link>
               </div>
               <div className="relative">
                 <input type={showPassword ? 'text' : 'password'} required value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" className="w-full px-3.5 py-2.5 text-xs bg-[#d8f9ff] border border-[#b1f2ff] rounded-xl text-[#172B25] focus:bg-white focus:border-[#3dcfff] outline-none transition-colors"/>
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-[#64746D] hover:text-[#172B25]">
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-[#526059] hover:text-[#172B25]">
                   {showPassword ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
                 </button>
               </div>
             </div>
 
-            <button type="submit" disabled={loading} className="w-full py-3 px-4 text-xs font-bold text-white bg-[#3dcfff] hover:bg-[#1eb5df] rounded-xl transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50">
+            <button type="submit" disabled={loading} className="w-full py-3 px-4 text-xs font-bold text-[#062B38] bg-[#3dcfff] hover:bg-[#1eb5df] rounded-xl transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50">
               <span>{loading ? 'Signing in...' : t('signInBtn')}</span>
               <ArrowRight className="w-3.5 h-3.5"/>
             </button>
           </form>
 
-          <div className="text-center text-xs text-[#64746D] pt-2">
+          <div className="text-center text-xs text-[#526059] pt-2">
             <span>{t('dontHaveAccount')} </span>
-            <Link to="/register" className="text-[#3dcfff] font-semibold hover:underline">
+            <Link to="/register" className="text-[#0a7a9e] font-semibold hover:underline">
               {t('registerHere')}
             </Link>
           </div>

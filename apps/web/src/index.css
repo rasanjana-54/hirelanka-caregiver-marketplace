@@ -16,6 +16,14 @@
   --color-hl-success: #63e5ff;
   --color-hl-warning: #8aecff;
   --color-hl-error: #D9534F;
+  --color-hl-ink-on-brand: #062B38;
+  --color-hl-link: #0a7a9e;
+
+  /* Slightly larger small text so labels/buttons are easier to read */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5rem;
 }
 
 body {
@@ -23,6 +31,31 @@ body {
   background: linear-gradient(180deg, #3dcfff 0%, #63e5ff 30%, #8aecff 62%, #d8f9ff 100%);
   color: #172B25;
   -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Sinhala / Tamil glyphs need more vertical room */
+html[lang='si'] body,
+html[lang='ta'] body { line-height: 1.75; }
+
+/* Comfortable touch targets on phones */
+@media (pointer: coarse) {
+  button, [role='button'], select, input:not([type='checkbox']):not([type='radio']) { min-height: 44px; }
+}
+
+/* Skip link for keyboard / screen-reader users */
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: #172B25; color: #fff; padding: .6rem 1rem; border-radius: .75rem;
+  font-weight: 600; transition: top .15s;
+}
+.skip-link:focus { top: .75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
 /* Custom focus ring */

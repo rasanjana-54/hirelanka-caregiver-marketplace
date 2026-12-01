@@ -21,7 +21,7 @@ export const AdminLayout = ({ user, onLogout }) => {
     <div className="min-h-screen md:flex">
       <aside className="flex w-full flex-col bg-slate-950 p-5 text-white md:min-h-screen md:w-64">
         <div className="mb-8">
-          <p className="text-lg font-bold">HireLanka Care</p>
+          <p className="text-lg font-bold">CareLanka</p>
           <p className="mt-1 text-xs text-slate-400">Administration</p>
         </div>
         <nav className="flex flex-wrap gap-1 md:flex-col">

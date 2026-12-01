@@ -22,7 +22,7 @@ export const LoginPage = ({ onLogin, error }) => {
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
       <form className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm" onSubmit={submit}>
-        <p className="text-sm font-semibold text-emerald-700">HireLanka Care</p>
+        <p className="text-sm font-semibold text-emerald-700">CareLanka</p>
         <h1 className="mt-2 text-2xl font-bold">Administrator sign in</h1>
         <p className="mt-2 text-sm text-slate-500">Use an administrator account to continue.</p>
         {(loginError || error) && <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{loginError || error}</p>}

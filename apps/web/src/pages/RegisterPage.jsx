@@ -25,7 +25,7 @@ export const RegisterPage = () => {
             return;
         }
         if (!agreeTerms) {
-            setError('Please agree to the HireLanka Care Terms & Conditions.');
+            setError('Please agree to the CareLanka Terms & Conditions.');
             return;
         }
         setLoading(true);
@@ -62,13 +62,13 @@ export const RegisterPage = () => {
     return (<div className="min-h-[calc(100vh-16rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl border border-[#b1f2ff] shadow-lg overflow-hidden">
         {/* Left Info Panel */}
-        <div className="lg:col-span-5 bg-[#3dcfff] p-8 text-white flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-[#3dcfff] p-8 text-[#062B38] flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 rounded-lg bg-white text-[#3dcfff] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-white text-[#0a7a9e] flex items-center justify-center font-bold">
                 <HeartHandshake className="w-5 h-5"/>
               </div>
-              <span className="text-xl font-bold tracking-tight">HireLanka Care</span>
+              <span className="text-xl font-bold tracking-tight">CareLanka</span>
             </div>
 
             <h2 className="text-2xl font-extrabold leading-snug">
@@ -99,7 +99,7 @@ export const RegisterPage = () => {
         <div className="lg:col-span-7 p-8 sm:p-10 space-y-6">
           <div>
             <h3 className="text-2xl font-bold text-[#172B25]">{t('createAccountBtn')}</h3>
-            <p className="text-xs text-[#64746D] mt-1">
+            <p className="text-xs text-[#526059] mt-1">
               {t('iAmA')}
             </p>
           </div>
@@ -107,22 +107,22 @@ export const RegisterPage = () => {
           {/* Account Type Selector */}
           <div className="grid grid-cols-3 gap-2 p-1.5 bg-[#d8f9ff] border border-[#b1f2ff] rounded-2xl">
             <button type="button" onClick={() => setUserType('family')} className={`p-2.5 rounded-xl text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${userType === 'family'
-            ? 'bg-white text-[#3dcfff] shadow-xs font-bold border border-[#b1f2ff]'
-            : 'text-[#64746D] hover:text-[#172B25]'}`}>
+            ? 'bg-white text-[#0a7a9e] shadow-xs font-bold border border-[#b1f2ff]'
+            : 'text-[#526059] hover:text-[#172B25]'}`}>
               <User className="w-4 h-4"/>
               <span className="text-xs">{t('familyOption')}</span>
             </button>
 
             <button type="button" onClick={() => setUserType('individual')} className={`p-2.5 rounded-xl text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${userType === 'individual'
-            ? 'bg-white text-[#3dcfff] shadow-xs font-bold border border-[#b1f2ff]'
-            : 'text-[#64746D] hover:text-[#172B25]'}`}>
+            ? 'bg-white text-[#0a7a9e] shadow-xs font-bold border border-[#b1f2ff]'
+            : 'text-[#526059] hover:text-[#172B25]'}`}>
               <Users className="w-4 h-4"/>
               <span className="text-xs">{t('caregiverOption')}</span>
             </button>
 
             <button type="button" onClick={() => setUserType('agency')} className={`p-2.5 rounded-xl text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${userType === 'agency'
-            ? 'bg-white text-[#3dcfff] shadow-xs font-bold border border-[#b1f2ff]'
-            : 'text-[#64746D] hover:text-[#172B25]'}`}>
+            ? 'bg-white text-[#0a7a9e] shadow-xs font-bold border border-[#b1f2ff]'
+            : 'text-[#526059] hover:text-[#172B25]'}`}>
               <Building2 className="w-4 h-4"/>
               <span className="text-xs">{t('agencyOption')}</span>
             </button>
@@ -163,7 +163,7 @@ export const RegisterPage = () => {
                 </label>
                 <div className="relative">
                   <input type={showPassword ? 'text' : 'password'} required placeholder="Min 8 characters" value={password} minLength={8} onChange={e => setPassword(e.target.value)} className="w-full px-3.5 py-2.5 text-xs bg-[#d8f9ff] focus:bg-white border border-[#b1f2ff] focus:border-[#3dcfff] rounded-xl outline-none transition-colors text-[#172B25] pr-9"/>
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-[#64746D] hover:text-[#172B25]">
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-[#526059] hover:text-[#172B25]">
                     {showPassword ? <EyeOff className="w-3.5 h-3.5"/> : <Eye className="w-3.5 h-3.5"/>}
                   </button>
                 </div>
@@ -178,21 +178,21 @@ export const RegisterPage = () => {
             </div>
 
             <div className="flex items-start gap-2 pt-1">
-              <input type="checkbox" id="terms" checked={agreeTerms} onChange={e => setAgreeTerms(e.target.checked)} className="mt-0.5 rounded text-[#3dcfff] focus:ring-[#3dcfff]"/>
-              <label htmlFor="terms" className="text-xs text-[#64746D] leading-tight">
+              <input type="checkbox" id="terms" checked={agreeTerms} onChange={e => setAgreeTerms(e.target.checked)} className="mt-0.5 rounded text-[#0a7a9e] focus:ring-[#3dcfff]"/>
+              <label htmlFor="terms" className="text-xs text-[#526059] leading-tight">
                 {t('disclaimer')}
               </label>
             </div>
 
-            <button type="submit" disabled={loading} className="w-full py-3 px-4 bg-[#3dcfff] hover:bg-[#1eb5df] text-white font-semibold text-xs rounded-xl transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
+            <button type="submit" disabled={loading} className="w-full py-3 px-4 bg-[#3dcfff] hover:bg-[#1eb5df] text-[#062B38] font-semibold text-xs rounded-xl transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
               <span>{loading ? 'Creating Account...' : t('createAccountBtn')}</span>
               <ArrowRight className="w-4 h-4"/>
             </button>
           </form>
 
-          <div className="text-center pt-2 text-xs text-[#64746D]">
+          <div className="text-center pt-2 text-xs text-[#526059]">
             Already have an account?{' '}
-            <Link to="/login" className="text-[#3dcfff] font-semibold hover:underline">
+            <Link to="/login" className="text-[#0a7a9e] font-semibold hover:underline">
               {t('login')}
             </Link>
           </div>

@@ -58,7 +58,7 @@ export const HospitalAutocomplete = ({ value, onChange, placeholder = 'Search by
     };
     return (<div ref={wrapperRef} className={`relative ${className}`}>
       <div className="relative flex items-center">
-        <div className="absolute left-3.5 text-[#64746D] pointer-events-none">
+        <div className="absolute left-3.5 text-[#526059] pointer-events-none">
           <Search className="w-4 h-4"/>
         </div>
         <input type="text" value={query} onChange={e => {
@@ -67,41 +67,41 @@ export const HospitalAutocomplete = ({ value, onChange, placeholder = 'Search by
             if (!e.target.value) {
                 onChange('');
             }
-        }} onFocus={() => setIsOpen(true)} placeholder={placeholder} className="min-h-12 w-full rounded-xl border border-[#b1f2ff] bg-white py-3 pl-10 pr-9 text-base text-[#172B25] outline-none transition-colors placeholder:text-[#64746D] focus:border-[#3dcfff] focus:ring-2 focus:ring-[#3dcfff]/20"/>
-        {query && (<button type="button" onClick={handleClear} className="absolute right-3 p-1 text-[#64746D] hover:text-[#172B25] rounded-md transition-colors" title="Clear">
+        }} onFocus={() => setIsOpen(true)} placeholder={placeholder} className="min-h-12 w-full rounded-xl border border-[#b1f2ff] bg-white py-3 pl-10 pr-9 text-base text-[#172B25] outline-none transition-colors placeholder:text-[#526059] focus:border-[#3dcfff] focus:ring-2 focus:ring-[#3dcfff]/20"/>
+        {query && (<button type="button" onClick={handleClear} className="absolute right-3 p-1 text-[#526059] hover:text-[#172B25] rounded-md transition-colors" title="Clear">
             <X className="w-4 h-4"/>
           </button>)}
       </div>
 
       {isOpen && (<div className="absolute z-50 left-0 right-0 mt-1.5 max-h-72 overflow-y-auto bg-white border border-[#b1f2ff] rounded-xl shadow-lg divide-y divide-[#b1f2ff]">
-          <div className="p-3 text-sm font-semibold text-[#64746D] bg-[#d8f9ff] flex items-center justify-between">
+          <div className="p-3 text-sm font-semibold text-[#526059] bg-[#d8f9ff] flex items-center justify-between">
             <span>Sri Lankan Hospitals ({filteredHospitals.length})</span>
-            {value && (<button type="button" onClick={handleClear} className="text-[#3dcfff] hover:underline">
+            {value && (<button type="button" onClick={handleClear} className="text-[#0a7a9e] hover:underline">
                 Clear Selection
               </button>)}
           </div>
-          {filteredHospitals.length === 0 ? (<div className="p-4 text-center text-sm text-[#64746D]">
+          {filteredHospitals.length === 0 ? (<div className="p-4 text-center text-sm text-[#526059]">
               No hospitals found matching &quot;{query}&quot;. Try searching by district (e.g., Colombo, Kandy, Galle).
             </div>) : (filteredHospitals.map(h => (<button key={h.id} type="button" onClick={() => handleSelect(h.id)} className={`w-full text-left p-3 hover:bg-[#d8f9ff] transition-colors flex items-start gap-2.5 ${h.id === value ? 'bg-[#d8f9ff] border-l-4 border-[#3dcfff]' : ''}`}>
-                <div className="mt-0.5 p-1.5 bg-[#d8f9ff] text-[#3dcfff] rounded-lg shrink-0">
+                <div className="mt-0.5 p-1.5 bg-[#d8f9ff] text-[#0a7a9e] rounded-lg shrink-0">
                   <Building2 className="w-4 h-4"/>
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-base font-medium text-[#172B25] truncate">
                     {h.name}
                   </div>
-                  {h.aliases?.map(alias => (<div key={alias} className="mt-0.5 text-sm text-[#64746D]">
+                  {h.aliases?.map(alias => (<div key={alias} className="mt-0.5 text-sm text-[#526059]">
                       Kaggle dataset name: {alias}
                     </div>))}
-                  <div className="flex items-center gap-2 mt-1 text-sm text-[#64746D]">
+                  <div className="flex items-center gap-2 mt-1 text-sm text-[#526059]">
                     <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#3dcfff]"/>
+                      <MapPin className="w-3.5 h-3.5 text-[#0a7a9e]"/>
                       {h.district}
                     </span>
                     <span>·</span>
                     <span className="truncate">{h.location}</span>
                     <span>·</span>
-                    <span className={h.hospitalType === 'government' ? 'text-[#3dcfff] font-medium' : 'text-slate-600'}>
+                    <span className={h.hospitalType === 'government' ? 'text-[#0a7a9e] font-medium' : 'text-slate-600'}>
                       {h.hospitalType === 'government' ? 'Government' : h.hospitalType === 'private' ? 'Private' : 'Type not listed'}
                     </span>
                   </div>

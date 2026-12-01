@@ -25,7 +25,7 @@ const statusStyle = status => status === 'verified' || status === true
 const EMPTY_LIST = [];
 
 const StatusBadge = ({ children, status }) => (
-  <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${statusStyle(status)}`}>
+  <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${statusStyle(status)}`}>
     {children}
   </span>
 );
@@ -222,7 +222,7 @@ export const AdminDashboardPage = () => {
         <header className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-700">
-              <ShieldCheck className="h-4 w-4" /> HireLanka Care · Administration
+              <ShieldCheck className="h-4 w-4" /> CareLanka · Administration
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">Admin panel</h1>
             <p className="mt-1 text-sm text-slate-500">Manage listings, payments, hospitals, and platform activity.</p>
@@ -374,9 +374,9 @@ export const AdminDashboardPage = () => {
               <h2 className="font-bold text-slate-900">Verified revenue · last 6 months</h2><p className="mt-1 text-xs text-slate-500">Based on recorded payment dates</p>
               <div className="mt-6 flex h-48 items-end gap-3 border-b border-slate-200 px-1">
                 {recentRevenue.map(month => <div key={month.key} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                  <span className="text-[10px] font-medium text-slate-500">{month.total ? money(month.total) : ''}</span>
+                  <span className="text-xs font-medium text-slate-500">{month.total ? money(month.total) : ''}</span>
                   <div className="w-full rounded-t-md bg-cyan-600" style={{ height: `${month.total ? Math.max(6, month.total / Math.max(...recentRevenue.map(item => item.total), 1) * 100) : 3}%` }} />
-                  <span className="pb-2 text-[11px] text-slate-500">{month.label}</span>
+                  <span className="pb-2 text-xs text-slate-500">{month.label}</span>
                 </div>)}
               </div>
             </div>

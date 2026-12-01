@@ -45,7 +45,7 @@ export const InquiryModal = ({ isOpen, onClose, target, targetType }) => {
                 contactMethodUsed: 'whatsapp'
             });
         const cleanPhone = rawWhatsapp.replace(/[^0-9]/g, '');
-        const text = encodeURIComponent(`Hello ${targetName},\n\nMy name is ${familyName} (${phone}). I found your profile on HireLanka Care for care at ${hospitalName || 'hospital'}.\n\nRequired Shift: ${t(shiftNeeded)}\nDetails: ${message || 'Please let me know if you are available.'}`);
+        const text = encodeURIComponent(`Hello ${targetName},\n\nMy name is ${familyName} (${phone}). I found your profile on CareLanka for care at ${hospitalName || 'hospital'}.\n\nRequired Shift: ${t(shiftNeeded)}\nDetails: ${message || 'Please let me know if you are available.'}`);
         window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
         setSubmitted(true);
     };
@@ -70,15 +70,15 @@ export const InquiryModal = ({ isOpen, onClose, target, targetType }) => {
         </button>
 
         {submitted ? (<div className="text-center py-6">
-            <div className="w-14 h-14 bg-cyan-100 text-[#3dcfff] rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-14 h-14 bg-cyan-100 text-[#0a7a9e] rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-8 h-8"/>
             </div>
             <h3 className="text-xl font-bold text-[#172B25]">{t('contactCaregiverDirectly')}</h3>
-            <p className="text-sm text-[#64746D] mt-2 max-w-sm mx-auto">
+            <p className="text-sm text-[#526059] mt-2 max-w-sm mx-auto">
               We opened WhatsApp with your message for <strong className="text-[#172B25]">{targetName}</strong>. You can discuss shift terms, exact hospital ward, and rates directly.
             </p>
             <div className="mt-6 flex justify-center gap-3">
-              <button type="button" onClick={onClose} className="px-5 py-2.5 text-sm font-semibold bg-[#3dcfff] text-white rounded-xl hover:bg-[#1eb5df] transition-colors cursor-pointer">
+              <button type="button" onClick={onClose} className="px-5 py-2.5 text-sm font-semibold bg-[#3dcfff] text-[#062B38] rounded-xl hover:bg-[#1eb5df] transition-colors cursor-pointer">
                 {t('closeBtn')}
               </button>
             </div>
@@ -87,7 +87,7 @@ export const InquiryModal = ({ isOpen, onClose, target, targetType }) => {
               <h3 className="text-xl font-bold text-[#172B25]">
                 {t('contactCaregiverDirectly')}: {targetName}
               </h3>
-              <p className="text-xs text-[#64746D] mt-1">
+              <p className="text-xs text-[#526059] mt-1">
                 {t('directHiringNotice')}
               </p>
             </div>
@@ -95,22 +95,22 @@ export const InquiryModal = ({ isOpen, onClose, target, targetType }) => {
             {/* Quick action buttons */}
             <div className="grid grid-cols-2 gap-3 mb-5">
               <button type="button" onClick={handleDirectCall} className="p-3 bg-[#d8f9ff] hover:bg-cyan-50/60 border border-[#b1f2ff] rounded-xl flex items-center gap-2.5 transition-colors cursor-pointer text-left">
-                <div className="p-2 bg-cyan-100 text-[#3dcfff] rounded-lg">
+                <div className="p-2 bg-cyan-100 text-[#0a7a9e] rounded-lg">
                   <Phone className="w-4 h-4"/>
                 </div>
                 <div>
                   <div className="text-xs font-semibold text-[#172B25]">{t('directCall')}</div>
-                  <div className="text-xs text-[#3dcfff] font-mono tabular-nums">{rawPhone}</div>
+                  <div className="text-xs text-[#0a7a9e] font-mono tabular-nums">{rawPhone}</div>
                 </div>
               </button>
 
               <a href={`mailto:${rawEmail}`} className="p-3 bg-[#d8f9ff] hover:bg-cyan-50/60 border border-[#b1f2ff] rounded-xl flex items-center gap-2.5 transition-colors text-left">
-                <div className="p-2 bg-cyan-100 text-[#3dcfff] rounded-lg">
+                <div className="p-2 bg-cyan-100 text-[#0a7a9e] rounded-lg">
                   <Mail className="w-4 h-4"/>
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-[#172B25]">Email</div>
-                  <div className="text-xs text-[#64746D] truncate">{rawEmail}</div>
+                  <div className="text-xs text-[#526059] truncate">{rawEmail}</div>
                 </div>
               </a>
             </div>

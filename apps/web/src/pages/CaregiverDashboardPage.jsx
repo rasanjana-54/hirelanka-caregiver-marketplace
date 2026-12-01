@@ -77,18 +77,18 @@ export const CaregiverDashboardPage = () => {
               <h1 className="text-xl sm:text-2xl font-bold text-[#172B25]">
                 {caregiver.fullName}
               </h1>
-              {caregiver.isVerified && (<span className="text-xs font-semibold text-[#3dcfff] bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+              {caregiver.isVerified && (<span className="text-xs font-semibold text-[#0a7a9e] bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5"/> Verified Caregiver
                 </span>)}
             </div>
-            <p className="text-xs text-[#64746D] mt-1">
+            <p className="text-xs text-[#526059] mt-1">
               Caregiver Portal · Manage availability, update hospital rates, and review patient inquiries.
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="text-xs text-[#64746D]">
+          <div className="text-xs text-[#526059]">
             Profile Status:{' '}
             <span className={caregiver.isActive ? 'text-[#27865C] font-bold' : 'text-[#D9534F] font-bold'}>
               {caregiver.isActive ? '● Active on Marketplace' : '○ Paused (Unavailable)'}
@@ -106,8 +106,8 @@ export const CaregiverDashboardPage = () => {
             { id: 'inquiries', label: `${t('recentInquiries')} (${inquiries.length})` },
             { id: 'reviews', label: `${t('familyReviewsTitle')} (${reviews.length})` }
         ].map(tab => (<button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} className={`px-4 py-2 rounded-lg transition-colors whitespace-nowrap cursor-pointer ${activeTab === tab.id
-                ? 'bg-[#3dcfff] text-white shadow-xs'
-                : 'text-[#64746D] hover:text-[#172B25] hover:bg-slate-50'}`}>
+                ? 'bg-[#3dcfff] text-[#062B38] shadow-xs'
+                : 'text-[#526059] hover:text-[#172B25] hover:bg-slate-50'}`}>
             {tab.label}
           </button>))}
       </div>
@@ -117,53 +117,53 @@ export const CaregiverDashboardPage = () => {
           {/* Metrics Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-[#64746D] text-xs">
+              <div className="flex items-center justify-between text-[#526059] text-xs">
                 <span>Profile Views</span>
-                <Eye className="w-4 h-4 text-[#3dcfff]"/>
+                <Eye className="w-4 h-4 text-[#0a7a9e]"/>
               </div>
               <div className="text-2xl font-bold text-[#172B25] mt-2 font-mono tabular-nums">
                 348
               </div>
-              <div className="text-[11px] text-[#27865C] mt-1 font-medium">
+              <div className="text-xs text-[#27865C] mt-1 font-medium">
                 +24% this week
               </div>
             </div>
 
             <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-[#64746D] text-xs">
+              <div className="flex items-center justify-between text-[#526059] text-xs">
                 <span>WhatsApp &amp; Phone Inquiries</span>
                 <MessageCircle className="w-4 h-4 text-[#27865C]"/>
               </div>
               <div className="text-2xl font-bold text-[#172B25] mt-2 font-mono tabular-nums">
                 {inquiries.length + 18}
               </div>
-              <div className="text-[11px] text-[#64746D] mt-1">
+              <div className="text-xs text-[#526059] mt-1">
                 Direct family connections
               </div>
             </div>
 
             <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-[#64746D] text-xs">
+              <div className="flex items-center justify-between text-[#526059] text-xs">
                 <span>Average Rating</span>
                 <Star className="w-4 h-4 text-[#D9A441]"/>
               </div>
               <div className="text-2xl font-bold text-[#172B25] mt-2 font-mono tabular-nums">
                 {caregiver.rating.toFixed(1)} / 5.0
               </div>
-              <div className="text-[11px] text-[#64746D] mt-1">
+              <div className="text-xs text-[#526059] mt-1">
                 From {caregiver.reviewCount} family reviews
               </div>
             </div>
 
             <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-[#64746D] text-xs">
+              <div className="flex items-center justify-between text-[#526059] text-xs">
                 <span>Profile Completeness</span>
-                <CheckCircle2 className="w-4 h-4 text-[#3dcfff]"/>
+                <CheckCircle2 className="w-4 h-4 text-[#0a7a9e]"/>
               </div>
               <div className="text-2xl font-bold text-[#172B25] mt-2 font-mono tabular-nums">
                 95%
               </div>
-              <div className="text-[11px] text-[#27865C] mt-1">
+              <div className="text-xs text-[#27865C] mt-1">
                 NIC &amp; Police clearance verified
               </div>
             </div>
@@ -176,7 +176,7 @@ export const CaregiverDashboardPage = () => {
                 <h3 className="text-sm font-bold text-[#172B25]">
                   October 2026 Schedule
                 </h3>
-                <button type="button" onClick={() => setActiveTab('availability')} className="text-xs text-[#3dcfff] font-semibold hover:underline">
+                <button type="button" onClick={() => setActiveTab('availability')} className="text-xs text-[#0a7a9e] font-semibold hover:underline">
                   Manage All Dates →
                 </button>
               </div>
@@ -188,25 +188,25 @@ export const CaregiverDashboardPage = () => {
                 <h3 className="text-sm font-bold text-[#172B25]">
                   Recent Patient Inquiries
                 </h3>
-                <button type="button" onClick={() => setActiveTab('inquiries')} className="text-xs text-[#3dcfff] font-semibold hover:underline">
+                <button type="button" onClick={() => setActiveTab('inquiries')} className="text-xs text-[#0a7a9e] font-semibold hover:underline">
                   View All ({inquiries.length}) →
                 </button>
               </div>
 
-              {inquiries.length === 0 ? (<div className="text-center py-8 text-xs text-[#64746D]">
+              {inquiries.length === 0 ? (<div className="text-center py-8 text-xs text-[#526059]">
                   No inquiries recorded yet.
                 </div>) : (<div className="divide-y divide-[#b1f2ff]">
                   {inquiries.slice(0, 3).map(inq => (<div key={inq.id} className="py-3 first:pt-0 space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-[#172B25]">{inq.familyName}</span>
-                        <span className="text-[#64746D] font-mono tabular-nums text-[11px]">
+                        <span className="text-[#526059] font-mono tabular-nums text-xs">
                           {inq.createdAt.split('T')[0]}
                         </span>
                       </div>
-                      <div className="text-xs text-[#64746D]">
+                      <div className="text-xs text-[#526059]">
                         Hospital: <strong>{inq.hospitalName}</strong> · Shift: {inq.shiftNeeded}
                       </div>
-                      <div className="text-xs text-[#3dcfff] font-mono">
+                      <div className="text-xs text-[#0a7a9e] font-mono">
                         Phone: {inq.phone} ({inq.contactMethodUsed})
                       </div>
                     </div>))}
@@ -222,7 +222,7 @@ export const CaregiverDashboardPage = () => {
               <h2 className="text-lg font-bold text-[#172B25]">
                 Manage Your Hospital Availability
               </h2>
-              <p className="text-xs text-[#64746D] mt-0.5">
+              <p className="text-xs text-[#526059] mt-0.5">
                 Click any day below to toggle between Available and Booked. Families check this schedule in real time.
               </p>
             </div>
@@ -234,7 +234,7 @@ export const CaregiverDashboardPage = () => {
                 <option value="morning">Morning Shift</option>
                 <option value="afternoon">Afternoon Shift</option>
               </select>
-              <button type="button" onClick={handleBulkAvailableWeek} className="px-3.5 py-1.5 text-xs font-semibold bg-[#3dcfff] text-white rounded-xl hover:bg-[#1eb5df] transition-colors cursor-pointer">
+              <button type="button" onClick={handleBulkAvailableWeek} className="px-3.5 py-1.5 text-xs font-semibold bg-[#3dcfff] text-[#062B38] rounded-xl hover:bg-[#1eb5df] transition-colors cursor-pointer">
                 + Mark Oct 16-22 Available
               </button>
             </div>
@@ -250,12 +250,12 @@ export const CaregiverDashboardPage = () => {
               <h2 className="text-lg font-bold text-[#172B25]">
                 Edit Profile &amp; Hospital Rates
               </h2>
-              <p className="text-xs text-[#64746D] mt-0.5">
+              <p className="text-xs text-[#526059] mt-0.5">
                 Set your LKR charges, contact numbers, and hospital ward preferences.
               </p>
             </div>
 
-            {savedSuccess && (<div className="px-3 py-1.5 bg-cyan-50 text-[#3dcfff] border border-cyan-200 text-xs font-bold rounded-xl flex items-center gap-1.5 animate-fade-in">
+            {savedSuccess && (<div className="px-3 py-1.5 bg-cyan-50 text-[#0a7a9e] border border-cyan-200 text-xs font-bold rounded-xl flex items-center gap-1.5 animate-fade-in">
                 <CheckCircle2 className="w-4 h-4"/>
                 <span>Profile Changes Saved!</span>
               </div>)}
@@ -297,7 +297,7 @@ export const CaregiverDashboardPage = () => {
                 <label className="block text-xs font-semibold text-[#172B25] mb-1">
                   Full Day Rate (LKR)
                 </label>
-                <input type="number" step={100} required value={pricePerDay} onChange={e => setPricePerDay(Number(e.target.value))} className="w-full px-3.5 py-2 text-xs bg-white border border-[#b1f2ff] focus:border-[#3dcfff] rounded-xl outline-none font-mono font-bold text-[#3dcfff]"/>
+                <input type="number" step={100} required value={pricePerDay} onChange={e => setPricePerDay(Number(e.target.value))} className="w-full px-3.5 py-2 text-xs bg-white border border-[#b1f2ff] focus:border-[#3dcfff] rounded-xl outline-none font-mono font-bold text-[#0a7a9e]"/>
               </div>
 
               <div>
@@ -329,14 +329,14 @@ export const CaregiverDashboardPage = () => {
             </div>
 
             <div className="flex items-center gap-3 pt-2">
-              <input type="checkbox" id="activeToggle" checked={isActive} onChange={e => setIsActive(e.target.checked)} className="rounded text-[#3dcfff] focus:ring-[#3dcfff]"/>
+              <input type="checkbox" id="activeToggle" checked={isActive} onChange={e => setIsActive(e.target.checked)} className="rounded text-[#0a7a9e] focus:ring-[#3dcfff]"/>
               <label htmlFor="activeToggle" className="text-xs text-[#172B25] font-semibold cursor-pointer">
-                Profile is Active on HireLanka Care (Uncheck if you are currently on leave or not taking patients)
+                Profile is Active on CareLanka (Uncheck if you are currently on leave or not taking patients)
               </label>
             </div>
 
             <div className="pt-4 border-t border-[#b1f2ff] flex justify-end">
-              <button type="submit" className="px-6 py-2.5 bg-[#3dcfff] hover:bg-[#1eb5df] text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs transition-colors cursor-pointer">
+              <button type="submit" className="px-6 py-2.5 bg-[#3dcfff] hover:bg-[#1eb5df] text-[#062B38] text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs transition-colors cursor-pointer">
                 <Save className="w-4 h-4"/>
                 <span>Save Profile Changes</span>
               </button>
@@ -350,23 +350,23 @@ export const CaregiverDashboardPage = () => {
             <h2 className="text-lg font-bold text-[#172B25]">
               Family Hiring Inquiries ({inquiries.length})
             </h2>
-            <span className="text-xs text-[#64746D]">
+            <span className="text-xs text-[#526059]">
               Direct contacts initiated through WhatsApp &amp; Phone
             </span>
           </div>
 
-          {inquiries.length === 0 ? (<div className="text-center py-12 text-xs text-[#64746D]">
+          {inquiries.length === 0 ? (<div className="text-center py-12 text-xs text-[#526059]">
               No inquiries yet. Keep your availability updated to rank higher in hospital searches!
             </div>) : (<div className="divide-y divide-[#b1f2ff]">
               {inquiries.map(inq => (<div key={inq.id} className="py-4 first:pt-0 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-[#172B25]">{inq.familyName}</span>
-                    <span className="text-xs text-[#64746D] font-mono tabular-nums">
+                    <span className="text-xs text-[#526059] font-mono tabular-nums">
                       {new Date(inq.createdAt).toLocaleString()}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-[#64746D]">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-[#526059]">
                     <div>
                       Hospital: <strong className="text-[#172B25]">{inq.hospitalName}</strong>
                     </div>
@@ -374,7 +374,7 @@ export const CaregiverDashboardPage = () => {
                       Shift Needed: <strong className="text-[#172B25]">{inq.shiftNeeded}</strong>
                     </div>
                     <div>
-                      Method: <span className="uppercase text-[#3dcfff] font-semibold">{inq.contactMethodUsed}</span>
+                      Method: <span className="uppercase text-[#0a7a9e] font-semibold">{inq.contactMethodUsed}</span>
                     </div>
                   </div>
 
@@ -401,7 +401,7 @@ export const CaregiverDashboardPage = () => {
               </h2>
               <div className="flex items-center gap-2 mt-1">
                 <StarRating rating={caregiver.rating} showNumber size="md"/>
-                <span className="text-xs text-[#64746D]">Average score from verified stays</span>
+                <span className="text-xs text-[#526059]">Average score from verified stays</span>
               </div>
             </div>
           </div>
@@ -413,14 +413,14 @@ export const CaregiverDashboardPage = () => {
                     <StarRating rating={rev.rating} size="sm"/>
                     <span className="text-xs font-bold text-[#172B25]">{rev.title}</span>
                   </div>
-                  <span className="text-[11px] text-[#64746D] tabular-nums font-mono">
+                  <span className="text-xs text-[#526059] tabular-nums font-mono">
                     {new Date(rev.createdAt).toLocaleDateString()}
                   </span>
                 </div>
                 <p className="text-xs text-[#172B25] leading-relaxed">
                   {rev.comment}
                 </p>
-                <div className="text-[11px] text-[#64746D]">
+                <div className="text-xs text-[#526059]">
                   By {rev.reviewerName} {rev.hospitalName && `· ${rev.hospitalName}`}
                 </div>
               </div>))}

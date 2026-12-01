@@ -191,7 +191,7 @@ export const FindCaregiversPage = () => {
             return;
         const cleanPhone = activeCaregiver.whatsappNumber.replace(/[^0-9]/g, '');
         const shiftLabel = inspectorShift === 'whole_day' ? 'Full Day Care' : inspectorShift === 'nights' ? 'Night Shift' : 'Half Day';
-        const text = encodeURIComponent(`Hello ${activeCaregiver.fullName},\nI found your profile on HireLanka Care for ${activeHospital ? activeHospital.name : 'hospital care'}.\n\nRequired Shift: ${shiftLabel}\nDate: ${inspectorDate} (${inspectorTime})\nAre you available for patient assistance?`);
+        const text = encodeURIComponent(`Hello ${activeCaregiver.fullName},\nI found your profile on CareLanka for ${activeHospital ? activeHospital.name : 'hospital care'}.\n\nRequired Shift: ${shiftLabel}\nDate: ${inspectorDate} (${inspectorTime})\nAre you available for patient assistance?`);
         window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
     };
     return (<div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -202,7 +202,7 @@ export const FindCaregiversPage = () => {
             <h1 className="text-2xl font-bold text-[#172B25] tracking-tight">
               {t('findAProviderTitle')}
             </h1>
-            <p className="text-xs text-[#64746D] mt-0.5">
+            <p className="text-xs text-[#526059] mt-0.5">
               {t('findAProviderSubtitle')}
             </p>
           </div>
@@ -211,7 +211,7 @@ export const FindCaregiversPage = () => {
             <div className="relative w-72">
               <HospitalAutocomplete value={selectedHospital} onChange={setSelectedHospital} placeholder={t('hospitalSearchPlaceholder')}/>
             </div>
-            {selectedHospital && (<button type="button" onClick={() => setSelectedHospital('')} className="px-3 py-2 text-xs font-semibold text-[#3dcfff] hover:bg-cyan-50 rounded-xl transition-colors border border-cyan-200">
+            {selectedHospital && (<button type="button" onClick={() => setSelectedHospital('')} className="px-3 py-2 text-xs font-semibold text-[#0a7a9e] hover:bg-cyan-50 rounded-xl transition-colors border border-cyan-200">
                 {t('clearFilters')}
               </button>)}
           </div>
@@ -226,7 +226,7 @@ export const FindCaregiversPage = () => {
                   {d === 'All Districts' ? t('allDistricts') : d}
                 </option>))}
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#64746D] absolute right-2 top-2 pointer-events-none"/>
+            <ChevronDown className="w-3.5 h-3.5 text-[#526059] absolute right-2 top-2 pointer-events-none"/>
           </div>
 
           {/* Shift Dropdown Chip */}
@@ -238,7 +238,7 @@ export const FindCaregiversPage = () => {
               <option value="half_day_morning">{t('half_day_morning')}</option>
               <option value="half_day_afternoon">{t('half_day_afternoon')}</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#64746D] absolute right-2 top-2 pointer-events-none"/>
+            <ChevronDown className="w-3.5 h-3.5 text-[#526059] absolute right-2 top-2 pointer-events-none"/>
           </div>
 
           {/* Gender Chip */}
@@ -248,7 +248,7 @@ export const FindCaregiversPage = () => {
               <option value="Female">{t('femaleCaregivers')}</option>
               <option value="Male">{t('maleCaregivers')}</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#64746D] absolute right-2 top-2 pointer-events-none"/>
+            <ChevronDown className="w-3.5 h-3.5 text-[#526059] absolute right-2 top-2 pointer-events-none"/>
           </div>
 
           {/* Age Chip */}
@@ -259,7 +259,7 @@ export const FindCaregiversPage = () => {
               <option value="35to50">35 - 50 yrs</option>
               <option value="above50">Above 50 yrs</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#64746D] absolute right-2 top-2 pointer-events-none"/>
+            <ChevronDown className="w-3.5 h-3.5 text-[#526059] absolute right-2 top-2 pointer-events-none"/>
           </div>
 
           {/* Reset Chip */}
@@ -269,7 +269,7 @@ export const FindCaregiversPage = () => {
                 setAvailabilityFilter('all');
                 setGenderFilter('all');
                 setAgeFilter('all');
-            }} className="shrink-0 px-3 py-1.5 text-xs text-[#3dcfff] hover:underline font-semibold">
+            }} className="shrink-0 px-3 py-1.5 text-xs text-[#0a7a9e] hover:underline font-semibold">
               {t('clearFilters')}
             </button>)}
         </div>
@@ -287,10 +287,10 @@ export const FindCaregiversPage = () => {
               <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#3dcfff_1px,transparent_1px)] [background-size:16px_16px]"/>
               
               <div className="relative z-10 flex items-center justify-between">
-                <span className="text-[11px] font-bold text-[#3dcfff] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-2xs">
+                <span className="text-xs font-bold text-[#0a7a9e] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-2xs">
                   {t('hospitalMapTitle')}
                 </span>
-                <span className="text-[10px] text-[#64746D] bg-white/80 px-2 py-0.5 rounded-md font-mono">
+                <span className="text-xs text-[#526059] bg-white/80 px-2 py-0.5 rounded-md font-mono">
                   Active GPS
                 </span>
               </div>
@@ -298,34 +298,34 @@ export const FindCaregiversPage = () => {
               {/* Pin markers */}
               <div className="relative z-10 flex items-center justify-around">
                 <div className="flex flex-col items-center">
-                  <div className="w-6 h-6 rounded-full bg-[#3dcfff] text-white flex items-center justify-center shadow-md animate-bounce">
+                  <div className="w-6 h-6 rounded-full bg-[#3dcfff] text-[#062B38] flex items-center justify-center shadow-md animate-bounce">
                     <MapPin className="w-3.5 h-3.5"/>
                   </div>
-                  <span className="text-[10px] font-bold text-[#172B25] bg-white/90 px-1.5 py-0.5 rounded shadow-2xs mt-1">
+                  <span className="text-xs font-bold text-[#172B25] bg-white/90 px-1.5 py-0.5 rounded shadow-2xs mt-1">
                     NHSL
                   </span>
                 </div>
 
                 <div className="flex flex-col items-center">
-                  <div className="w-5 h-5 rounded-full bg-[#63e5ff] text-white flex items-center justify-center shadow-md">
+                  <div className="w-5 h-5 rounded-full bg-[#63e5ff] text-[#062B38] flex items-center justify-center shadow-md">
                     <MapPin className="w-3 h-3"/>
                   </div>
-                  <span className="text-[10px] font-bold text-[#172B25] bg-white/90 px-1.5 py-0.5 rounded shadow-2xs mt-1">
+                  <span className="text-xs font-bold text-[#172B25] bg-white/90 px-1.5 py-0.5 rounded shadow-2xs mt-1">
                     Kalubowila
                   </span>
                 </div>
 
                 <div className="flex flex-col items-center">
-                  <div className="w-5 h-5 rounded-full bg-[#63e5ff] text-white flex items-center justify-center shadow-md">
+                  <div className="w-5 h-5 rounded-full bg-[#63e5ff] text-[#062B38] flex items-center justify-center shadow-md">
                     <MapPin className="w-3 h-3"/>
                   </div>
-                  <span className="text-[10px] font-bold text-[#172B25] bg-white/90 px-1.5 py-0.5 rounded shadow-2xs mt-1">
+                  <span className="text-xs font-bold text-[#172B25] bg-white/90 px-1.5 py-0.5 rounded shadow-2xs mt-1">
                     Ragama
                   </span>
                 </div>
               </div>
 
-              <div className="relative z-10 text-[11px] text-[#64746D] bg-white/90 p-1.5 rounded-lg text-center font-medium">
+              <div className="relative z-10 text-xs text-[#526059] bg-white/90 p-1.5 rounded-lg text-center font-medium">
                 {selectedHospital ? (<span>Filtered to: <strong>{getHospitalById(selectedHospital)?.name}</strong></span>) : (<span>Showing providers within Western Province &amp; Islandwide</span>)}
               </div>
             </div>
@@ -334,7 +334,7 @@ export const FindCaregiversPage = () => {
             <div className="p-4 border-t border-[#b1f2ff] space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold text-[#172B25]">
                 <span>{t('searchRadius')}</span>
-                <span className="text-[#3dcfff] font-mono tabular-nums">{searchRadius} km</span>
+                <span className="text-[#0a7a9e] font-mono tabular-nums">{searchRadius} km</span>
               </div>
               <input type="range" min={5} max={60} step={5} value={searchRadius} onChange={e => setSearchRadius(Number(e.target.value))} className="w-full h-1.5 bg-slate-200 rounded-lg accent-[#3dcfff] cursor-pointer"/>
             </div>
@@ -349,17 +349,17 @@ export const FindCaregiversPage = () => {
               </div>
               <div className="space-y-2 text-xs">
                 <label className="flex items-center gap-2.5 text-[#172B25] cursor-pointer">
-                  <input type="checkbox" checked={visitTypeInPerson} onChange={e => setVisitTypeInPerson(e.target.checked)} className="w-4 h-4 rounded text-[#3dcfff] accent-[#3dcfff]"/>
+                  <input type="checkbox" checked={visitTypeInPerson} onChange={e => setVisitTypeInPerson(e.target.checked)} className="w-4 h-4 rounded text-[#0a7a9e] accent-[#3dcfff]"/>
                   <span>{t('inPersonHospitalWard')}</span>
                 </label>
 
                 <label className="flex items-center gap-2.5 text-[#172B25] cursor-pointer">
-                  <input type="checkbox" checked={visitTypeNight} onChange={e => setVisitTypeNight(e.target.checked)} className="w-4 h-4 rounded text-[#3dcfff] accent-[#3dcfff]"/>
+                  <input type="checkbox" checked={visitTypeNight} onChange={e => setVisitTypeNight(e.target.checked)} className="w-4 h-4 rounded text-[#0a7a9e] accent-[#3dcfff]"/>
                   <span>{t('nightShiftVigilance')}</span>
                 </label>
 
                 <label className="flex items-center gap-2.5 text-[#172B25] cursor-pointer">
-                  <input type="checkbox" checked={availableTodayOnly} onChange={e => setAvailableTodayOnly(e.target.checked)} className="w-4 h-4 rounded text-[#3dcfff] accent-[#3dcfff]"/>
+                  <input type="checkbox" checked={availableTodayOnly} onChange={e => setAvailableTodayOnly(e.target.checked)} className="w-4 h-4 rounded text-[#0a7a9e] accent-[#3dcfff]"/>
                   <span>{t('availableTodayImmediate')}</span>
                 </label>
               </div>
@@ -369,10 +369,10 @@ export const FindCaregiversPage = () => {
             <div className="pt-4 border-t border-[#b1f2ff]">
               <div className="flex items-center justify-between text-xs font-bold text-[#172B25] mb-2">
                 <span>{t('maximumRate')}</span>
-                <span className="text-[#3dcfff] font-mono tabular-nums">Rs. {maxPrice}/day</span>
+                <span className="text-[#0a7a9e] font-mono tabular-nums">Rs. {maxPrice}/day</span>
               </div>
               <input type="range" min={3000} max={8000} step={500} value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))} className="w-full h-1.5 bg-slate-200 rounded-lg accent-[#3dcfff] cursor-pointer"/>
-              <div className="flex items-center justify-between text-[10px] text-[#64746D] mt-1 font-mono">
+              <div className="flex items-center justify-between text-xs text-[#526059] mt-1 font-mono">
                 <span>Rs. 3,000</span>
                 <span>Rs. 8,000</span>
               </div>
@@ -381,10 +381,10 @@ export const FindCaregiversPage = () => {
             {/* Support hotline card */}
             <div className="p-3 bg-[#d8f9ff] border border-[#b1f2ff] rounded-xl text-xs space-y-1">
               <div className="font-bold text-[#172B25] flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#3dcfff]"/>
+                <Phone className="w-3.5 h-3.5 text-[#0a7a9e]"/>
                 <span>Need Emergency Attendant?</span>
               </div>
-              <p className="text-[11px] text-[#64746D]">
+              <p className="text-xs text-[#526059]">
                 Suwa Seriya ambulance hotline: <strong>1990</strong>. Contact hospital helpdesk directly.
               </p>
             </div>
@@ -398,7 +398,7 @@ export const FindCaregiversPage = () => {
               {sortedCaregivers.length} {t('providersFound')}
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-[#64746D]">{t('sortBy')}</span>
+              <span className="text-[#526059]">{t('sortBy')}</span>
               <select value={sortBy} onChange={e => setSortBy(e.target.value)} className="bg-[#d8f9ff] border border-[#b1f2ff] rounded-lg px-2 py-1 text-xs text-[#172B25] outline-none font-medium cursor-pointer">
                 <option value="recommended">{t('relevance')}</option>
                 <option value="rating">{t('highestRated')}</option>
@@ -421,23 +421,23 @@ export const FindCaregiversPage = () => {
                     <div className="flex items-start gap-3.5">
                       <div className="relative shrink-0">
                         <img src={cg.profileImageUrl || caregiverFallbackImage} alt={cg.fullName} referrerPolicy="no-referrer" className="w-16 h-16 rounded-full object-cover border border-[#b1f2ff]" onError={e => handleImageFallback(e, caregiverFallbackImage)}/>
-                        {cg.isVerified && (<div className="absolute -bottom-0.5 -right-0.5 bg-[#3dcfff] text-white p-0.5 rounded-full border border-white">
+                        {cg.isVerified && (<div className="absolute -bottom-0.5 -right-0.5 bg-[#3dcfff] text-[#062B38] p-0.5 rounded-full border border-white">
                             <ShieldCheck className="w-3.5 h-3.5"/>
                           </div>)}
                       </div>
 
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5">
-                          <h3 className="break-words text-sm font-bold text-[#172B25] hover:text-[#3dcfff] transition-colors">
+                          <h3 className="break-words text-sm font-bold text-[#172B25] hover:text-[#0a7a9e] transition-colors">
                             {cg.fullName}
                           </h3>
                         </div>
 
-                        <div className="text-xs text-[#64746D]">
+                        <div className="text-xs text-[#526059]">
                           {cgHosp ? cgHosp.name : 'Hospital Attendant'}
                         </div>
 
-                        <div className="text-xs text-[#64746D]">
+                        <div className="text-xs text-[#526059]">
                           {cg.experienceYears} years experience · {cg.age} yrs
                         </div>
 
@@ -447,7 +447,7 @@ export const FindCaregiversPage = () => {
                         </div>
 
                         {/* Badges (Image 3 style) */}
-                        <div className="flex items-center gap-2 pt-1 text-[11px] text-[#64746D]">
+                        <div className="flex items-center gap-2 pt-1 text-xs text-[#526059]">
                           <span className="flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#27865C]"/>
                             In-hospital
@@ -464,14 +464,14 @@ export const FindCaregiversPage = () => {
                     {/* Right: Next Available & Fee Starting At */}
                     <div className="w-full sm:w-auto flex flex-row sm:flex-col justify-between gap-3 sm:gap-0 sm:shrink-0 text-left sm:text-right">
                       <div>
-                        <div className="text-[11px] text-[#64746D]">{t('nextAvailable')}</div>
+                        <div className="text-xs text-[#526059]">{t('nextAvailable')}</div>
                         <div className="text-xs font-bold text-[#27865C]">
                           Today, 3:30 PM
                         </div>
                       </div>
 
                       <div>
-                        <div className="text-[11px] text-[#64746D]">{t('feeStartingAt')}</div>
+                        <div className="text-xs text-[#526059]">{t('feeStartingAt')}</div>
                         <div className="text-sm font-bold text-[#172B25] font-mono tabular-nums">
                           Rs. {cg.pricePerDay.toLocaleString()}
                         </div>
@@ -481,7 +481,7 @@ export const FindCaregiversPage = () => {
 
                   {/* Mobile Quick Action Footer */}
                   <div className="mt-3 pt-3 border-t border-[#b1f2ff] flex items-center justify-between lg:hidden text-xs">
-                    <span className="text-[#64746D]">Tap to inspect details</span>
+                    <span className="text-[#526059]">Tap to inspect details</span>
                     <button type="button" onClick={(e) => {
                     e.stopPropagation();
                     handleQuickInquiry(cg);
@@ -507,7 +507,7 @@ export const FindCaregiversPage = () => {
                       {activeCaregiver.fullName}
                     </h2>
                   </div>
-                  <div className="text-xs text-[#64746D]">
+                  <div className="text-xs text-[#526059]">
                     {activeHospital ? activeHospital.name : 'Hospital Caregiver'}
                   </div>
                   <div className="mt-1">
@@ -517,11 +517,11 @@ export const FindCaregiversPage = () => {
               </div>
 
               {/* Bio snippet */}
-              <p className="text-xs text-[#64746D] leading-relaxed line-clamp-3">
+              <p className="text-xs text-[#526059] leading-relaxed line-clamp-3">
                 {activeCaregiver.bio}
               </p>
 
-              <Link to={`/caregivers/${activeCaregiver.id}`} className="text-xs font-semibold text-[#3dcfff] hover:underline block">
+              <Link to={`/caregivers/${activeCaregiver.id}`} className="text-xs font-semibold text-[#0a7a9e] hover:underline block">
                 {t('viewProfile')} →
               </Link>
 
@@ -532,17 +532,17 @@ export const FindCaregiversPage = () => {
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
                   <button type="button" onClick={() => setInspectorShift('whole_day')} className={`p-2.5 rounded-xl text-center border text-xs font-semibold transition-colors cursor-pointer ${inspectorShift === 'whole_day'
-                ? 'bg-[#3dcfff] text-white border-[#3dcfff]'
+                ? 'bg-[#3dcfff] text-[#062B38] border-[#3dcfff]'
                 : 'border-[#b1f2ff] text-[#172B25] hover:bg-slate-50'}`}>
                     {t('whole_day')}
                   </button>
                   <button type="button" onClick={() => setInspectorShift('nights')} className={`p-2.5 rounded-xl text-center border text-xs font-semibold transition-colors cursor-pointer ${inspectorShift === 'nights'
-                ? 'bg-[#3dcfff] text-white border-[#3dcfff]'
+                ? 'bg-[#3dcfff] text-[#062B38] border-[#3dcfff]'
                 : 'border-[#b1f2ff] text-[#172B25] hover:bg-slate-50'}`}>
                     {t('nights')}
                   </button>
                   <button type="button" onClick={() => setInspectorShift('half_day')} className={`p-2.5 rounded-xl text-center border text-xs font-semibold transition-colors cursor-pointer ${inspectorShift === 'half_day'
-                ? 'bg-[#3dcfff] text-white border-[#3dcfff]'
+                ? 'bg-[#3dcfff] text-[#062B38] border-[#3dcfff]'
                 : 'border-[#b1f2ff] text-[#172B25] hover:bg-slate-50'}`}>
                     {t('half_day')}
                   </button>
@@ -553,19 +553,19 @@ export const FindCaregiversPage = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-[#172B25]">
                   <span>{t('selectDateTime')}</span>
-                  <span className="text-[#64746D] font-normal">October 2026</span>
+                  <span className="text-[#526059] font-normal">October 2026</span>
                 </div>
 
                 {/* Calendar Days Row */}
                 <div className="grid grid-cols-7 gap-1 text-center text-xs">
-                  {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (<span key={i} className="text-[10px] font-semibold text-[#64746D]">
+                  {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (<span key={i} className="text-xs font-semibold text-[#526059]">
                       {d}
                     </span>))}
                   {[4, 5, 6, 7, 8, 9, 10].map(day => {
                 const dateStr = `2026-10-${day.toString().padStart(2, '0')}`;
                 const isSelectedDate = inspectorDate === dateStr;
                 return (<button key={day} type="button" onClick={() => setInspectorDate(dateStr)} className={`py-1.5 rounded-lg font-bold text-xs cursor-pointer transition-colors ${isSelectedDate
-                        ? 'bg-[#3dcfff] text-white'
+                        ? 'bg-[#3dcfff] text-[#062B38]'
                         : 'hover:bg-slate-100 text-[#172B25]'}`}>
                         {day}
                       </button>);
@@ -575,7 +575,7 @@ export const FindCaregiversPage = () => {
                 {/* Time slot chips */}
                 <div className="grid grid-cols-3 gap-1.5 pt-2">
                   {['7:00 AM', '1:00 PM', '7:00 PM'].map(time => (<button key={time} type="button" onClick={() => setInspectorTime(time)} className={`py-1.5 px-2 text-xs rounded-lg border font-mono transition-colors cursor-pointer ${inspectorTime === time
-                    ? 'border-[#3dcfff] bg-cyan-50 text-[#3dcfff] font-bold'
+                    ? 'border-[#3dcfff] bg-cyan-50 text-[#0a7a9e] font-bold'
                     : 'border-[#b1f2ff] text-[#172B25] hover:bg-slate-50'}`}>
                       {time}
                     </button>))}
@@ -584,17 +584,17 @@ export const FindCaregiversPage = () => {
 
               {/* Continue to Intake / WhatsApp CTA (Image 3 style) */}
               <div className="pt-2 space-y-2">
-                <button type="button" onClick={handleInspectorContinueWhatsApp} className="w-full py-3 px-4 bg-[#3dcfff] hover:bg-[#1eb5df] text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer">
+                <button type="button" onClick={handleInspectorContinueWhatsApp} className="w-full py-3 px-4 bg-[#3dcfff] hover:bg-[#1eb5df] text-[#062B38] font-semibold text-xs rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer">
                   <MessageCircle className="w-4 h-4"/>
                   <span>{t('continueToWhatsApp')}</span>
                 </button>
 
-                <div className="text-center text-[11px] text-[#64746D] flex items-center justify-center gap-1.5 pt-1">
+                <div className="text-center text-xs text-[#526059] flex items-center justify-center gap-1.5 pt-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#27865C]"/>
                   <span>{t('directHiringZeroCommission')}</span>
                 </div>
               </div>
-            </div>) : (<div className="bg-white border border-[#b1f2ff] rounded-2xl p-8 text-center text-xs text-[#64746D]">
+            </div>) : (<div className="bg-white border border-[#b1f2ff] rounded-2xl p-8 text-center text-xs text-[#526059]">
               Select a caregiver from the list to view booking details.
             </div>)}
         </div>

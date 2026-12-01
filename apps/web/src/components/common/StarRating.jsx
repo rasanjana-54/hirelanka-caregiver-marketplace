@@ -26,7 +26,7 @@ export const StarRating = ({ rating, maxRating = 5, size = 'md', showNumber = fa
           {rating.toFixed(1)}
         </span>)}
 
-      {reviewCount !== undefined && (<span className="text-xs text-[#64746D] tabular-nums">
+      {reviewCount !== undefined && (<span className="text-xs text-[#526059] tabular-nums">
           ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
         </span>)}
     </div>);

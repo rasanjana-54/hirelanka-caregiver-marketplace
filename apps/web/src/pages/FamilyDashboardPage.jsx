@@ -64,36 +64,36 @@ export const FamilyDashboardPage = () => {
         <div className="space-y-8">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#3dcfff] text-white flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-[#3dcfff] text-[#062B38] flex items-center justify-center font-bold">
               +
             </div>
             <span className="text-lg font-bold tracking-tight text-[#172B25]">
-              HireLanka Care
+              CareLanka
             </span>
           </Link>
 
           {/* Navigation Links */}
           <nav className="space-y-1.5 text-xs font-semibold">
             <button type="button" onClick={() => setActiveNav('dashboard')} className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl transition-colors cursor-pointer ${activeNav === 'dashboard'
-            ? 'bg-[#63e5ff] text-white shadow-xs'
-            : 'text-[#64746D] hover:text-[#172B25] hover:bg-slate-50'}`}>
+            ? 'bg-[#63e5ff] text-[#062B38] shadow-xs'
+            : 'text-[#526059] hover:text-[#172B25] hover:bg-slate-50'}`}>
               <LayoutDashboard className="w-4 h-4"/>
               <span>{t('dashboard')}</span>
             </button>
 
             <button type="button" onClick={() => setActiveNav('calendar')} className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl transition-colors cursor-pointer ${activeNav === 'calendar'
-            ? 'bg-[#63e5ff] text-white shadow-xs'
-            : 'text-[#64746D] hover:text-[#172B25] hover:bg-slate-50'}`}>
+            ? 'bg-[#63e5ff] text-[#062B38] shadow-xs'
+            : 'text-[#526059] hover:text-[#172B25] hover:bg-slate-50'}`}>
               <CalendarIcon className="w-4 h-4"/>
               <span>{t('availabilityCalendarTitle')}</span>
             </button>
 
-            <Link to="/caregivers" className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#64746D] hover:text-[#172B25] hover:bg-slate-50 transition-colors">
+            <Link to="/caregivers" className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#526059] hover:text-[#172B25] hover:bg-slate-50 transition-colors">
               <User className="w-4 h-4"/>
               <span>{t('findCaregivers')}</span>
             </Link>
 
-            <Link to="/how-it-works" className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#64746D] hover:text-[#172B25] hover:bg-slate-50 transition-colors">
+            <Link to="/how-it-works" className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#526059] hover:text-[#172B25] hover:bg-slate-50 transition-colors">
               <HelpCircle className="w-4 h-4"/>
               <span>{t('howItWorks')}</span>
             </Link>
@@ -109,23 +109,23 @@ export const FamilyDashboardPage = () => {
         <div className="bg-[#172B25] text-white p-4 rounded-2xl space-y-3 relative overflow-hidden">
           <div className="relative z-10 space-y-1">
             <h4 className="text-xs font-bold">{t('emergencyNotice')}</h4>
-            <p className="text-[11px] text-emerald-100/80 leading-relaxed">
+            <p className="text-xs text-emerald-100/80 leading-relaxed">
               Immediate bedside attendants available across NHSL, Kalubowila, Ragama.
             </p>
           </div>
-          <Link to="/caregivers" className="w-full py-2 px-3 text-[11px] font-bold text-[#172B25] bg-[#63e5ff] hover:bg-cyan-400 text-white rounded-xl block text-center transition-colors cursor-pointer">
+          <Link to="/caregivers" className="w-full py-2 px-3 text-xs font-bold text-[#172B25] bg-[#63e5ff] hover:bg-cyan-400 rounded-xl block text-center transition-colors cursor-pointer">
             {t('findCaregivers')}
           </Link>
         </div>
       </aside>
 
       {/* MAIN DASHBOARD CONTENT */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto overflow-y-auto">
+      <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto overflow-y-auto">
         
         {/* Top Header Bar (Image 1 style) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-xs text-[#64746D]">
+            <div className="text-xs text-[#526059]">
               Hi, {currentUser ? currentUser.fullName.split(' ')[0] : 'Ravi'}
             </div>
             <h1 className="text-2xl font-extrabold text-[#172B25] tracking-tight">
@@ -136,16 +136,16 @@ export const FamilyDashboardPage = () => {
           {/* Search bar + Profile */}
           <div className="flex items-center gap-3 flex-wrap">
             <form onSubmit={handleSearchSubmit} className="flex items-center bg-white border border-[#b1f2ff] rounded-xl px-2 py-1 shadow-2xs">
-              <div className="flex items-center gap-2 px-2 text-xs text-[#64746D]">
+              <div className="flex items-center gap-2 px-2 text-xs text-[#526059]">
                 <Search className="w-3.5 h-3.5"/>
                 <input type="text" placeholder={t('findCaregiverInputPlaceholder')} value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-32 sm:w-40 text-xs outline-none bg-transparent text-[#172B25]"/>
               </div>
               <div className="h-4 w-px bg-[#b1f2ff]"/>
-              <div className="flex items-center gap-1.5 px-2 text-xs text-[#64746D]">
-                <MapPin className="w-3.5 h-3.5 text-[#3dcfff]"/>
+              <div className="flex items-center gap-1.5 px-2 text-xs text-[#526059]">
+                <MapPin className="w-3.5 h-3.5 text-[#0a7a9e]"/>
                 <input type="text" value={searchLocation} onChange={e => setSearchLocation(e.target.value)} className="w-20 text-xs outline-none bg-transparent text-[#172B25]"/>
               </div>
-              <button type="submit" className="px-3 py-1.5 bg-[#63e5ff] hover:bg-[#25735c] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+              <button type="submit" className="px-3 py-1.5 bg-[#63e5ff] hover:bg-[#25735c] text-[#062B38] text-xs font-semibold rounded-lg transition-colors cursor-pointer">
                 {t('searchBtn')}
               </button>
             </form>
@@ -164,7 +164,7 @@ export const FamilyDashboardPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* Left Announcement Banner (Image 1 style) */}
-          <div className="lg:col-span-7 bg-[#63e5ff] rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm min-h-[260px] flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-[#63e5ff] rounded-3xl p-6 sm:p-8 text-[#062B38] relative overflow-hidden shadow-sm min-h-[260px] flex flex-col justify-between">
             <div className="relative z-10 max-w-sm space-y-2">
               <h2 className="text-2xl font-bold tracking-tight leading-snug">
                 {t('noStressBanner')}
@@ -172,7 +172,7 @@ export const FamilyDashboardPage = () => {
               <p className="text-xs text-emerald-100 leading-relaxed">
                 {t('noStressBannerSub')}
               </p>
-              <div className="text-[11px] text-emerald-200 font-mono pt-1">
+              <div className="text-xs text-emerald-200 font-mono pt-1">
                 Full Day · Night Shift · Post-Op Transition
               </div>
             </div>
@@ -208,10 +208,10 @@ export const FamilyDashboardPage = () => {
               <span>{calendarMonth}</span>
               <div className="flex items-center gap-1">
                 <button type="button" className="p-1 hover:bg-slate-100 rounded">
-                  <ChevronLeft className="w-3.5 h-3.5 text-[#64746D]"/>
+                  <ChevronLeft className="w-3.5 h-3.5 text-[#526059]"/>
                 </button>
                 <button type="button" className="p-1 hover:bg-slate-100 rounded">
-                  <ChevronRight className="w-3.5 h-3.5 text-[#64746D]"/>
+                  <ChevronRight className="w-3.5 h-3.5 text-[#526059]"/>
                 </button>
               </div>
             </div>
@@ -220,8 +220,8 @@ export const FamilyDashboardPage = () => {
             <div className="space-y-2.5">
               {upcomingShifts.map((shift, idx) => (<div key={idx} className="flex items-center justify-between p-3 rounded-2xl bg-[#d8f9ff] border border-[#b1f2ff] hover:border-[#63e5ff] transition-colors">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 text-[#3dcfff] flex flex-col items-center justify-center shrink-0">
-                      <span className="text-[9px] uppercase font-bold">{shift.dateDay}</span>
+                    <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 text-[#0a7a9e] flex flex-col items-center justify-center shrink-0">
+                      <span className="text-xs uppercase font-bold">{shift.dateDay}</span>
                       <span className="text-sm font-extrabold font-mono leading-none">{shift.dateNumber}</span>
                     </div>
 
@@ -229,16 +229,16 @@ export const FamilyDashboardPage = () => {
                       <div className="text-xs font-bold text-[#172B25]">
                         {shift.caregiverName}
                       </div>
-                      <div className="text-[11px] text-[#64746D]">
+                      <div className="text-xs text-[#526059]">
                         {shift.timeSlot}
                       </div>
-                      <div className="text-[10px] text-[#3dcfff] font-medium">
+                      <div className="text-xs text-[#0a7a9e] font-medium">
                         {shift.hospitalWard}
                       </div>
                     </div>
                   </div>
 
-                  <ChevronRight className="w-4 h-4 text-[#64746D]"/>
+                  <ChevronRight className="w-4 h-4 text-[#526059]"/>
                 </div>))}
             </div>
           </div>
@@ -258,15 +258,15 @@ export const FamilyDashboardPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {nearbyHospitals.map((hosp, i) => (<Link key={hosp.id} to={`/caregivers?hospital=${hosp.id}`} className="bg-white border border-[#b1f2ff] rounded-2xl p-4 hover:border-[#63e5ff] hover:shadow-xs transition-all flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-cyan-50 text-[#3dcfff] flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-cyan-50 text-[#0a7a9e] flex items-center justify-center shrink-0">
                   <Building2 className="w-6 h-6"/>
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-[#172B25] truncate">
                     {hosp.name}
                   </div>
-                  <div className="text-[11px] text-[#64746D]">{hosp.district} · {hosp.hospitalType === 'unknown' ? 'Type not listed' : hosp.hospitalType}</div>
-                  <div className="text-[10px] text-[#63e5ff] font-medium mt-0.5">
+                  <div className="text-xs text-[#526059]">{hosp.district} · {hosp.hospitalType === 'unknown' ? 'Type not listed' : hosp.hospitalType}</div>
+                  <div className="text-xs text-[#63e5ff] font-medium mt-0.5">
                     {i === 0 ? '1.2 km away' : i === 1 ? '3.5 km away' : '8.1 km away'}
                   </div>
                 </div>
@@ -294,16 +294,16 @@ export const FamilyDashboardPage = () => {
                       <h4 className="text-sm font-bold text-[#172B25]">
                         {cg.fullName}
                       </h4>
-                      <div className="text-xs text-[#64746D]">
+                      <div className="text-xs text-[#526059]">
                         Specialist | {cg.experienceYears} {t('yearsExperience')}
                       </div>
-                      <span className="inline-block mt-1 text-[10px] font-semibold text-[#3dcfff] bg-cyan-50 px-2 py-0.5 rounded-full">
+                      <span className="inline-block mt-1 text-xs font-semibold text-[#0a7a9e] bg-cyan-50 px-2 py-0.5 rounded-full">
                         {cg.availabilityType === 'nights' ? t('nightShiftCare') : t('whole_day')}
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#b1f2ff] flex items-center justify-between text-xs text-[#64746D]">
+                  <div className="pt-2 border-t border-[#b1f2ff] flex items-center justify-between text-xs text-[#526059]">
                     <div className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-[#63e5ff]"/>
                       <span>Mon - Sat Shifts</span>
@@ -312,12 +312,12 @@ export const FamilyDashboardPage = () => {
                       <div className="font-bold text-[#172B25] font-mono tabular-nums">
                         Rs. {cg.pricePerDay.toLocaleString()}
                       </div>
-                      <div className="text-[10px]">{t('feeStartingAt')}</div>
+                      <div className="text-xs">{t('feeStartingAt')}</div>
                     </div>
                   </div>
                 </div>
 
-                <button type="button" onClick={() => handleOpenContact(cg)} className="w-full py-2.5 px-3 bg-[#63e5ff] hover:bg-[#25735c] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer shadow-xs flex items-center justify-center gap-1.5">
+                <button type="button" onClick={() => handleOpenContact(cg)} className="w-full py-2.5 px-3 bg-[#63e5ff] hover:bg-[#25735c] text-[#062B38] text-xs font-semibold rounded-xl transition-colors cursor-pointer shadow-xs flex items-center justify-center gap-1.5">
                   <MessageCircle className="w-3.5 h-3.5"/>
                   <span>{t('contactOnWhatsApp')}</span>
                 </button>
@@ -325,7 +325,7 @@ export const FamilyDashboardPage = () => {
           </div>
         </div>
 
-      </main>
+      </div>
 
       {/* Inquiry Modal */}
       {selectedCaregiver && (<InquiryModal isOpen={inquiryModalOpen} onClose={() => setInquiryModalOpen(false)} target={selectedCaregiver} targetType="caregiver"/>)}

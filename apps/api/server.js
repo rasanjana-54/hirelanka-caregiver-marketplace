@@ -57,7 +57,7 @@ const db = {
   users: [
     {
       id: 'usr-nadeesha',
-      email: 'nadeesha@hirelanka.care',
+      email: 'nadeesha@carelanka.care',
       password_hash: '$2b$10$e8Z...',
       phone_number: '+94 77 341 8920',
       user_type: 'individual',
@@ -180,7 +180,7 @@ const db = {
       contact_whatsapp: true,
       phone_number: '+94 77 341 8920',
       whatsapp_number: '+94 77 341 8920',
-      email: 'nadeesha@hirelanka.care',
+      email: 'nadeesha@carelanka.care',
       profile_image_url: 'https://images.unsplash.com/photo-1594824813571-2b533411efa0?auto=format&fit=crop&w=400&q=80',
       is_active: true,
       is_verified: true,
@@ -207,7 +207,7 @@ const db = {
       contact_whatsapp: true,
       phone_number: '+94 76 529 7311',
       whatsapp_number: '+94 76 529 7311',
-      email: 'kumar@hirelanka.care',
+      email: 'kumar@carelanka.care',
       profile_image_url: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
       is_active: true,
       is_verified: true,
@@ -278,9 +278,9 @@ const createErrorResponse = (res, statusCode, code, message, details = null) => 
 app.get('/api/health', async (req, res) => {
   try {
     await query('SELECT 1');
-    res.json({ status: 'ok', database: 'connected', service: 'HireLanka Care Express REST API', timestamp: new Date() });
+    res.json({ status: 'ok', database: 'connected', service: 'CareLanka Express REST API', timestamp: new Date() });
   } catch {
-    res.status(503).json({ status: 'error', database: 'unavailable', service: 'HireLanka Care Express REST API' });
+    res.status(503).json({ status: 'error', database: 'unavailable', service: 'CareLanka Express REST API' });
   }
 });
 
@@ -654,7 +654,7 @@ app.get('/api/hospitals/search', (req, res) => {
 
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
-    console.log(`🚀 HireLanka Care Express REST API server running on port ${PORT}`);
+    console.log(`🚀 CareLanka Express REST API server running on port ${PORT}`);
   });
 }
 

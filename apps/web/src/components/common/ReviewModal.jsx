@@ -56,11 +56,11 @@ export const ReviewModal = ({ isOpen, onClose, revieweeId, revieweeName, reviewe
         </button>
 
         {submitted ? (<div className="text-center py-8">
-            <div className="w-14 h-14 bg-cyan-100 text-[#3dcfff] rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-14 h-14 bg-cyan-100 text-[#0a7a9e] rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-8 h-8"/>
             </div>
             <h3 className="text-xl font-bold text-[#172B25]">{t('reviewSubmittedSuccess')}</h3>
-            <p className="text-sm text-[#64746D] mt-2">
+            <p className="text-sm text-[#526059] mt-2">
               Your review is awaiting admin approval before it appears on the profile.
             </p>
           </div>) : (<div>
@@ -68,7 +68,7 @@ export const ReviewModal = ({ isOpen, onClose, revieweeId, revieweeName, reviewe
               <h3 className="text-xl font-bold text-[#172B25]">
                 {t('rateYourCaregiver')}: {revieweeName}
               </h3>
-              <p className="text-xs text-[#64746D] mt-1">
+              <p className="text-xs text-[#526059] mt-1">
                 Share your experience assisting a patient at hospital or home.
               </p>
             </div>
@@ -121,15 +121,15 @@ export const ReviewModal = ({ isOpen, onClose, revieweeId, revieweeName, reviewe
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-2">
-                {(!currentUser || currentUser.userType !== 'family' || !currentUser.isVerified) && (<p className="mr-auto text-xs text-[#64746D]">
+                {(!currentUser || currentUser.userType !== 'family' || !currentUser.isVerified) && (<p className="mr-auto text-xs text-[#526059]">
                     {!currentUser ? 'Sign in with a family account to submit a review.' :
                     currentUser.userType !== 'family' ? 'Reviews are available to family accounts.' :
                         'Your family account must be verified before reviewing.'}
                   </p>)}
-                <button type="button" onClick={onClose} className="px-4 py-2 text-xs font-semibold text-[#64746D] hover:text-[#172B25] transition-colors cursor-pointer">
+                <button type="button" onClick={onClose} className="px-4 py-2 text-xs font-semibold text-[#526059] hover:text-[#172B25] transition-colors cursor-pointer">
                   {t('closeBtn')}
                 </button>
-                <button type="submit" disabled={submitting || !currentUser || currentUser.userType !== 'family' || !currentUser.isVerified} className="px-5 py-2.5 bg-[#3dcfff] hover:bg-[#1eb5df] text-white text-xs font-semibold rounded-xl transition-colors shadow-sm cursor-pointer disabled:opacity-50">
+                <button type="submit" disabled={submitting || !currentUser || currentUser.userType !== 'family' || !currentUser.isVerified} className="px-5 py-2.5 bg-[#3dcfff] hover:bg-[#1eb5df] text-[#062B38] text-xs font-semibold rounded-xl transition-colors shadow-sm cursor-pointer disabled:opacity-50">
                   {submitting ? 'Submitting...' : t('submitReviewBtn')}
                 </button>
               </div>

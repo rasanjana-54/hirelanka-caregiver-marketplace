@@ -7,13 +7,13 @@ export const HowItWorksPage = () => {
     return (<div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
       {/* Hero */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs font-semibold text-[#3dcfff] uppercase tracking-wider">
+        <span className="text-xs font-semibold text-[#0a7a9e] uppercase tracking-wider">
           {t('policeIdVerified')} · {t('transparentLkrRates')}
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B25] tracking-tight">
           {t('howItWorksTitle')}
         </h1>
-        <p className="text-base text-[#64746D] leading-relaxed">
+        <p className="text-base text-[#526059] leading-relaxed">
           {t('howItWorksSubtitle')}
         </p>
       </div>
@@ -21,7 +21,7 @@ export const HowItWorksPage = () => {
       {/* For Families Step-by-Step */}
       <div className="bg-white border border-[#b1f2ff] rounded-3xl p-8 sm:p-10 shadow-xs space-y-8">
         <div>
-          <span className="text-xs font-semibold text-[#3dcfff] uppercase tracking-wider">
+          <span className="text-xs font-semibold text-[#0a7a9e] uppercase tracking-wider">
             {t('forFamiliesTitle')}
           </span>
           <h2 className="text-2xl font-bold text-[#172B25] mt-1">
@@ -31,44 +31,44 @@ export const HowItWorksPage = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-[#3dcfff] flex items-center justify-center font-bold text-lg">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-[#0a7a9e] flex items-center justify-center font-bold text-lg">
               1
             </div>
             <h3 className="text-base font-bold text-[#172B25]">
               {t('step1Title')}
             </h3>
-            <p className="text-xs text-[#64746D] leading-relaxed">
+            <p className="text-xs text-[#526059] leading-relaxed">
               {t('step1Desc')}
             </p>
           </div>
 
           <div className="space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-[#3dcfff] flex items-center justify-center font-bold text-lg">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-[#0a7a9e] flex items-center justify-center font-bold text-lg">
               2
             </div>
             <h3 className="text-base font-bold text-[#172B25]">
               {t('step2Title')}
             </h3>
-            <p className="text-xs text-[#64746D] leading-relaxed">
+            <p className="text-xs text-[#526059] leading-relaxed">
               {t('step2Desc')}
             </p>
           </div>
 
           <div className="space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-[#3dcfff] flex items-center justify-center font-bold text-lg">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-[#0a7a9e] flex items-center justify-center font-bold text-lg">
               3
             </div>
             <h3 className="text-base font-bold text-[#172B25]">
               {t('step3Title')}
             </h3>
-            <p className="text-xs text-[#64746D] leading-relaxed">
+            <p className="text-xs text-[#526059] leading-relaxed">
               {t('step3Desc')}
             </p>
           </div>
         </div>
 
         <div className="pt-4 flex justify-center">
-          <Link to="/caregivers" className="px-6 py-3 text-xs font-semibold text-white bg-[#3dcfff] hover:bg-[#1eb5df] rounded-xl transition-colors shadow-xs flex items-center gap-2">
+          <Link to="/caregivers" className="px-6 py-3 text-xs font-semibold text-[#062B38] bg-[#3dcfff] hover:bg-[#1eb5df] rounded-xl transition-colors shadow-xs flex items-center gap-2">
             <span>{t('findCaregivers')}</span>
             <ArrowRight className="w-4 h-4"/>
           </Link>
@@ -80,7 +80,7 @@ export const HowItWorksPage = () => {
         <h2 className="text-xl font-bold text-[#172B25]">
           {t('zeroCommissionTitle')}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#64746D] leading-relaxed">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#526059] leading-relaxed">
           <div className="space-y-2 bg-white p-5 rounded-2xl border border-[#b1f2ff]">
             <div className="font-bold text-[#172B25] text-sm">
               {t('directWhatsAppContact')}
@@ -107,25 +107,25 @@ export const HowItWorksPage = () => {
           <h3 className="text-lg font-bold text-[#172B25]">
             {t('forCaregivers')}
           </h3>
-          <p className="text-xs text-[#64746D] leading-relaxed">
+          <p className="text-xs text-[#526059] leading-relaxed">
             {t('card1Desc')}
           </p>
           <ul className="text-xs text-[#172B25] space-y-2">
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#3dcfff]"/>
+              <CheckCircle2 className="w-4 h-4 text-[#0a7a9e]"/>
               <span>{t('policeIdVerified')}</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#3dcfff]"/>
+              <CheckCircle2 className="w-4 h-4 text-[#0a7a9e]"/>
               <span>{t('directWhatsAppContact')}</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#3dcfff]"/>
+              <CheckCircle2 className="w-4 h-4 text-[#0a7a9e]"/>
               <span>{t('transparentLkrRates')}</span>
             </li>
           </ul>
           <div className="pt-2">
-            <Link to="/register" className="inline-flex px-4 py-2.5 text-xs font-semibold bg-[#3dcfff] text-white rounded-xl hover:bg-[#1eb5df]">
+            <Link to="/register" className="inline-flex px-4 py-2.5 text-xs font-semibold bg-[#3dcfff] text-[#062B38] rounded-xl hover:bg-[#1eb5df]">
               {t('register')}
             </Link>
           </div>
@@ -135,25 +135,25 @@ export const HowItWorksPage = () => {
           <h3 className="text-lg font-bold text-[#172B25]">
             {t('forAgencies')}
           </h3>
-          <p className="text-xs text-[#64746D] leading-relaxed">
+          <p className="text-xs text-[#526059] leading-relaxed">
             {t('agencyBannerSubtitle')}
           </p>
           <ul className="text-xs text-[#172B25] space-y-2">
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#3dcfff]"/>
+              <CheckCircle2 className="w-4 h-4 text-[#0a7a9e]"/>
               <span>{t('activeAttendants')}</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#3dcfff]"/>
+              <CheckCircle2 className="w-4 h-4 text-[#0a7a9e]"/>
               <span>{t('hospitalsCovered')}</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#3dcfff]"/>
+              <CheckCircle2 className="w-4 h-4 text-[#0a7a9e]"/>
               <span>{t('directWhatsAppContact')}</span>
             </li>
           </ul>
           <div className="pt-2">
-            <Link to="/register" className="inline-flex px-4 py-2.5 text-xs font-semibold bg-[#3dcfff] text-white rounded-xl hover:bg-[#1eb5df]">
+            <Link to="/register" className="inline-flex px-4 py-2.5 text-xs font-semibold bg-[#3dcfff] text-[#062B38] rounded-xl hover:bg-[#1eb5df]">
               {t('listYourAgency')}
             </Link>
           </div>

@@ -59,7 +59,7 @@ export const HomePage = () => {
                     <h2 className="text-2xl font-bold tracking-tight text-[#172B25] sm:text-3xl">
                         {t('quickHospitalSearch')}
                     </h2>
-                    <p className="mt-2 text-base text-[#64746D]">
+                    <p className="mt-2 text-base text-[#526059]">
                         {t('govPrivateHospitals')}
                     </p>
                 </div>
@@ -93,7 +93,7 @@ export const HomePage = () => {
                     <div className="xl:col-span-2">
                         <div className="mb-2 flex items-center justify-between gap-2 text-sm font-semibold text-[#172B25]">
                             <label htmlFor="max-budget">{t('maxBudget')}</label>
-                            <span className="tabular-nums text-[#3dcfff]">Rs. {maxBudget.toLocaleString()}</span>
+                            <span className="tabular-nums text-[#0a7a9e]">Rs. {maxBudget.toLocaleString()}</span>
                         </div>
                         <input
                             id="max-budget"
@@ -109,7 +109,7 @@ export const HomePage = () => {
                     <div className="xl:col-span-2">
                         <button
                             type="submit"
-                            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#3dcfff] px-4 text-base font-semibold text-white transition-colors hover:bg-[#1eb5df]"
+                            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#3dcfff] px-4 text-base font-semibold text-[#062B38] transition-colors hover:bg-[#1eb5df]"
                         >
                             {t('searchBtn')}
                             <ArrowRight className="h-4 w-4" />
@@ -127,13 +127,13 @@ export const HomePage = () => {
                     <div className="flex items-center gap-2 text-[#172B25]">
                         <span className="h-2.5 w-2.5 rounded-full bg-[#63e5ff]" />
                         <span className="font-semibold">{t('emergencyNotice')}</span>
-                        <span className="hidden text-[#64746D] md:inline">
+                        <span className="hidden text-[#526059] md:inline">
                             · National Hospital NHSL, Kalubowila, Ragama &amp; Kandy
                         </span>
                     </div>
                     <a
                         href="tel:1990"
-                        className="inline-flex items-center gap-2 font-semibold text-[#3dcfff] hover:underline"
+                        className="inline-flex items-center gap-2 font-semibold text-[#0a7a9e] hover:underline"
                     >
                         <PhoneCall className="h-4 w-4" />
                         {t('call247')}
@@ -145,23 +145,23 @@ export const HomePage = () => {
 
             <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-10 lg:gap-14 lg:px-8">
                 <div className="space-y-6">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#d8f9ff] px-3.5 py-2 text-sm font-semibold text-[#3dcfff]">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#d8f9ff] px-3.5 py-2 text-sm font-semibold text-[#0a7a9e]">
                         <ShieldCheck className="h-4 w-4" />
                         {t('policeIdVerified')}
                     </span>
                     <div className="space-y-4">
                         <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight text-[#172B25] sm:text-5xl lg:text-[3.5rem]">
                             {t('heroTitle1')}{' '}
-                            <span className="text-[#3dcfff]">{t('heroTitleHighlight')}</span>
+                            <span className="text-[#0a7a9e]">{t('heroTitleHighlight')}</span>
                         </h1>
-                        <p className="max-w-xl text-base leading-7 text-[#64746D] sm:text-lg">
+                        <p className="max-w-xl text-base leading-7 text-[#526059] sm:text-lg">
                             {t('heroSubtitle')}
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-3">
                         <a
                             href="#find-care"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#3dcfff] px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-[#1eb5df]"
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#3dcfff] px-6 py-3 text-base font-semibold text-[#062B38] shadow-sm transition-colors hover:bg-[#1eb5df]"
                         >
                             {t('scheduleConsultation')}
                             <ArrowRight className="h-4 w-4" />
@@ -173,7 +173,7 @@ export const HomePage = () => {
                             {t('howItWorks')}
                         </Link>
                     </div>
-                    <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[#b1f2ff] pt-5 text-sm text-[#64746D]">
+                    <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[#b1f2ff] pt-5 text-sm text-[#526059]">
                         {trustPoints.map((point) => (
                             <span key={point} className="inline-flex items-center gap-2">
                                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#63e5ff]" />
@@ -191,12 +191,12 @@ export const HomePage = () => {
                     />
                     <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-lg backdrop-blur sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs sm:p-5">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d8f9ff] text-[#3dcfff]">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d8f9ff] text-[#0a7a9e]">
                                 <Building2 className="h-5 w-5" />
                             </div>
                             <div>
                                 <p className="font-semibold text-[#172B25]">{t('quickHospitalSearch')}</p>
-                                <p className="mt-0.5 text-sm text-[#64746D]">{t('govPrivateHospitals')}</p>
+                                <p className="mt-0.5 text-sm text-[#526059]">{t('govPrivateHospitals')}</p>
                             </div>
                         </div>
                     </div>
@@ -205,24 +205,24 @@ export const HomePage = () => {
 
             <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-8 max-w-2xl">
-                    <p className="text-sm font-semibold uppercase tracking-wide text-[#3dcfff]">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-[#0a7a9e]">
                         {t('dedicatedToFamilies')}
                     </p>
                     <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#172B25] sm:text-4xl">
                         {t('storyTitle')}
                     </h2>
-                    <p className="mt-3 text-base leading-7 text-[#64746D]">
+                    <p className="mt-3 text-base leading-7 text-[#526059]">
                         {t('storyText')}
                     </p>
                 </div>
                 <div className="grid gap-5 md:grid-cols-3">
                     {benefits.map(({ icon: Icon, title, description }) => (
                         <article key={title} className="rounded-2xl border border-[#b1f2ff] bg-white p-6 shadow-sm">
-                            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#d8f9ff] text-[#3dcfff]">
+                            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#d8f9ff] text-[#0a7a9e]">
                                 <Icon className="h-6 w-6" />
                             </div>
                             <h3 className="text-lg font-semibold text-[#172B25]">{title}</h3>
-                            <p className="mt-2 text-sm leading-6 text-[#64746D]">{description}</p>
+                            <p className="mt-2 text-sm leading-6 text-[#526059]">{description}</p>
                         </article>
                     ))}
                 </div>
@@ -231,17 +231,17 @@ export const HomePage = () => {
             <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-sm font-semibold uppercase tracking-wide text-[#3dcfff]">
+                        <p className="text-sm font-semibold uppercase tracking-wide text-[#0a7a9e]">
                             {t('findCaregivers')}
                         </p>
                         <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#172B25]">
                             {t('topRatedCaregivers')}
                         </h2>
-                        <p className="mt-2 text-base text-[#64746D]">{t('topRatedSubtitle')}</p>
+                        <p className="mt-2 text-base text-[#526059]">{t('topRatedSubtitle')}</p>
                     </div>
                     <Link
                         to="/caregivers"
-                        className="inline-flex items-center gap-2 font-semibold text-[#3dcfff] hover:text-[#1eb5df]"
+                        className="inline-flex items-center gap-2 font-semibold text-[#0a7a9e] hover:text-[#1eb5df]"
                     >
                         {t('viewAllProviders')}
                         <ArrowRight className="h-4 w-4" />
@@ -260,7 +260,7 @@ export const HomePage = () => {
                 ) : (
                     <div className="rounded-2xl border border-[#b1f2ff] bg-white p-8 text-center">
                         <p className="text-lg font-semibold text-[#172B25]">{t('noCaregiversFound')}</p>
-                        <Link to="/caregivers" className="mt-4 inline-flex font-semibold text-[#3dcfff] hover:underline">
+                        <Link to="/caregivers" className="mt-4 inline-flex font-semibold text-[#0a7a9e] hover:underline">
                             {t('viewAllProviders')}
                         </Link>
                     </div>
@@ -270,20 +270,20 @@ export const HomePage = () => {
             <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col gap-6 rounded-3xl bg-[#d8f9ff] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
                     <div className="max-w-2xl">
-                        <p className="text-sm font-semibold uppercase tracking-wide text-[#3dcfff]">
+                        <p className="text-sm font-semibold uppercase tracking-wide text-[#0a7a9e]">
                             {t('forAgencies')}
                         </p>
                         <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#172B25] sm:text-3xl">
                             {t('agencyBannerTitle')}
                         </h2>
-                        <p className="mt-3 text-base leading-7 text-[#64746D]">
+                        <p className="mt-3 text-base leading-7 text-[#526059]">
                             {t('agencyBannerSubtitle')}
                         </p>
                     </div>
                     <div className="flex shrink-0 flex-wrap gap-3">
                         <Link
                             to="/register"
-                            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#3dcfff] px-5 py-3 font-semibold text-white hover:bg-[#1eb5df]"
+                            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#3dcfff] px-5 py-3 font-semibold text-[#062B38] hover:bg-[#1eb5df]"
                         >
                             {t('listYourAgency')}
                         </Link>

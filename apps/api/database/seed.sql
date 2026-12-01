@@ -23,7 +23,7 @@ ON CONFLICT (name) DO UPDATE SET
 
 INSERT INTO users (id, email, password_hash, phone_number, full_name, user_type, is_verified) VALUES
   ('00000000-0000-4000-8000-000000000001', 'ravi.jayawardena@gmail.com', crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf', 10)), '+94 77 123 4567', 'Ravi Jayawardena', 'family', true),
-  ('00000000-0000-4000-8000-000000000002', 'nadeesha.perera@hirelanka.care', crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf', 10)), '+94 77 341 8920', 'Nadeesha Perera', 'individual', true),
+  ('00000000-0000-4000-8000-000000000002', 'nadeesha.perera@carelanka.care', crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf', 10)), '+94 77 341 8920', 'Nadeesha Perera', 'individual', true),
   ('00000000-0000-4000-8000-000000000003', 'admin@suwasevana.lk', crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf', 10)), '+94 11 250 8912', 'Suwasevana Healthcare Admin', 'agency', true)
 ON CONFLICT (email) DO NOTHING;
 
@@ -40,7 +40,7 @@ SELECT u.id, 'Nadeesha Perera', 38, 'Female',
        true, true, true, u.phone_number, u.phone_number, u.email,
        'https://images.unsplash.com/photo-1594824813571-2b533411efa0?auto=format&fit=crop&w=400&q=80', true
 FROM users u CROSS JOIN hospitals h
-WHERE u.email = 'nadeesha.perera@hirelanka.care' AND h.name = 'National Hospital of Sri Lanka (NHSL)'
+WHERE u.email = 'nadeesha.perera@carelanka.care' AND h.name = 'National Hospital of Sri Lanka (NHSL)'
 ON CONFLICT (user_id) DO NOTHING;
 
 INSERT INTO agency_profiles
@@ -67,5 +67,5 @@ INSERT INTO reviews (reviewer_id, reviewee_id, reviewee_type, rating, title, com
 SELECT reviewer.id, reviewee.id, 'individual', 5, 'Extremely caring at NHSL Ward 14',
        'Nadeesha took wonderful care of my mother post surgery.', 'National Hospital of Sri Lanka (NHSL)', true
 FROM users reviewer CROSS JOIN users reviewee
-WHERE reviewer.email = 'ravi.jayawardena@gmail.com' AND reviewee.email = 'nadeesha.perera@hirelanka.care'
+WHERE reviewer.email = 'ravi.jayawardena@gmail.com' AND reviewee.email = 'nadeesha.perera@carelanka.care'
   AND NOT EXISTS (SELECT 1 FROM reviews r WHERE r.reviewer_id = reviewer.id AND r.reviewee_id = reviewee.id);

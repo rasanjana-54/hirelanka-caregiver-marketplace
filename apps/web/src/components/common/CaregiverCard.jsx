@@ -39,7 +39,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
         }
         else {
             const cleanPhone = caregiver.whatsappNumber.replace(/[^0-9]/g, '');
-            const message = encodeURIComponent(`Hello ${caregiver.fullName}, I saw your caregiver profile on HireLanka Care for ${primaryHospital ? primaryHospital.name : 'hospital care'}. Are you available for patient care?`);
+            const message = encodeURIComponent(`Hello ${caregiver.fullName}, I saw your caregiver profile on CareLanka for ${primaryHospital ? primaryHospital.name : 'hospital care'}. Are you available for patient care?`);
             window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank', 'noopener,noreferrer');
         }
     };
@@ -49,23 +49,23 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
           <div className="flex items-start gap-4">
             <div className="relative shrink-0">
               <img src={caregiver.profileImageUrl || caregiverFallbackImage} alt={caregiver.fullName} referrerPolicy="no-referrer" className="w-18 h-18 rounded-xl object-cover border border-[#b1f2ff] bg-slate-100" onError={e => handleImageFallback(e, caregiverFallbackImage)}/>
-              {caregiver.isVerified && (<div className="absolute -bottom-1 -right-1 bg-[#3dcfff] text-white p-1 rounded-full shadow-sm" title="Police & Credential Verified Caregiver">
+              {caregiver.isVerified && (<div className="absolute -bottom-1 -right-1 bg-[#3dcfff] text-[#062B38] p-1 rounded-full shadow-sm" title="Police & Credential Verified Caregiver">
                   <ShieldCheck className="w-3.5 h-3.5"/>
                 </div>)}
             </div>
 
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <Link to={`/caregivers/${caregiver.id}`} className="text-lg font-bold text-[#172B25] hover:text-[#3dcfff] transition-colors">
+                <Link to={`/caregivers/${caregiver.id}`} className="text-lg font-bold text-[#172B25] hover:text-[#0a7a9e] transition-colors">
                   {caregiver.fullName}
                 </Link>
-                {caregiver.isVerified && (<span className="text-xs font-semibold text-[#3dcfff] flex items-center gap-1">
+                {caregiver.isVerified && (<span className="text-xs font-semibold text-[#0a7a9e] flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5"/> {t('verifiedBadge')}
                   </span>)}
               </div>
 
               {/* Unboxed metadata */}
-              <div className="flex items-center gap-2 mt-1 text-sm text-[#64746D]">
+              <div className="flex items-center gap-2 mt-1 text-sm text-[#526059]">
                 <span>{caregiver.age} {t('yearsOld')}</span>
                 <span aria-hidden="true">·</span>
                 <span>{caregiver.experienceYears} {t('yearsExperience')}</span>
@@ -74,14 +74,14 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
               </div>
 
               <div className="flex items-center gap-1.5 mt-2 text-sm font-medium text-[#172B25]">
-                <MapPin className="w-3.5 h-3.5 text-[#3dcfff] shrink-0"/>
+                <MapPin className="w-3.5 h-3.5 text-[#0a7a9e] shrink-0"/>
                 <span className="truncate">{primaryHospital ? primaryHospital.name : 'Colombo Hospital'}</span>
-                {primaryHospital && (<span className="text-[#64746D]">({primaryHospital.district})</span>)}
+                {primaryHospital && (<span className="text-[#526059]">({primaryHospital.district})</span>)}
               </div>
 
               <div className="mt-2.5 flex items-center gap-3">
                 <StarRating rating={caregiver.rating} showNumber reviewCount={caregiver.reviewCount} size="sm"/>
-                <span className="text-sm text-[#64746D] flex items-center gap-1">
+                <span className="text-sm text-[#526059] flex items-center gap-1">
                   <Clock className="w-3 h-3 text-[#63e5ff]"/>
                   {getShiftLabel(caregiver.availabilityType)}
                 </span>
@@ -91,10 +91,10 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
 
           <div className="flex flex-row md:flex-col md:items-end justify-between items-center gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-[#b1f2ff]">
             <div className="text-left md:text-right">
-              <div className="text-xl font-bold text-[#3dcfff] tabular-nums">
+              <div className="text-xl font-bold text-[#0a7a9e] tabular-nums">
                 Rs. {caregiver.pricePerDay.toLocaleString()}
               </div>
-              <div className="text-sm text-[#64746D]">
+              <div className="text-sm text-[#526059]">
                 per day · Rs. {caregiver.pricePerHour}/hr
               </div>
             </div>
@@ -120,16 +120,16 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
           <div className="flex items-start justify-between gap-3">
             <div className="relative">
               <img src={caregiver.profileImageUrl || caregiverFallbackImage} alt={caregiver.fullName} referrerPolicy="no-referrer" className="w-16 h-16 rounded-xl object-cover border border-[#b1f2ff] bg-slate-100 group-hover:scale-[1.02] transition-transform" onError={e => handleImageFallback(e, caregiverFallbackImage)}/>
-              {caregiver.isVerified && (<div className="absolute -bottom-1 -right-1 bg-[#3dcfff] text-white p-1 rounded-full shadow-sm" title="Verified Caregiver">
+              {caregiver.isVerified && (<div className="absolute -bottom-1 -right-1 bg-[#3dcfff] text-[#062B38] p-1 rounded-full shadow-sm" title="Verified Caregiver">
                   <ShieldCheck className="w-3.5 h-3.5"/>
                 </div>)}
             </div>
 
             <div className="text-right">
-              <div className="text-lg font-bold text-[#3dcfff] tabular-nums">
+              <div className="text-lg font-bold text-[#0a7a9e] tabular-nums">
                 Rs. {caregiver.pricePerDay.toLocaleString()}
               </div>
-              <div className="text-sm text-[#64746D] tabular-nums">
+              <div className="text-sm text-[#526059] tabular-nums">
                 per day · Rs. {caregiver.pricePerHour}/hr
               </div>
             </div>
@@ -137,12 +137,12 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
 
           {/* Title & Name */}
           <div className="mt-3">
-            <Link to={`/caregivers/${caregiver.id}`} className="text-base font-bold text-[#172B25] hover:text-[#3dcfff] transition-colors block truncate">
+            <Link to={`/caregivers/${caregiver.id}`} className="text-base font-bold text-[#172B25] hover:text-[#0a7a9e] transition-colors block truncate">
               {caregiver.fullName}
             </Link>
 
             {/* Unboxed clean metadata */}
-            <div className="flex items-center gap-2 mt-1 text-sm text-[#64746D]">
+            <div className="flex items-center gap-2 mt-1 text-sm text-[#526059]">
               <span>{caregiver.age} {t('yearsOld')}</span>
               <span aria-hidden="true">·</span>
               <span>{caregiver.experienceYears} {t('yearsExperience')}</span>
@@ -153,7 +153,7 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
 
           {/* Hospital indicator */}
           <div className="flex items-start gap-1.5 mt-3 text-sm text-[#172B25] font-medium min-h-[32px]">
-            <MapPin className="w-3.5 h-3.5 text-[#3dcfff] mt-0.5 shrink-0"/>
+            <MapPin className="w-3.5 h-3.5 text-[#0a7a9e] mt-0.5 shrink-0"/>
             <span className="line-clamp-2">
               {primaryHospital ? primaryHospital.name : 'Hospital in Sri Lanka'}
             </span>
@@ -162,13 +162,13 @@ export const CaregiverCard = ({ caregiver, onQuickContact, viewMode = 'grid' }) 
           {/* Rating */}
           <div className="mt-2.5 flex items-center justify-between">
             <StarRating rating={caregiver.rating} showNumber reviewCount={caregiver.reviewCount} size="sm"/>
-            <span className="text-sm text-[#3dcfff] font-medium">
+            <span className="text-sm text-[#0a7a9e] font-medium">
               {getShiftLabel(caregiver.availabilityType)}
             </span>
           </div>
 
           {/* Specializations snippet */}
-          {caregiver.specializations.length > 0 && (<div className="mt-3 pt-3 border-t border-[#b1f2ff] text-sm text-[#64746D] line-clamp-1">
+          {caregiver.specializations.length > 0 && (<div className="mt-3 pt-3 border-t border-[#b1f2ff] text-sm text-[#526059] line-clamp-1">
               <span className="font-medium text-[#172B25]">Focus: </span>
               {caregiver.specializations.slice(0, 2).join(', ')}
             </div>)}

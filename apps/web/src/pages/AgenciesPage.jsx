@@ -18,13 +18,13 @@ export const AgenciesPage = () => {
     return (<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="bg-white border border-[#b1f2ff] rounded-2xl p-6 sm:p-8 shadow-xs">
-        <span className="text-xs font-semibold text-[#3dcfff] uppercase tracking-wider">
+        <span className="text-xs font-semibold text-[#0a7a9e] uppercase tracking-wider">
           {t('forAgencies')}
         </span>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-[#172B25] tracking-tight mt-1">
           {t('agenciesPageTitle')}
         </h1>
-        <p className="text-sm text-[#64746D] mt-2 max-w-2xl">
+        <p className="text-sm text-[#526059] mt-2 max-w-2xl">
           {t('agenciesPageSubtitle')}
         </p>
       </div>
@@ -42,30 +42,30 @@ export const AgenciesPage = () => {
 
                   <div className="min-w-0 space-y-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <Link to={`/agencies/${agency.id}`} className="break-words text-xl font-bold text-[#172B25] hover:text-[#3dcfff] transition-colors">
+                      <Link to={`/agencies/${agency.id}`} className="break-words text-xl font-bold text-[#172B25] hover:text-[#0a7a9e] transition-colors">
                         {agency.agencyName}
                       </Link>
-                      {agency.isVerified && (<span className="text-xs font-semibold text-[#3dcfff] bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      {agency.isVerified && (<span className="text-xs font-semibold text-[#0a7a9e] bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5"/> {t('verifiedBadge')}
                         </span>)}
                     </div>
 
-                    <p className="text-xs text-[#64746D] leading-relaxed max-w-2xl">
+                    <p className="text-xs text-[#526059] leading-relaxed max-w-2xl">
                       {agency.description}
                     </p>
 
-                    <div className="flex items-center gap-4 text-xs text-[#64746D] flex-wrap pt-1">
+                    <div className="flex items-center gap-4 text-xs text-[#526059] flex-wrap pt-1">
                       <span className="flex items-center gap-1.5 font-medium text-[#172B25]">
-                        <Users className="w-3.5 h-3.5 text-[#3dcfff]"/>
+                        <Users className="w-3.5 h-3.5 text-[#0a7a9e]"/>
                         {agency.numCaregivers} {t('activeAttendants')}
                       </span>
                       <span>·</span>
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#3dcfff]"/>
+                        <MapPin className="w-3.5 h-3.5 text-[#0a7a9e]"/>
                         {t('primaryHospital')} {primaryHospital ? primaryHospital.name : 'Colombo'}
                       </span>
                       <span>·</span>
-                      <span className="text-[11px] font-mono text-[#64746D]">
+                      <span className="text-xs font-mono text-[#526059]">
                         Reg: {agency.registrationNumber}
                       </span>
                     </div>
@@ -79,11 +79,11 @@ export const AgenciesPage = () => {
                 {/* Right Rates & Action Box */}
                 <div className="w-full lg:w-auto shrink-0 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 border-[#b1f2ff]">
                   <div className="text-left lg:text-right">
-                    <div className="text-xs text-[#64746D] font-medium">{t('directHiringRates')}</div>
-                    <div className="text-xl font-extrabold text-[#3dcfff] tabular-nums">
+                    <div className="text-xs text-[#526059] font-medium">{t('directHiringRates')}</div>
+                    <div className="text-xl font-extrabold text-[#0a7a9e] tabular-nums">
                       Rs. {agency.priceRangeMin.toLocaleString()} - {agency.priceRangeMax.toLocaleString()}
                     </div>
-                    <div className="text-[11px] text-[#64746D]">{t('whole_day')}</div>
+                    <div className="text-xs text-[#526059]">{t('whole_day')}</div>
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-stretch gap-2 w-full sm:w-auto">

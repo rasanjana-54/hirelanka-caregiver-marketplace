@@ -4,7 +4,9 @@
 
 
 
-This repository contains the HireLanka Care web app, administrator app, and Express API.
+# CareLanka
+
+This repository contains the CareLanka web app, administrator app, and Express API.
 
 
 
@@ -63,3 +65,9 @@ There is no online payment gateway or caregiver-payment processing. Administrato
 ## AWS Deployment
 
 Use EC2 (or another Node.js host) for Express and private RDS PostgreSQL for persistence. Allow inbound port 5432 to RDS only from the EC2 security group; do not expose the database publicly. Set `DATABASE_SSL=true`, `DATABASE_URL`, `JWT_SECRET`, `CLIENT_ORIGIN`, `GOOGLE_MAPS_API_KEY`, and `VITE_API_URL` as deployment secrets/configuration. Put the web/API endpoints behind HTTPS (for example, an Application Load Balancer with an ACM certificate), and restrict the Google key to the Geocoding API and the server's egress IP. Run `npm run db:migrate` as a deployment step before starting the API.
+
+## Rename note (HireLanka Care -> CareLanka)
+
+- The default database name in `.env.example` is now `carelanka`. If you already have a `hirelanka` database, keep your existing `DATABASE_URL` or create a new database and run `npm run db:migrate`.
+- Sample profile emails changed from `@hirelanka.care` to `@carelanka.care`. On an existing database, re-running `db:migrate` adds the new sample rows next to the old ones; delete the old ones if you do not need them.
+- The saved language preference moved from `hirelanka_lang` to `carelanka_lang` (the old value is still read, so nobody loses their setting).

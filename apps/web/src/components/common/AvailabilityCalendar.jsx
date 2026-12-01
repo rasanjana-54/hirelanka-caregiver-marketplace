@@ -59,7 +59,7 @@ export const AvailabilityCalendar = ({ slots, isEditable = false, onSlotToggle, 
           <h3 className="text-base font-bold text-[#172B25]">
             {monthNames[currentMonth]} {currentYear}
           </h3>
-          <p className="text-xs text-[#64746D] mt-0.5">
+          <p className="text-xs text-[#526059] mt-0.5">
             {isEditable
             ? 'Click any date to toggle your availability or update shift schedule'
             : 'Live schedule for hospital shifts & home patient assistance'}
@@ -78,7 +78,7 @@ export const AvailabilityCalendar = ({ slots, isEditable = false, onSlotToggle, 
 
       {/* Weekday headers */}
       <div className="grid grid-cols-7 gap-1 pt-4 text-center">
-        {daysOfWeek.map(day => (<div key={day} className="text-xs font-semibold text-[#64746D] py-1">
+        {daysOfWeek.map(day => (<div key={day} className="text-xs font-semibold text-[#526059] py-1">
             {day}
           </div>))}
       </div>
@@ -104,15 +104,15 @@ export const AvailabilityCalendar = ({ slots, isEditable = false, onSlotToggle, 
                 {isAvailable ? (<CheckCircle2 className="w-3 h-3 text-[#27865C] shrink-0"/>) : isDefined ? (<XCircle className="w-3 h-3 text-[#D9534F] shrink-0"/>) : null}
               </div>
 
-              <div className="text-[10px] truncate leading-tight">
-                {isAvailable ? (<span className="text-[#3dcfff] font-semibold">Available</span>) : isDefined ? (<span className="text-[#D9534F]">Booked</span>) : (<span className="text-[#64746D]">Inquire</span>)}
+              <div className="text-xs truncate leading-tight">
+                {isAvailable ? (<span className="text-[#0a7a9e] font-semibold">Available</span>) : isDefined ? (<span className="text-[#D9534F]">Booked</span>) : (<span className="text-[#526059]">Inquire</span>)}
               </div>
             </button>);
         })}
       </div>
 
       {/* Legend */}
-      <div className="flex items-center gap-4 mt-5 pt-3 border-t border-[#b1f2ff] text-xs text-[#64746D] flex-wrap">
+      <div className="flex items-center gap-4 mt-5 pt-3 border-t border-[#b1f2ff] text-xs text-[#526059] flex-wrap">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-full bg-[#27865C]"/>
           <span>Available for hire</span>
@@ -130,13 +130,13 @@ export const AvailabilityCalendar = ({ slots, isEditable = false, onSlotToggle, 
       {selectedSlot && (<div className="mt-4 p-3 bg-[#d8f9ff] border border-[#b1f2ff] rounded-xl text-xs flex items-center justify-between">
           <div>
             <span className="font-semibold text-[#172B25]">Date: {selectedSlot.date}</span>
-            <span className="mx-2 text-[#64746D]">·</span>
+            <span className="mx-2 text-[#526059]">·</span>
             <span className={selectedSlot.isAvailable ? 'text-[#27865C] font-semibold' : 'text-[#D9534F]'}>
               {selectedSlot.isAvailable ? 'Available' : 'Booked'}
             </span>
-            {selectedSlot.notes && (<span className="text-[#64746D] ml-2">({selectedSlot.notes})</span>)}
+            {selectedSlot.notes && (<span className="text-[#526059] ml-2">({selectedSlot.notes})</span>)}
           </div>
-          <button type="button" onClick={() => setSelectedSlot(null)} className="text-xs text-[#3dcfff] font-medium hover:underline">
+          <button type="button" onClick={() => setSelectedSlot(null)} className="text-xs text-[#0a7a9e] font-medium hover:underline">
             Close
           </button>
         </div>)}

@@ -71,17 +71,17 @@ export const AgencyDashboardPage = () => {
               <h1 className="text-xl sm:text-2xl font-bold text-[#172B25]">
                 {agency.agencyName}
               </h1>
-              <span className="text-xs font-semibold text-[#3dcfff] bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="text-xs font-semibold text-[#0a7a9e] bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5"/> Registered Agency
               </span>
             </div>
-            <p className="text-xs text-[#64746D] mt-1">
+            <p className="text-xs text-[#526059] mt-1">
               Agency Management Portal · Staff Roster, Hospital Dispatch, Inquiries.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#64746D]">
+        <div className="flex items-center gap-2 text-xs text-[#526059]">
           Reg No: <span className="font-mono font-bold text-[#172B25]">{agency.registrationNumber}</span>
         </div>
       </div>
@@ -94,8 +94,8 @@ export const AgencyDashboardPage = () => {
             { id: 'profile', label: `${t('editProfile')} & Rates` },
             { id: 'inquiries', label: `${t('recentInquiries')} (${inquiries.length})` }
         ].map(tab => (<button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} className={`px-4 py-2 rounded-lg transition-colors whitespace-nowrap cursor-pointer ${activeTab === tab.id
-                ? 'bg-[#3dcfff] text-white shadow-xs'
-                : 'text-[#64746D] hover:text-[#172B25] hover:bg-slate-50'}`}>
+                ? 'bg-[#3dcfff] text-[#062B38] shadow-xs'
+                : 'text-[#526059] hover:text-[#172B25] hover:bg-slate-50'}`}>
             {tab.label}
           </button>))}
       </div>
@@ -104,53 +104,53 @@ export const AgencyDashboardPage = () => {
       {activeTab === 'overview' && (<div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-[#64746D] text-xs">
+              <div className="flex items-center justify-between text-[#526059] text-xs">
                 <span>Caregivers on Staff</span>
-                <Users className="w-4 h-4 text-[#3dcfff]"/>
+                <Users className="w-4 h-4 text-[#0a7a9e]"/>
               </div>
               <div className="text-2xl font-bold text-[#172B25] mt-2 font-mono tabular-nums">
                 {agency.numCaregivers}
               </div>
-              <div className="text-[11px] text-[#64746D] mt-1">
+              <div className="text-xs text-[#526059] mt-1">
                 Active attendants &amp; aides
               </div>
             </div>
 
             <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-[#64746D] text-xs">
+              <div className="flex items-center justify-between text-[#526059] text-xs">
                 <span>Family Inquiries</span>
                 <MessageCircle className="w-4 h-4 text-[#27865C]"/>
               </div>
               <div className="text-2xl font-bold text-[#172B25] mt-2 font-mono tabular-nums">
                 {inquiries.length + 42}
               </div>
-              <div className="text-[11px] text-[#27865C] mt-1 font-medium">
+              <div className="text-xs text-[#27865C] mt-1 font-medium">
                 Hospital ward requests
               </div>
             </div>
 
             <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-[#64746D] text-xs">
+              <div className="flex items-center justify-between text-[#526059] text-xs">
                 <span>Average Agency Rating</span>
                 <ShieldCheck className="w-4 h-4 text-[#D9A441]"/>
               </div>
               <div className="text-2xl font-bold text-[#172B25] mt-2 font-mono tabular-nums">
                 {agency.rating.toFixed(1)} / 5.0
               </div>
-              <div className="text-[11px] text-[#64746D] mt-1">
+              <div className="text-xs text-[#526059] mt-1">
                 From {agency.reviewCount} client reviews
               </div>
             </div>
 
             <div className="bg-white border border-[#b1f2ff] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-[#64746D] text-xs">
+              <div className="flex items-center justify-between text-[#526059] text-xs">
                 <span>Daily Shift Range</span>
-                <Briefcase className="w-4 h-4 text-[#3dcfff]"/>
+                <Briefcase className="w-4 h-4 text-[#0a7a9e]"/>
               </div>
-              <div className="text-xl font-bold text-[#3dcfff] mt-2 font-mono tabular-nums">
+              <div className="text-xl font-bold text-[#0a7a9e] mt-2 font-mono tabular-nums">
                 Rs. {agency.priceRangeMin.toLocaleString()} - {agency.priceRangeMax.toLocaleString()}
               </div>
-              <div className="text-[11px] text-[#64746D] mt-1">
+              <div className="text-xs text-[#526059] mt-1">
                 Per 24h / 12h ward shift
               </div>
             </div>
@@ -160,7 +160,7 @@ export const AgencyDashboardPage = () => {
             <h3 className="text-sm font-bold text-[#172B25]">
               Quick Staff Roster Summary
             </h3>
-            <p className="text-xs text-[#64746D]">
+            <p className="text-xs text-[#526059]">
               Public staff profiles visibility is currently{' '}
               <strong className={agency.showStaffProfiles ? 'text-[#27865C]' : 'text-amber-700'}>
                 {agency.showStaffProfiles ? 'ENABLED' : 'HIDDEN (Agency Level Representation Only)'}
@@ -180,12 +180,12 @@ export const AgencyDashboardPage = () => {
               <h2 className="text-lg font-bold text-[#172B25]">
                 Agency Staff Roster ({agency.staff?.length || 0})
               </h2>
-              <p className="text-xs text-[#64746D] mt-0.5">
+              <p className="text-xs text-[#526059] mt-0.5">
                 Manage your patient attendants and nursing assistants for hospital placements.
               </p>
             </div>
 
-            <button type="button" onClick={() => setStaffModalOpen(true)} className="px-4 py-2 text-xs font-semibold bg-[#3dcfff] hover:bg-[#1eb5df] text-white rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs">
+            <button type="button" onClick={() => setStaffModalOpen(true)} className="px-4 py-2 text-xs font-semibold bg-[#3dcfff] hover:bg-[#1eb5df] text-[#062B38] rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs">
               <Plus className="w-4 h-4"/>
               <span>Add New Caregiver</span>
             </button>
@@ -196,12 +196,12 @@ export const AgencyDashboardPage = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold text-[#172B25]">{member.staffName}</span>
-                      <span className="text-xs text-[#64746D]">({member.staffAge} yrs, {member.gender})</span>
+                      <span className="text-xs text-[#526059]">({member.staffAge} yrs, {member.gender})</span>
                     </div>
                     <div className="text-xs text-[#172B25] mt-1 font-medium">
                       Specialization: {member.specialization}
                     </div>
-                    <div className="text-xs text-[#64746D] mt-0.5 font-mono">
+                    <div className="text-xs text-[#526059] mt-0.5 font-mono">
                       {member.experienceYears} Years Clinical Ward Experience
                     </div>
                   </div>
@@ -209,7 +209,7 @@ export const AgencyDashboardPage = () => {
                   <span className="text-xs font-semibold text-[#27865C] bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-lg">
                     Active on Roster
                   </span>
-                </div>))) : (<div className="text-center py-8 text-xs text-[#64746D]">
+                </div>))) : (<div className="text-center py-8 text-xs text-[#526059]">
                 No staff members listed yet. Add your first caregiver using the button above.
               </div>)}
           </div>
@@ -222,12 +222,12 @@ export const AgencyDashboardPage = () => {
               <h2 className="text-lg font-bold text-[#172B25]">
                 Agency Profile &amp; Hospital Settings
               </h2>
-              <p className="text-xs text-[#64746D] mt-0.5">
+              <p className="text-xs text-[#526059] mt-0.5">
                 Update business details, phone contacts, and daily LKR pricing ranges.
               </p>
             </div>
 
-            {savedSuccess && (<div className="px-3 py-1.5 bg-cyan-50 text-[#3dcfff] border border-cyan-200 text-xs font-bold rounded-xl flex items-center gap-1.5 animate-fade-in">
+            {savedSuccess && (<div className="px-3 py-1.5 bg-cyan-50 text-[#0a7a9e] border border-cyan-200 text-xs font-bold rounded-xl flex items-center gap-1.5 animate-fade-in">
                 <CheckCircle2 className="w-4 h-4"/>
                 <span>Agency Details Updated!</span>
               </div>)}
@@ -260,7 +260,7 @@ export const AgencyDashboardPage = () => {
                 <label className="block text-xs font-semibold text-[#172B25] mb-1">
                   Maximum Daily Rate (LKR)
                 </label>
-                <input type="number" step={100} required value={priceMax} onChange={e => setPriceMax(Number(e.target.value))} className="w-full px-3.5 py-2 text-xs bg-white border border-[#b1f2ff] focus:border-[#3dcfff] rounded-xl outline-none font-mono font-bold text-[#3dcfff]"/>
+                <input type="number" step={100} required value={priceMax} onChange={e => setPriceMax(Number(e.target.value))} className="w-full px-3.5 py-2 text-xs bg-white border border-[#b1f2ff] focus:border-[#3dcfff] rounded-xl outline-none font-mono font-bold text-[#0a7a9e]"/>
               </div>
             </div>
 
@@ -288,7 +288,7 @@ export const AgencyDashboardPage = () => {
             </div>
 
             <div className="pt-4 border-t border-[#b1f2ff] flex justify-end">
-              <button type="submit" className="px-6 py-2.5 bg-[#3dcfff] hover:bg-[#1eb5df] text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs cursor-pointer">
+              <button type="submit" className="px-6 py-2.5 bg-[#3dcfff] hover:bg-[#1eb5df] text-[#062B38] text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs cursor-pointer">
                 <Save className="w-4 h-4"/>
                 <span>Save Agency Settings</span>
               </button>
@@ -302,22 +302,22 @@ export const AgencyDashboardPage = () => {
             <h2 className="text-lg font-bold text-[#172B25]">
               Hospital Placement Inquiries ({inquiries.length})
             </h2>
-            <span className="text-xs text-[#64746D]">
+            <span className="text-xs text-[#526059]">
               Direct hospital and home dispatch requests
             </span>
           </div>
 
-          {inquiries.length === 0 ? (<div className="text-center py-10 text-xs text-[#64746D]">
+          {inquiries.length === 0 ? (<div className="text-center py-10 text-xs text-[#526059]">
               No inquiries yet for your agency.
             </div>) : (<div className="divide-y divide-[#b1f2ff]">
               {inquiries.map(inq => (<div key={inq.id} className="py-4 first:pt-0 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-[#172B25]">{inq.familyName}</span>
-                    <span className="text-xs text-[#64746D] font-mono tabular-nums">
+                    <span className="text-xs text-[#526059] font-mono tabular-nums">
                       {new Date(inq.createdAt).toLocaleString()}
                     </span>
                   </div>
-                  <div className="text-xs text-[#64746D]">
+                  <div className="text-xs text-[#526059]">
                     Hospital: <strong className="text-[#172B25]">{inq.hospitalName}</strong> · Shift: {inq.shiftNeeded}
                   </div>
                   {inq.message && (<p className="text-xs text-[#172B25] bg-[#d8f9ff] p-3 rounded-xl border border-[#b1f2ff]">
@@ -380,10 +380,10 @@ export const AgencyDashboardPage = () => {
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-3">
-                <button type="button" onClick={() => setStaffModalOpen(false)} className="px-4 py-2 text-xs text-[#64746D] hover:text-[#172B25]">
+                <button type="button" onClick={() => setStaffModalOpen(false)} className="px-4 py-2 text-xs text-[#526059] hover:text-[#172B25]">
                   Cancel
                 </button>
-                <button type="submit" className="px-5 py-2 text-xs font-semibold bg-[#3dcfff] text-white rounded-xl hover:bg-[#1eb5df]">
+                <button type="submit" className="px-5 py-2 text-xs font-semibold bg-[#3dcfff] text-[#062B38] rounded-xl hover:bg-[#1eb5df]">
                   Save to Roster
                 </button>
               </div>

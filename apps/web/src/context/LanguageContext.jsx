@@ -17,7 +17,7 @@ export const translations = {
     familyClient: { en: 'Family / Patient (Ravi)', si: 'පවුල / රෝගී පාර්ශවය (රවී)', ta: 'குடும்பம் / நோயாளி (ரவி)' },
     caregiverNadeesha: { en: 'Caregiver (Nadeesha)', si: 'සත්කාරක (නදීෂා)', ta: 'பராமரிப்பாளர் (நதீஷா)' },
     agencySuwasevana: { en: 'Agency (Suwasevana)', si: 'ආයතනය (සුවසෙවණ)', ta: 'நிறுவனம் (சுவசேவன)' },
-    hireLankaAdmin: { en: 'HireLanka Admin', si: 'HireLanka පරිපාලක', ta: 'நிர்வாகி' },
+    careLankaAdmin: { en: 'CareLanka Admin', si: 'CareLanka පරිපාලක', ta: 'நிர்வாகி' },
     emergencyNotice: {
         en: 'Sri Lanka 24/7 Hospital Caregiver Dispatch',
         si: 'ශ්‍රී ලංකා 24/7 රෝහල් සත්කාරක සේවාව',
@@ -143,9 +143,9 @@ export const translations = {
         ta: 'மருத்துவமனை மற்றும் இல்ல பராமரிப்பை மேம்படுத்துவதில் அர்ப்பணிப்பு'
     },
     storyText: {
-        en: 'Hospital admissions in Sri Lanka are stressful. Families often scramble to find bedside attendants to help feed, bathe, and monitor their loved ones. HireLanka Care gives you direct access to trustworthy caregivers in minutes.',
-        si: 'රෝහල්ගත වූ විට රෝගියාට කෑම කැවීම, නෑවීම සහ රැකබලා ගැනීමට විශ්වාසදායක සත්කාරකයෙකු සොයා ගැනීම පවුලකට විශාල අභියෝගයකි. HireLanka Care මඟින් මිනිත්තු කිහිපයකින් සෘජුවම සත්කාරකයින් සම්බන්ධ කර ගත හැක.',
-        ta: 'மருத்துவமனையில் அனுமதிக்கப்படும் போது நோயாளிகளுக்கு உணவளிக்க, குளிப்பாட்ட மற்றும் கவனிக்க நம்பகமான உதவியாளரைக் கண்டறிவது கடினம். HireLanka Care மூலம் சில நிமிடங்களில் நேரடியாக அவர்களைத் தொடர்பு கொள்ளலாம்.'
+        en: 'Hospital admissions in Sri Lanka are stressful. Families often scramble to find bedside attendants to help feed, bathe, and monitor their loved ones. CareLanka gives you direct access to trustworthy caregivers in minutes.',
+        si: 'රෝහල්ගත වූ විට රෝගියාට කෑම කැවීම, නෑවීම සහ රැකබලා ගැනීමට විශ්වාසදායක සත්කාරකයෙකු සොයා ගැනීම පවුලකට විශාල අභියෝගයකි. CareLanka මඟින් මිනිත්තු කිහිපයකින් සෘජුවම සත්කාරකයින් සම්බන්ධ කර ගත හැක.',
+        ta: 'மருத்துவமனையில் அனுமதிக்கப்படும் போது நோயாளிகளுக்கு உணவளிக்க, குளிப்பாட்ட மற்றும் கவனிக்க நம்பகமான உதவியாளரைக் கண்டறிவது கடினம். CareLanka மூலம் சில நிமிடங்களில் நேரடியாக அவர்களைத் தொடர்பு கொள்ளலாம்.'
     },
     card1Title: {
         en: 'Verified Sri Lankan Caregivers',
@@ -216,9 +216,9 @@ export const translations = {
         ta: 'இலங்கைக் குடும்பங்களின் நம்பிக்கை'
     },
     testimonialsSubtitle: {
-        en: 'Real feedback from families who found hospital attendants through HireLanka Care.',
-        si: 'HireLanka Care හරහා සත්කාරකයින් සොයාගත් පවුල්වල සැබෑ අදහස්.',
-        ta: 'HireLanka Care மூலம் பராமரிப்பாளர்களைக் கண்டறிந்த குடும்பங்களின் உண்மையான கருத்துகள்.'
+        en: 'Real feedback from families who found hospital attendants through CareLanka.',
+        si: 'CareLanka හරහා සත්කාරකයින් සොයාගත් පවුල්වල සැබෑ අදහස්.',
+        ta: 'CareLanka மூலம் பராமரிப்பாளர்களைக் கண்டறிந்த குடும்பங்களின் உண்மையான கருத்துகள்.'
     },
     // Find Caregivers Page (Search & Filters)
     findAProviderTitle: {
@@ -380,9 +380,9 @@ export const translations = {
         ta: 'கூடுதல் தரகு கட்டணம் இல்லை. நேரடியாக பராமரிப்பாளருக்கு செலுத்துங்கள்.'
     },
     disclaimer: {
-        en: 'HireLanka Care is a caregiver discovery marketplace. Families and caregivers arrange hiring, terms, and payments directly. HireLanka Care does not process medical payments or employ caregivers.',
-        si: 'HireLanka Care යනු සත්කාරකයින් සොයා ගැනීමේ වේදිකාවකි. සේවයට බඳවා ගැනීම, වේලාවන් සහ ගෙවීම් සෘජුවම සත්කාරකයා සමඟ තීන්දු කර ගන්න.',
-        ta: 'HireLanka Care ஒரு தகவல் தளமாகும். கட்டணங்கள் மற்றும் பணி நிபந்தனைகளை நேரடியாகப் பேசி முடிவு செய்து கொள்ளவும்.'
+        en: 'CareLanka is a caregiver discovery marketplace. Families and caregivers arrange hiring, terms, and payments directly. CareLanka does not process medical payments or employ caregivers.',
+        si: 'CareLanka යනු සත්කාරකයින් සොයා ගැනීමේ වේදිකාවකි. සේවයට බඳවා ගැනීම, වේලාවන් සහ ගෙවීම් සෘජුවම සත්කාරකයා සමඟ තීන්දු කර ගන්න.',
+        ta: 'CareLanka ஒரு தகவல் தளமாகும். கட்டணங்கள் மற்றும் பணி நிபந்தனைகளை நேரடியாகப் பேசி முடிவு செய்து கொள்ளவும்.'
     },
     // Agencies Page & Profile
     agenciesPageTitle: {
@@ -401,9 +401,9 @@ export const translations = {
     viewAgencyProfile: { en: 'View Agency & Staff', si: 'ආයතන විස්තර සහ කාර්යමණ්ඩලය', ta: 'விபரங்கள் மற்றும் ஊழியர்கள்' },
     // How It Works Page
     howItWorksTitle: {
-        en: 'How HireLanka Care Works',
-        si: 'HireLanka Care ක්‍රියාත්මක වන ආකාරය',
-        ta: 'HireLanka Care எவ்வாறு செயல்படுகிறது'
+        en: 'How CareLanka Works',
+        si: 'CareLanka ක්‍රියාත්මක වන ආකාරය',
+        ta: 'CareLanka எவ்வாறு செயல்படுகிறது'
     },
     howItWorksSubtitle: {
         en: 'Designed specifically for Sri Lankan hospital admissions and home patient support.',
@@ -434,7 +434,7 @@ export const translations = {
         ta: 'WhatsApp அல்லது தொலைபேசியில் பேசி வார்டு விபரம் மற்றும் நேரத்தை முடிவு செய்யுங்கள். கமிஷன் இல்லை.'
     },
     // Auth Pages
-    loginTitle: { en: 'Welcome to HireLanka Care', si: 'HireLanka Care වෙත සාදරයෙන් පිළිගනිමු', ta: 'HireLanka Care இற்கு நல்வரவு' },
+    loginTitle: { en: 'Welcome to CareLanka', si: 'CareLanka වෙත සාදරයෙන් පිළිගනිමු', ta: 'CareLanka இற்கு நல்வரவு' },
     loginSubtitle: { en: 'Sign in to manage your caregiver profile, bookings, or inquiries', si: 'ඔබේ ගිණුමට ඇතුල් වන්න', ta: 'உங்கள் கணக்கில் உள்நுழைக' },
     emailAddress: { en: 'Email Address', si: 'විද්‍යුත් තැපෑල (Email)', ta: 'மின்னஞ்சல்' },
     password: { en: 'Password', si: 'මුරපදය (Password)', ta: 'கடவுச்சொல்' },
@@ -442,7 +442,7 @@ export const translations = {
     forgotPassword: { en: 'Forgot password?', si: 'මුරපදය අමතකද?', ta: 'கடவுச்சொல் மறந்துவிட்டதா?' },
     dontHaveAccount: { en: "Don't have an account?", si: 'තවමත් ගිණුමක් නැද්ද?', ta: 'கணக்கு இல்லையா?' },
     registerHere: { en: 'Register Here', si: 'මෙහි ලියාපදිංචි වන්න', ta: 'இங்கு பதிவு செய்க' },
-    registerTitle: { en: 'Create Your HireLanka Care Account', si: 'නව ගිණුමක් සාදන්න', ta: 'புதிய கணக்கை உருவாக்கவும்' },
+    registerTitle: { en: 'Create Your CareLanka Account', si: 'නව ගිණුමක් සාදන්න', ta: 'புதிய கணக்கை உருவாக்கவும்' },
     registerSubtitle: { en: 'Join thousands of families, caregivers, and agencies across Sri Lanka', si: 'ශ්‍රී ලංකාව පුරා දහස් ගණනක් පවුල් සහ සත්කාරකයින් සමඟ එකතු වන්න', ta: 'இலங்கை முழுவதிலுமுள்ள குடும்பங்கள் மற்றும் பராமரிப்பாளர்களுடன் இணையுங்கள்' },
     iAmA: { en: 'I am registering as:', si: 'ලියාපදිංචි වන ආකාරය:', ta: 'நான் பதிவு செய்வது:' },
     familyOption: { en: 'Family / Patient', si: 'පවුලක් / රෝගී පාර්ශවය', ta: 'குடும்பம் / நோயாளி' },
@@ -512,20 +512,31 @@ export const translations = {
         ta: 'பராமரிப்பாளருக்கு நேரடியாக பணமாகவோ வங்கி மூலமாகவோ செலுத்தலாம். மறைமுக கட்டணங்கள் இல்லை.'
     },
     allRightsReserved: {
-        en: '© 2026 HireLanka Care Platform. Built with care for Sri Lanka.',
-        si: '© 2026 HireLanka Care. ශ්‍රී ලාංකික රෝගීන් සහ පවුල් වෙනුවෙන්.',
-        ta: '© 2026 HireLanka Care. இலங்கைக் குடும்பங்களுக்காக அன்புடன் உருவாக்கப்பட்டது.'
+        en: '© 2026 CareLanka Platform. Built with care for Sri Lanka.',
+        si: '© 2026 CareLanka. ශ්‍රී ලාංකික රෝගීන් සහ පවුල් වෙනුවෙන්.',
+        ta: '© 2026 CareLanka. இலங்கைக் குடும்பங்களுக்காக அன்புடன் உருவாக்கப்பட்டது.'
     }
 };
 const LanguageContext = createContext(undefined);
 export const LanguageProvider = ({ children }) => {
     const [language, setLanguageState] = useState(() => {
-        const saved = localStorage.getItem('hirelanka_lang');
-        return saved || 'en';
+        try {
+            // 'hirelanka_lang' is the old key from before the CareLanka rename
+            const saved = localStorage.getItem('carelanka_lang') || localStorage.getItem('hirelanka_lang');
+            return ['en', 'si', 'ta'].includes(saved) ? saved : 'en';
+        }
+        catch {
+            return 'en';
+        }
     });
     const setLanguage = (lang) => {
         setLanguageState(lang);
-        localStorage.setItem('hirelanka_lang', lang);
+        try {
+            localStorage.setItem('carelanka_lang', lang);
+        }
+        catch {
+            /* storage unavailable (private mode) - language still changes for this session */
+        }
         document.documentElement.lang = lang;
     };
     useEffect(() => {
