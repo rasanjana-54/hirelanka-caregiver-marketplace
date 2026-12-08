@@ -9,6 +9,24 @@ const normalizeHospitals = (items) => items.map(hospital => ({
     latitude: Number(hospital.latitude),
     longitude: Number(hospital.longitude)
 }));
+const normalizeAgency = (agency) => ({
+    ...agency,
+    priceRangeMin: Number(agency.priceRangeMin),
+    priceRangeMax: Number(agency.priceRangeMax),
+    rating: Number(agency.rating),
+    reviewCount: Number(agency.reviewCount),
+    staff: agency.staff || []
+});
+const normalizeCaregiver = (caregiver) => ({
+    ...caregiver,
+    age: Number(caregiver.age),
+    pricePerHour: Number(caregiver.pricePerHour),
+    pricePerDay: Number(caregiver.pricePerDay),
+    pricePerShift: Number(caregiver.pricePerShift),
+    experienceYears: Number(caregiver.experienceYears),
+    rating: Number(caregiver.rating),
+    reviewCount: Number(caregiver.reviewCount)
+});
 export const DataProvider = ({ children }) => {
     const { authToken, currentUser } = useAuth();
     const [hospitals, setHospitals] = useState(INITIAL_HOSPITALS);
@@ -31,30 +49,15 @@ export const DataProvider = ({ children }) => {
                     return;
                 setHospitals(normalizeHospitals(hospitalData.hospitals));
                 hasApiHospitals = true;
-                const loadedCaregivers = caregiverData.results.map(caregiver => ({
-                    ...caregiver,
-                    age: Number(caregiver.age),
-                    pricePerHour: Number(caregiver.pricePerHour),
-                    pricePerDay: Number(caregiver.pricePerDay),
-                    pricePerShift: Number(caregiver.pricePerShift),
-                    experienceYears: Number(caregiver.experienceYears),
-                    rating: Number(caregiver.rating),
-                    reviewCount: Number(caregiver.reviewCount)
-                }));
-                const loadedAgencies = agencyData.agencies.map(agency => ({
-                    ...agency,
-                    priceRangeMin: Number(agency.priceRangeMin),
-                    priceRangeMax: Number(agency.priceRangeMax),
-                    rating: Number(agency.rating),
-                    reviewCount: Number(agency.reviewCount),
-                    staff: agency.staff || []
-                }));
+                const loadedCaregivers = caregiverData.results.map(normalizeCaregiver);
+                const loadedAgencies = agencyData.agencies.map(normalizeAgency);
                 setCaregivers(loadedCaregivers);
                 setAgencies(loadedAgencies);
                 if (authToken && currentUser?.userType === 'individual') {
                     try {
                         const { caregiver } = await apiRequest('/caregivers/me');
-                        setCaregivers(prev => [...prev.filter(item => item.id !== caregiver.id), caregiver]);
+                        const normalizedCaregiver = normalizeCaregiver(caregiver);
+                        setCaregivers(prev => [...prev.filter(item => item.id !== normalizedCaregiver.id), normalizedCaregiver]);
                     }
                     catch {
                         // This account may not have completed profile creation yet.
@@ -63,7 +66,8 @@ export const DataProvider = ({ children }) => {
                 if (authToken && currentUser?.userType === 'agency') {
                     try {
                         const { agency } = await apiRequest('/agencies/me');
-                        setAgencies(prev => [...prev.filter(item => item.id !== agency.id), agency]);
+                        const normalizedAgency = normalizeAgency(agency);
+                        setAgencies(prev => [...prev.filter(item => item.id !== normalizedAgency.id), normalizedAgency]);
                     }
                     catch {
                         // This account may not have completed profile creation yet.

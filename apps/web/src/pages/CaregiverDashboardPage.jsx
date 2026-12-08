@@ -6,11 +6,8 @@ import { AvailabilityCalendar } from '../components/common/AvailabilityCalendar'
 import { StarRating } from '../components/common/StarRating';
 import { Eye, MessageCircle, Star, CheckCircle2, Save, ShieldCheck } from 'lucide-react';
 import { caregiverFallbackImage, handleImageFallback } from '../lib/imageFallbacks';
-export const CaregiverDashboardPage = () => {
-    const { currentUser } = useAuth();
-    const { caregivers, hospitals, updateCaregiverProfile, getCaregiverAvailability, updateSlotAvailability, bulkUpdateAvailability, getInquiriesForUser, getReviewsForProfile } = useData();
-    // Find caregiver profile matching currentUser or default to Nadeesha
-    const caregiver = caregivers.find(c => c.userId === currentUser?.id) || caregivers[0];
+const CaregiverDashboardContent = ({ caregiver }) => {
+    const { hospitals, updateCaregiverProfile, getCaregiverAvailability, updateSlotAvailability, bulkUpdateAvailability, getInquiriesForUser, getReviewsForProfile } = useData();
     const { t } = useLanguage();
     const slots = getCaregiverAvailability(caregiver.id);
     const inquiries = getInquiriesForUser(caregiver.id);
@@ -427,4 +424,18 @@ export const CaregiverDashboardPage = () => {
           </div>
         </div>)}
     </div>);
+};
+
+// Wrapper: never fall back to another person's profile, and never crash when the profile is not loaded yet.
+export const CaregiverDashboardPage = () => {
+    const { currentUser } = useAuth();
+    const { caregivers } = useData();
+    const caregiver = caregivers.find(c => c.userId === currentUser?.id);
+    if (!caregiver) {
+        return (<div className="max-w-md mx-auto my-24 px-4 text-center text-sm text-[#526059]" role="status">
+        <p className="font-semibold text-[#172B25]">Your caregiver profile could not be loaded.</p>
+        <p className="mt-2">Please wait a moment and refresh the page. If this keeps happening, make sure the API server is running and the database has been migrated.</p>
+      </div>);
+    }
+    return <CaregiverDashboardContent key={caregiver.id} caregiver={caregiver}/>;
 };

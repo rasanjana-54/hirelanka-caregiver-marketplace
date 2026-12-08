@@ -25,7 +25,7 @@ INSERT INTO users (id, email, password_hash, phone_number, full_name, user_type,
   ('00000000-0000-4000-8000-000000000001', 'ravi.jayawardena@gmail.com', crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf', 10)), '+94 77 123 4567', 'Ravi Jayawardena', 'family', true),
   ('00000000-0000-4000-8000-000000000002', 'nadeesha.perera@carelanka.care', crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf', 10)), '+94 77 341 8920', 'Nadeesha Perera', 'individual', true),
   ('00000000-0000-4000-8000-000000000003', 'admin@suwasevana.lk', crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf', 10)), '+94 11 250 8912', 'Suwasevana Healthcare Admin', 'agency', true)
-ON CONFLICT (email) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO caregiver_profiles
   (user_id, full_name, age, gender, bio, primary_hospital_id, secondary_hospitals,
@@ -41,7 +41,7 @@ SELECT u.id, 'Nadeesha Perera', 38, 'Female',
        'https://images.unsplash.com/photo-1594824813571-2b533411efa0?auto=format&fit=crop&w=400&q=80', true
 FROM users u CROSS JOIN hospitals h
 WHERE u.email = 'nadeesha.perera@carelanka.care' AND h.name = 'National Hospital of Sri Lanka (NHSL)'
-ON CONFLICT (user_id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO agency_profiles
   (user_id, agency_name, registration_number, description, num_caregivers, primary_hospital_id,
@@ -54,14 +54,14 @@ SELECT u.id, 'Suwasevana Healthcare Services', 'AG-SUWASEVANA-001',
        ARRAY['General Care', 'Hospital Support'], true
 FROM users u CROSS JOIN hospitals h
 WHERE u.email = 'admin@suwasevana.lk' AND h.name = 'National Hospital of Sri Lanka (NHSL)'
-ON CONFLICT (user_id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO availability (caregiver_id, date, is_available, time_slot, notes)
 SELECT c.id, seed.date::date, seed.is_available, 'whole_day', seed.notes
 FROM caregiver_profiles c
 CROSS JOIN (VALUES ('2026-10-04', true, NULL::text), ('2026-10-05', false, 'Booked')) AS seed(date, is_available, notes)
 WHERE c.full_name = 'Nadeesha Perera'
-ON CONFLICT (caregiver_id, date) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO reviews (reviewer_id, reviewee_id, reviewee_type, rating, title, comment, hospital_name, is_verified)
 SELECT reviewer.id, reviewee.id, 'individual', 5, 'Extremely caring at NHSL Ward 14',

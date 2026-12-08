@@ -4,11 +4,9 @@ import { useData } from '../context/DataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Users, CheckCircle2, Plus, Eye, EyeOff, Save, MessageCircle, ShieldCheck, Briefcase } from 'lucide-react';
 import { agencyFallbackImage, handleImageFallback } from '../lib/imageFallbacks';
-export const AgencyDashboardPage = () => {
-    const { currentUser } = useAuth();
+const AgencyDashboardContent = ({ agency }) => {
     const { t } = useLanguage();
-    const { agencies, hospitals, updateAgencyProfile, addAgencyStaff, toggleStaffVisibility, getInquiriesForUser, getReviewsForProfile } = useData();
-    const agency = agencies.find(a => a.userId === currentUser?.id) || agencies[0];
+    const { hospitals, updateAgencyProfile, addAgencyStaff, toggleStaffVisibility, getInquiriesForUser, getReviewsForProfile } = useData();
     const inquiries = getInquiriesForUser(undefined, agency.id);
     const reviews = getReviewsForProfile(agency.id);
     const [activeTab, setActiveTab] = useState('overview');
@@ -391,4 +389,18 @@ export const AgencyDashboardPage = () => {
           </div>
         </div>)}
     </div>);
+};
+
+// Wrapper: never fall back to another agency's profile, and never crash when the profile is not loaded yet.
+export const AgencyDashboardPage = () => {
+    const { currentUser } = useAuth();
+    const { agencies } = useData();
+    const agency = agencies.find(a => a.userId === currentUser?.id);
+    if (!agency) {
+        return (<div className="max-w-md mx-auto my-24 px-4 text-center text-sm text-[#526059]" role="status">
+        <p className="font-semibold text-[#172B25]">Your agency profile could not be loaded.</p>
+        <p className="mt-2">Please wait a moment and refresh the page. If this keeps happening, make sure the API server is running and the database has been migrated.</p>
+      </div>);
+    }
+    return <AgencyDashboardContent key={agency.id} agency={agency}/>;
 };
